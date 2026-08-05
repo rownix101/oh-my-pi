@@ -208,7 +208,7 @@ describe("StatusLineComponent context breakdown", () => {
 		const comp = new StatusLineComponent(session);
 		comp.updateSettings({
 			preset: "custom",
-			leftSegments: ["pi"],
+			leftSegments: ["tau"],
 			rightSegments: ["session_name"],
 			separator: "powerline-thin",
 		});

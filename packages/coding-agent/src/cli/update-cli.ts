@@ -16,10 +16,10 @@ import chalk from "chalk";
 import { theme } from "../modes/theme/theme";
 import { isTimeoutError, withTimeoutSignal } from "../utils/fetch-timeout";
 
-const REPO = "can1357/oh-my-pi";
+const REPO = "oh-my-tau/tau";
 const PACKAGE = "@oh-my-tau/tau";
-const HOMEBREW_FORMULA = "can1357/tap/tau";
-const MISE_TOOL = "github:can1357/oh-my-pi";
+const HOMEBREW_FORMULA = "oh-my-tau/tap/tau";
+const MISE_TOOL = "github:oh-my-tau/tau";
 /**
  * Official npm registry origin.
  *

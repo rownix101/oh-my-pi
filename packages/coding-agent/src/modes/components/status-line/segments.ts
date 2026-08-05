@@ -81,14 +81,14 @@ function classifyProjectDir(pwd: string): { scratch: boolean; relative: string |
 // Segment Implementations
 // ═══════════════════════════════════════════════════════════════════════════
 
-const piSegment: StatusLineSegment = {
-	id: "pi",
+const tauSegment: StatusLineSegment = {
+	id: "tau",
 	render(ctx) {
 		if (ctx.focusedAgentId) {
 			const icon = theme.icon.ghost ? `${theme.icon.ghost} ` : "";
 			return { content: theme.fg("warning", `${icon}${ctx.focusedAgentId} `), visible: true };
 		}
-		const content = theme.icon.pi ? `${theme.icon.pi} ` : "";
+		const content = theme.icon.tau ? `${theme.icon.tau} ` : "";
 		return { content: theme.fg("accent", content), visible: true };
 	},
 };
@@ -672,7 +672,7 @@ const usageSegment: StatusLineSegment = {
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const SEGMENTS: Record<StatusLineSegmentId, StatusLineSegment> = {
-	pi: piSegment,
+	tau: tauSegment,
 	model: modelSegment,
 	mode: modeSegment,
 	path: pathSegment,

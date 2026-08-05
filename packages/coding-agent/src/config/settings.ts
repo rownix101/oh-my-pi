@@ -1532,6 +1532,21 @@ export class Settings {
 			}
 		}
 
+		// statusLine: rename the "pi" brand segment to "tau" (rebrand)
+		if (statusLineObj) {
+			for (const key of ["leftSegments", "rightSegments"] as const) {
+				const segments = statusLineObj[key];
+				if (Array.isArray(segments)) {
+					statusLineObj[key] = segments.map(seg => (seg === "pi" ? "tau" : seg));
+				}
+			}
+			const segmentOptions = statusLineObj.segmentOptions as Record<string, unknown> | undefined;
+			if (segmentOptions && "pi" in segmentOptions && !("tau" in segmentOptions)) {
+				segmentOptions.tau = segmentOptions.pi;
+				delete segmentOptions.pi;
+			}
+		}
+
 		// providers.parallelFetch (boolean) replaced by the providers.fetch reader
 		// priority enum. The new default ("auto") supersedes both old values —
 		// Parallel is now a deep fallback in the auto chain rather than the first

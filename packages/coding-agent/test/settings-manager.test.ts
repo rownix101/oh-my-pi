@@ -513,6 +513,19 @@ describe("Settings", () => {
 			expect(Settings.isolated({ inlineToolDescriptors: false }).get("inlineToolDescriptors")).toBe("off");
 			expect(Settings.isolated().get("inlineToolDescriptors")).toBe("auto");
 		});
+
+		it('migrates the legacy statusLine "pi" brand segment to "tau"', () => {
+			const migrated = Settings.isolated({
+				statusLine: {
+					leftSegments: ["pi", "model"],
+					rightSegments: ["pi"],
+					segmentOptions: { pi: { custom: true } },
+				},
+			});
+			expect(migrated.get("statusLine.leftSegments")).toEqual(["tau", "model"]);
+			expect(migrated.get("statusLine.rightSegments")).toEqual(["tau"]);
+			expect(migrated.get("statusLine.segmentOptions")).toEqual({ tau: { custom: true } });
+		});
 	});
 
 	describe("statusLine.sessionAccent hooks", () => {

@@ -32,7 +32,7 @@ export function ConnectScreen({ defaultName, error, onConnect }: ConnectScreenPr
 				<div className="sh-connect-head">
 					<div className="sh-lockup">
 						<span className="sh-lockup-mark" aria-hidden="true" />
-						<span className="sh-lockup-pi">π</span> tau collab
+						<span className="sh-lockup-tau">τ</span> tau collab
 					</div>
 					<ThemeToggle />
 				</div>

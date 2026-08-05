@@ -82,7 +82,7 @@ describe("StatusLineComponent effective settings cache", () => {
 			{ preset: "minimal", sessionAccent: false },
 			{
 				preset: "custom",
-				leftSegments: ["pi", "model"],
+				leftSegments: ["tau", "model"],
 				rightSegments: ["session_name", "context_pct"],
 				separator: "pipe",
 				sessionAccent: false,
@@ -103,7 +103,7 @@ describe("StatusLineComponent effective settings cache", () => {
 	it("invalidates on updateSettings and reflects hook visibility changes", () => {
 		const component = makeComponent({
 			preset: "custom",
-			leftSegments: ["pi"],
+			leftSegments: ["tau"],
 			rightSegments: [],
 			separator: "none",
 			showHookStatus: false,
@@ -247,7 +247,7 @@ describe("StatusLineComponent effective settings cache", () => {
 		try {
 			const component = makeComponent({
 				preset: "custom",
-				leftSegments: ["pi"],
+				leftSegments: ["tau"],
 				rightSegments: ["session_name"],
 				sessionAccent: false,
 			});

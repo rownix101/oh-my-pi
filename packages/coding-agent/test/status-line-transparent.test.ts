@@ -55,7 +55,7 @@ function buildComponent(transparent: boolean) {
 	const component = new StatusLineComponent(makeSession());
 	component.updateSettings({
 		preset: "custom",
-		leftSegments: ["pi"],
+		leftSegments: ["tau"],
 		rightSegments: ["session_name"],
 		separator: "powerline-thin",
 		sessionAccent: false,

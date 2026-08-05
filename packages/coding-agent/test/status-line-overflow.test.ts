@@ -128,7 +128,7 @@ describe("status line session accent", () => {
 		const component = new StatusLineComponent(createStatusLineSession("Named session"));
 		component.updateSettings({
 			preset: "custom",
-			leftSegments: ["pi"],
+			leftSegments: ["tau"],
 			rightSegments: ["session_name"],
 			separator: "powerline-thin",
 			sessionAccent,
@@ -167,7 +167,7 @@ describe("status line focused-agent dimming", () => {
 		const component = new StatusLineComponent(createStatusLineSession("Focused session"));
 		component.updateSettings({
 			preset: "custom",
-			leftSegments: ["pi"],
+			leftSegments: ["tau"],
 			rightSegments: ["session_name"],
 			separator: "powerline-thin",
 			sessionAccent: false,
@@ -408,7 +408,7 @@ describe("overflow: path survives before model", () => {
 		};
 		component.updateSettings({
 			preset: "custom",
-			leftSegments: ["pi", "model", "path"],
+			leftSegments: ["tau", "model", "path"],
 			rightSegments: [],
 			separator: "none",
 			sessionAccent: false,
@@ -427,7 +427,7 @@ describe("overflow: path survives before model", () => {
 				path: pathOptions,
 			},
 		} as SegmentContext;
-		const pi = renderSegment("pi", ctx).content;
+		const tau = renderSegment("tau", ctx).content;
 		const model = renderSegment("model", ctx).content;
 		const minPath = renderSegment("path", {
 			...ctx,
@@ -438,10 +438,10 @@ describe("overflow: path survives before model", () => {
 			parts.reduce((sum, part) => sum + visibleWidth(part), 0) +
 			Math.max(0, parts.length - 1) * (separatorWidth + 2) +
 			2;
-		const width = groupWidth([pi, model]) + 1;
+		const width = groupWidth([tau, model]) + 1;
 
-		expect(groupWidth([pi, model, minPath])).toBeGreaterThan(width);
-		expect(groupWidth([pi, minPath])).toBeLessThanOrEqual(width);
+		expect(groupWidth([tau, model, minPath])).toBeGreaterThan(width);
+		expect(groupWidth([tau, minPath])).toBeLessThanOrEqual(width);
 
 		const rendered = stripAnsi(component.getTopBorder(width).content);
 		expect(rendered).toContain("xyz");
