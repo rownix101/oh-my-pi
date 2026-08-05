@@ -89,3 +89,7 @@ packages/coding-agent/bench/boot-baseline.json
 /bazel-testlogs
 /bazel-pi
 /.bazelrc.user
+
+# zig native addon build artifacts
+.zig-cache/
+zig-out/
