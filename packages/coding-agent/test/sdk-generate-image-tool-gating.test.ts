@@ -2,17 +2,17 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "bun:test";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { type } from "@oh-my-pi/omptype";
-import type { AgentTool } from "@oh-my-pi/pi-agent-core";
-import { AuthStorage } from "@oh-my-pi/pi-ai";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import type { CustomTool } from "@oh-my-pi/pi-coding-agent/extensibility/custom-tools/types";
-import { createAgentSession } from "@oh-my-pi/pi-coding-agent/sdk";
-import type { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { removeSyncWithRetries, Snowflake } from "@oh-my-pi/pi-utils";
+import { type } from "@oh-my-tau/omptype";
+import type { AgentTool } from "@oh-my-tau/pi-agent-core";
+import { AuthStorage } from "@oh-my-tau/pi-ai";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { removeSyncWithRetries, Snowflake } from "@oh-my-tau/pi-utils";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import type { CustomTool } from "@oh-my-tau/tau/extensibility/custom-tools/types";
+import { createAgentSession } from "@oh-my-tau/tau/sdk";
+import type { AgentSession } from "@oh-my-tau/tau/session/agent-session";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
 
 // Regression for issue #5305: image-gen is registered as a custom tool, and
 // custom tools are force-activated regardless of the `toolNames` filter. Before

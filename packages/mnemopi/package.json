@@ -1,8 +1,8 @@
 {
   "type": "module",
-  "name": "@oh-my-pi/pi-mnemopi",
+  "name": "@oh-my-tau/pi-mnemopi",
   "version": "17.2.9",
-  "description": "Local SQLite memory engine for Oh My Pi agents",
+  "description": "Local SQLite memory engine for Oh My Tau agents",
   "homepage": "https://omp.sh",
   "author": "Can Boluk",
   "contributors": [
@@ -39,10 +39,10 @@
     "fmt": "biome format --write ."
   },
   "dependencies": {
-    "@oh-my-pi/pi-ai": "catalog:",
-    "@oh-my-pi/pi-catalog": "catalog:",
-    "@oh-my-pi/pi-natives": "catalog:",
-    "@oh-my-pi/pi-utils": "catalog:",
+    "@oh-my-tau/pi-ai": "catalog:",
+    "@oh-my-tau/pi-catalog": "catalog:",
+    "@oh-my-tau/pi-natives": "catalog:",
+    "@oh-my-tau/pi-utils": "catalog:",
     "lru-cache": "catalog:"
   },
   "peerDependencies": {

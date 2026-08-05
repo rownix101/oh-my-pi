@@ -14,18 +14,18 @@
  */
 import { afterEach, describe, expect, it, vi } from "bun:test";
 import * as path from "node:path";
-import { Agent } from "@oh-my-pi/pi-agent-core";
-import type { AssistantMessage, TextContent } from "@oh-my-pi/pi-ai";
-import * as AIError from "@oh-my-pi/pi-ai/error";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { SecretObfuscator } from "@oh-my-pi/pi-coding-agent/secrets/obfuscator";
-import { AgentSession, type AgentSessionEvent } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SILENT_ABORT_MARKER } from "@oh-my-pi/pi-coding-agent/session/messages";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import { Agent } from "@oh-my-tau/pi-agent-core";
+import type { AssistantMessage, TextContent } from "@oh-my-tau/pi-ai";
+import * as AIError from "@oh-my-tau/pi-ai/error";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { SecretObfuscator } from "@oh-my-tau/tau/secrets/obfuscator";
+import { AgentSession, type AgentSessionEvent } from "@oh-my-tau/tau/session/agent-session";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
+import { SILENT_ABORT_MARKER } from "@oh-my-tau/tau/session/messages";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
 
 function makeAbortedAssistantMessage(text = "partial draft"): AssistantMessage {
 	return {

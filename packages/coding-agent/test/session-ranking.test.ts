@@ -2,14 +2,11 @@ import { Database } from "bun:sqlite";
 import { describe, expect, it } from "bun:test";
 import * as path from "node:path";
 import { gzipSync } from "node:zlib";
-import { runGcCommand } from "@oh-my-pi/pi-coding-agent/cli/gc-cli";
-import {
-	mergeSessionRanking,
-	rankSessionSearchMatches,
-} from "@oh-my-pi/pi-coding-agent/modes/components/session-selector";
-import { listSessions, type SessionInfo } from "@oh-my-pi/pi-coding-agent/session/session-listing";
-import { MemorySessionStorage } from "@oh-my-pi/pi-coding-agent/session/session-storage";
-import { getHistoryDbPath, getSessionsDir, TempDir } from "@oh-my-pi/pi-utils";
+import { getHistoryDbPath, getSessionsDir, TempDir } from "@oh-my-tau/pi-utils";
+import { runGcCommand } from "@oh-my-tau/tau/cli/gc-cli";
+import { mergeSessionRanking, rankSessionSearchMatches } from "@oh-my-tau/tau/modes/components/session-selector";
+import { listSessions, type SessionInfo } from "@oh-my-tau/tau/session/session-listing";
+import { MemorySessionStorage } from "@oh-my-tau/tau/session/session-storage";
 
 function makeSession(id: string, overrides: Partial<SessionInfo> = {}): SessionInfo {
 	return {

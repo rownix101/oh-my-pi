@@ -15,14 +15,14 @@ import { describe, expect, it } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import type { AgentMessage } from "@oh-my-pi/pi-agent-core";
+import type { AgentMessage } from "@oh-my-tau/pi-agent-core";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
 import {
 	ADVISOR_TRANSCRIPT_FILENAME,
 	AdvisorTranscriptRecorder,
 	advisorTranscriptFilename,
 	loadAdvisorTranscriptCosts,
-} from "@oh-my-pi/pi-coding-agent/advisor/transcript-recorder";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/advisor/transcript-recorder";
 
 interface AdvisorEntry {
 	type?: string;

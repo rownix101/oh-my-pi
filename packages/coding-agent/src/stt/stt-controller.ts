@@ -1,5 +1,5 @@
-import { AudioCapture } from "@oh-my-pi/pi-natives";
-import { logger } from "@oh-my-pi/pi-utils";
+import { AudioCapture } from "@oh-my-tau/pi-natives";
+import { logger } from "@oh-my-tau/pi-utils";
 import { settings } from "../config/settings";
 import { type SttStreamHandle, sttClient } from "./asr-client";
 import { downloadSttModel, isSttModelCached } from "./downloader";

@@ -1,8 +1,8 @@
 # omptype Guide (schema authoring in this repo)
 
-Internal schemas use **`@oh-my-pi/omptype`** — an ArkType-compatible validator
+Internal schemas use **`@oh-my-tau/omptype`** — an ArkType-compatible validator
 with a lazy JIT runtime (`packages/omptype`). Author types with
-`import { type } from "@oh-my-pi/omptype"`.
+`import { type } from "@oh-my-tau/omptype"`.
 
 > **Scope rule.** Zod stays supported at the **external boundary** — `Tool.parameters`
 > accepts Zod _or_ omptype _or_ JSON Schema, and the public `pi.zod` extension API is
@@ -52,7 +52,7 @@ validate locally but degrade to their base schema on the wire.
 ## Validating (same as arktype)
 
 ```ts
-import { type } from "@oh-my-pi/omptype";
+import { type } from "@oh-my-tau/omptype";
 const out = schema(value);
 if (out instanceof type.errors) {
   // out.summary → human message; entries have .path (array) and .problem
@@ -61,13 +61,13 @@ if (out instanceof type.errors) {
 // `out` is the validated/morphed value (defaults filled, extras stripped)
 ```
 
-- Failure returns an `OmpErrors` (array of `OmpError`); `type.errors === OmpErrors`.
+- Failure returns an `TauErrors` (array of `TauError`); `type.errors === TauErrors`.
 - Validation is fast-fail: one error entry per failure.
 - Morphs never mutate the input; when defaults/`"+": "delete"`/pipes apply, a fresh
   object is returned.
 - NEVER use `.allows()` for tool validation — it skips morphs/defaults/pipes.
 - `.infer` / `.inferIn` are inference-only properties.
-- Definition mistakes (bad DSL, illegal composition) throw `OmpTypeError` at
+- Definition mistakes (bad DSL, illegal composition) throw `TauTypeError` at
   `type()` time.
 
 ## Methods
@@ -100,8 +100,8 @@ object-literal operands degrade — wrap them with `type({...})` first.
 For TypeBox-style or Zod-style authoring backed by the omptype runtime:
 
 ```ts
-import { Type, type Static } from "@oh-my-pi/omptype/typebox";
-import { z } from "@oh-my-pi/omptype/zod";
+import { Type, type Static } from "@oh-my-tau/omptype/typebox";
+import { z } from "@oh-my-tau/omptype/zod";
 ```
 
 Both produce real omptype schemas (JIT validation, `toJsonSchema`, wire

@@ -9,8 +9,8 @@
  * - No system prompt / tool catalog sections.
  */
 import { describe, expect, it } from "bun:test";
-import { formatSessionHistoryMarkdown } from "@oh-my-pi/pi-coding-agent/session/session-history-format";
-import { INTENT_FIELD } from "@oh-my-pi/pi-wire";
+import { INTENT_FIELD } from "@oh-my-tau/pi-wire";
+import { formatSessionHistoryMarkdown } from "@oh-my-tau/tau/session/session-history-format";
 
 function buildMessages(): unknown[] {
 	return [

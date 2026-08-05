@@ -4,7 +4,7 @@
  * Calls Brave's web search REST API and maps results into the unified
  * SearchResponse shape used by the web search tool.
  */
-import type { AuthStorage, FetchImpl } from "@oh-my-pi/pi-ai";
+import type { AuthStorage, FetchImpl } from "@oh-my-tau/pi-ai";
 import type { SearchResponse, SearchSource } from "../../../web/search/types";
 import { SearchProviderError } from "../../../web/search/types";
 import type { QuerySyntax, StructuredQuery } from "../query";
@@ -141,7 +141,7 @@ export async function searchBrave(params: BraveSearchParams): Promise<SearchResp
 	const apiKey = await findApiKey(params.authStorage, params.sessionId, params.signal);
 	if (!apiKey) {
 		throw new Error(
-			"Brave credentials not found. Set BRAVE_API_KEY or login with 'omp /login brave' or 'omp /login' and pick Brave.",
+			"Brave credentials not found. Set BRAVE_API_KEY or login with 'tau /login brave' or 'tau /login' and pick Brave.",
 		);
 	}
 

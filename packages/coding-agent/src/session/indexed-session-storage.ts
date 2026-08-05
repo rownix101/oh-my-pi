@@ -1,4 +1,4 @@
-import { toError } from "@oh-my-pi/pi-utils";
+import { toError } from "@oh-my-tau/pi-utils";
 import type {
 	SessionStorage,
 	SessionStorageStat,

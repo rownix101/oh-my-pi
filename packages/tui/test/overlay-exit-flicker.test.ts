@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import { type Component, type RenderScheduler, type RenderTimer, TUI } from "@oh-my-pi/pi-tui";
+import { type Component, type RenderScheduler, type RenderTimer, TUI } from "@oh-my-tau/pi-tui";
 import { VirtualTerminal } from "./virtual-terminal";
 
 // A terminal that re-reports its size when the alternate screen buffer toggles
@@ -17,7 +17,7 @@ const ENV: Record<string, string | undefined> = {
 	CMUX_SURFACE_ID: undefined,
 	CMUX_REMOTE_TRANSPORT: undefined,
 	TERM_PROGRAM: undefined,
-	PI_TUI_RESIZE_IN_PLACE: undefined,
+	TAU_TUI_RESIZE_IN_PLACE: undefined,
 };
 
 async function withEnv(patch: Record<string, string | undefined>, run: () => Promise<void>): Promise<void> {
@@ -128,7 +128,7 @@ describe("fullscreen overlay exit on alt-toggle-size terminals (#6511)", () => {
 				// The explicit opt-out must win even after runtime auto-detection.
 				// A later width drag therefore borrows the alt buffer and performs
 				// its authoritative ED3 rewrap at settle.
-				Bun.env.PI_TUI_RESIZE_IN_PLACE = "0";
+				Bun.env.TAU_TUI_RESIZE_IN_PLACE = "0";
 				const optOutWrites = writes.length;
 				term.resize(50, 10);
 				await scheduler.flushAll(term);

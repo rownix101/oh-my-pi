@@ -1,5 +1,5 @@
-/** Pipeline: `type(def)` compiles lazily; each call returns data or OmpErrors directly. */
-import { OmpErrors, type } from "../../src";
+/** Pipeline: `type(def)` compiles lazily; each call returns data or TauErrors directly. */
+import { TauErrors, type } from "../../src";
 import type { Candidate } from "../candidate";
 import type { Def } from "../ir";
 
@@ -13,6 +13,6 @@ export const omptypeCandidate: Candidate = {
 		const schema = type(def as never);
 		return (value: unknown) => schema.allows(value);
 	},
-	isErrors: result => result instanceof OmpErrors,
-	summary: result => (result instanceof OmpErrors ? result.summary : ""),
+	isErrors: result => result instanceof TauErrors,
+	summary: result => (result instanceof TauErrors ? result.summary : ""),
 };

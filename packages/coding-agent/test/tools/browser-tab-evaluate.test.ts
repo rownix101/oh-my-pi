@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "bun:test";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/sdk";
-import { BrowserTool } from "@oh-my-pi/pi-coding-agent/tools/browser";
-import { getTabsMapForTest } from "@oh-my-pi/pi-coding-agent/tools/browser/tab-supervisor";
-import * as logger from "@oh-my-pi/pi-utils/logger";
+import * as logger from "@oh-my-tau/pi-utils/logger";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import type { ToolSession } from "@oh-my-tau/tau/sdk";
+import { BrowserTool } from "@oh-my-tau/tau/tools/browser";
+import { getTabsMapForTest } from "@oh-my-tau/tau/tools/browser/tab-supervisor";
 import { chromiumAvailable } from "./chromium-probe";
 
 const CHROMIUM_AVAILABLE = await chromiumAvailable();

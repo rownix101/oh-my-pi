@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from "bun:test";
-import { executePython } from "@oh-my-pi/pi-coding-agent/eval/py/executor";
-import type { KernelExecuteOptions, KernelExecuteResult } from "@oh-my-pi/pi-coding-agent/eval/py/kernel";
-import { PythonKernel } from "@oh-my-pi/pi-coding-agent/eval/py/kernel";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { executePython } from "@oh-my-tau/tau/eval/py/executor";
+import type { KernelExecuteOptions, KernelExecuteResult } from "@oh-my-tau/tau/eval/py/kernel";
+import { PythonKernel } from "@oh-my-tau/tau/eval/py/kernel";
 
 interface KernelStub {
 	execute: (code: string, options?: KernelExecuteOptions) => Promise<KernelExecuteResult>;
@@ -55,8 +55,8 @@ describe("executePython (per-call)", () => {
 	});
 
 	it("returns a cancelled timeout result when kernel startup exceeds the deadline", async () => {
-		Bun.env.PI_PYTHON_SKIP_CHECK = "1";
-		using tempDir = TempDir.createSync("@omp-python-executor-per-call-");
+		Bun.env.TAU_PYTHON_SKIP_CHECK = "1";
+		using tempDir = TempDir.createSync("@tau-python-executor-per-call-");
 
 		PythonKernel.start = async options => await rejectOnStartupCancellation(options);
 
@@ -72,8 +72,8 @@ describe("executePython (per-call)", () => {
 	});
 
 	it("returns a cancelled timeout result when the startup budget expires before kernel creation", async () => {
-		Bun.env.PI_PYTHON_SKIP_CHECK = "1";
-		using tempDir = TempDir.createSync("@omp-python-executor-per-call-");
+		Bun.env.TAU_PYTHON_SKIP_CHECK = "1";
+		using tempDir = TempDir.createSync("@tau-python-executor-per-call-");
 
 		let nowCalls = 0;
 		Date.now = () => {
@@ -93,8 +93,8 @@ describe("executePython (per-call)", () => {
 	});
 
 	it("returns a cancelled result when caller aborts during kernel startup", async () => {
-		Bun.env.PI_PYTHON_SKIP_CHECK = "1";
-		using tempDir = TempDir.createSync("@omp-python-executor-per-call-");
+		Bun.env.TAU_PYTHON_SKIP_CHECK = "1";
+		using tempDir = TempDir.createSync("@tau-python-executor-per-call-");
 		const startupStarted = Promise.withResolvers<void>();
 
 		PythonKernel.start = async options => {
@@ -118,8 +118,8 @@ describe("executePython (per-call)", () => {
 	});
 
 	it("shuts down kernel on timed-out cancellation", async () => {
-		Bun.env.PI_PYTHON_SKIP_CHECK = "1";
-		using tempDir = TempDir.createSync("@omp-python-executor-per-call-");
+		Bun.env.TAU_PYTHON_SKIP_CHECK = "1";
+		using tempDir = TempDir.createSync("@tau-python-executor-per-call-");
 
 		let shutdownCalls = 0;
 		let executeTimeoutMs: number | undefined;

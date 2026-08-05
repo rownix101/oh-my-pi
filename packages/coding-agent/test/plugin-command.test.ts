@@ -1,9 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import Plugin from "@oh-my-pi/pi-coding-agent/commands/plugin";
-import type { CliConfig } from "@oh-my-pi/pi-utils/cli";
+import type { CliConfig } from "@oh-my-tau/pi-utils/cli";
+import Plugin from "@oh-my-tau/tau/commands/plugin";
 
 const TEST_CONFIG: CliConfig = {
-	bin: "omp",
+	bin: "tau",
 	version: "0.0.0-test",
 	commands: new Map(),
 };

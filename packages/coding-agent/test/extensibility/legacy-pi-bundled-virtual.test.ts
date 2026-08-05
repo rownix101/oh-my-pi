@@ -1,25 +1,25 @@
 import { describe, expect, it } from "bun:test";
 import * as path from "node:path";
+import { TempDir } from "@oh-my-tau/pi-utils";
 import {
 	__getLegacyPiBundledModulesGlobal,
 	__synthesizeLegacyPiBundledSourceWithModules,
 	resolveBundledVirtualSpecifier,
-} from "@oh-my-pi/pi-coding-agent/extensibility/plugins/legacy-pi-compat";
-import { TempDir } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/extensibility/plugins/legacy-pi-compat";
 import type { BunPlugin } from "bun";
 
 // Regression for issue #3423: Bun 1.3.14 made `--compile` extras unreachable
 // via every filesystem-style API. The compat layer now routes canonical
-// `@oh-my-pi/pi-*` imports through virtual modules backed by live host module
+// `@oh-my-tau/pi-*` imports through virtual modules backed by live host module
 // references. The synthesizer must preserve every named/default export.
 describe("legacy-pi bundled virtual module synthesizer (issue #3423)", () => {
 	const modules = {
-		"@oh-my-pi/pi-coding-agent": {
+		"@oh-my-tau/tau": {
 			VERSION: "16.1.17",
 			defineTool: () => undefined,
 			Type: { Object: () => undefined },
 		},
-		"@oh-my-pi/pi-utils": {
+		"@oh-my-tau/pi-utils": {
 			isCompiledBinary: () => false,
 			default: () => "default-export",
 			VERSION: "16.1.17",
@@ -31,10 +31,8 @@ describe("legacy-pi bundled virtual module synthesizer (issue #3423)", () => {
 	const globalKey = __getLegacyPiBundledModulesGlobal();
 
 	it("emits one ES named export per enumerable namespace key", () => {
-		const src = __synthesizeLegacyPiBundledSourceWithModules("@oh-my-pi/pi-coding-agent", modules);
-		expect(src).toContain(
-			`const __omp_bundled = globalThis[${JSON.stringify(globalKey)}]["@oh-my-pi/pi-coding-agent"];`,
-		);
+		const src = __synthesizeLegacyPiBundledSourceWithModules("@oh-my-tau/tau", modules);
+		expect(src).toContain(`const __omp_bundled = globalThis[${JSON.stringify(globalKey)}]["@oh-my-tau/tau"];`);
 		expect(src).toContain('export const VERSION = __omp_bundled["VERSION"];');
 		expect(src).toContain('export const defineTool = __omp_bundled["defineTool"];');
 		expect(src).toContain('export const Type = __omp_bundled["Type"];');
@@ -43,7 +41,7 @@ describe("legacy-pi bundled virtual module synthesizer (issue #3423)", () => {
 	});
 
 	it("forwards `default` through `export default` so default imports survive", () => {
-		const src = __synthesizeLegacyPiBundledSourceWithModules("@oh-my-pi/pi-utils", modules);
+		const src = __synthesizeLegacyPiBundledSourceWithModules("@oh-my-tau/pi-utils", modules);
 		expect(src).toContain("export default __omp_bundled.default;");
 		// Default and named exports coexist on the same module.
 		expect(src).toContain('export const VERSION = __omp_bundled["VERSION"];');
@@ -51,13 +49,13 @@ describe("legacy-pi bundled virtual module synthesizer (issue #3423)", () => {
 	});
 
 	it("omits `default` line when the registered namespace has no default export", () => {
-		const src = __synthesizeLegacyPiBundledSourceWithModules("@oh-my-pi/pi-coding-agent", modules);
+		const src = __synthesizeLegacyPiBundledSourceWithModules("@oh-my-tau/tau", modules);
 		expect(src).not.toContain("export default");
 	});
 
 	it("throws when asked to synthesize a key the bundled modules do not cover", () => {
-		expect(() => __synthesizeLegacyPiBundledSourceWithModules("@oh-my-pi/pi-not-bundled", modules)).toThrow(
-			/no bundled module registered for @oh-my-pi\/pi-not-bundled/,
+		expect(() => __synthesizeLegacyPiBundledSourceWithModules("@oh-my-tau/pi-not-bundled", modules)).toThrow(
+			/no bundled module registered for @oh-my-tau\/pi-not-bundled/,
 		);
 	});
 
@@ -77,7 +75,7 @@ describe("legacy-pi bundled virtual module synthesizer (issue #3423)", () => {
 		// or skipped an enumerable export.
 		Reflect.set(globalThis, globalKey, modules);
 		try {
-			const src = __synthesizeLegacyPiBundledSourceWithModules("@oh-my-pi/pi-coding-agent", modules);
+			const src = __synthesizeLegacyPiBundledSourceWithModules("@oh-my-tau/tau", modules);
 			// Strip the ES export prefix and run the body as a plain script so
 			// we can read `__omp_bundled` from the returned closure.
 			const body = src
@@ -98,39 +96,39 @@ describe("legacy-pi bundled virtual module synthesizer (issue #3423)", () => {
 	});
 
 	it("routes Bun plugin resolution through the bundled namespace so onLoad can serve extension imports", async () => {
-		using tempDir = TempDir.createSync("@omp-legacy-pi-bundled-virtual-");
+		using tempDir = TempDir.createSync("@tau-legacy-pi-bundled-virtual-");
 		const entryPath = tempDir.join("extension-entry.ts");
 		const bundlePath = tempDir.join("extension-entry.bundle.mjs");
 
 		await Bun.write(
 			entryPath,
 			[
-				'import { legacyAnswer } from "omp-legacy-pi-bundled:@oh-my-pi/pi-utils";',
+				'import { legacyAnswer } from "tau-legacy-pi-bundled:@oh-my-tau/pi-utils";',
 				"process.stdout.write(legacyAnswer);",
 				"",
 			].join("\n"),
 		);
 
-		expect(resolveBundledVirtualSpecifier("@oh-my-pi/pi-utils")).toEqual({
-			namespace: "omp-legacy-pi-bundled",
-			path: "@oh-my-pi/pi-utils",
+		expect(resolveBundledVirtualSpecifier("@oh-my-tau/pi-utils")).toEqual({
+			namespace: "tau-legacy-pi-bundled",
+			path: "@oh-my-tau/pi-utils",
 		});
-		expect(resolveBundledVirtualSpecifier("omp-legacy-pi-bundled:@oh-my-pi/pi-utils")).toEqual({
-			namespace: "omp-legacy-pi-bundled",
-			path: "@oh-my-pi/pi-utils",
+		expect(resolveBundledVirtualSpecifier("tau-legacy-pi-bundled:@oh-my-tau/pi-utils")).toEqual({
+			namespace: "tau-legacy-pi-bundled",
+			path: "@oh-my-tau/pi-utils",
 		});
 
 		const onLoadPaths: string[] = [];
 		const plugin: BunPlugin = {
-			name: "omp-legacy-pi-bundled-virtual-regression",
+			name: "tau-legacy-pi-bundled-virtual-regression",
 			setup(build) {
-				build.onResolve({ filter: /^omp-legacy-pi-bundled:.+$/, namespace: "file" }, args =>
+				build.onResolve({ filter: /^tau-legacy-pi-bundled:.+$/, namespace: "file" }, args =>
 					resolveBundledVirtualSpecifier(args.path),
 				);
-				build.onResolve({ filter: /.*/, namespace: "omp-legacy-pi-bundled" }, args =>
+				build.onResolve({ filter: /.*/, namespace: "tau-legacy-pi-bundled" }, args =>
 					resolveBundledVirtualSpecifier(args.path),
 				);
-				build.onLoad({ filter: /.*/, namespace: "omp-legacy-pi-bundled" }, args => {
+				build.onLoad({ filter: /.*/, namespace: "tau-legacy-pi-bundled" }, args => {
 					onLoadPaths.push(args.path);
 					return {
 						contents: `export const legacyAnswer = ${JSON.stringify(`served:${args.path}`)};`,
@@ -150,7 +148,7 @@ describe("legacy-pi bundled virtual module synthesizer (issue #3423)", () => {
 		const buildLogs = buildResult.logs.map(log => log.message).join("\n");
 		expect(buildResult.success, buildLogs).toBe(true);
 		await Bun.write(bundlePath, await buildResult.outputs[0]!.text());
-		expect(onLoadPaths).toEqual(["@oh-my-pi/pi-utils"]);
+		expect(onLoadPaths).toEqual(["@oh-my-tau/pi-utils"]);
 
 		const proc = Bun.spawn([process.execPath, `./${path.basename(bundlePath)}`], {
 			cwd: path.dirname(bundlePath),
@@ -165,6 +163,6 @@ describe("legacy-pi bundled virtual module synthesizer (issue #3423)", () => {
 
 		expect(exitCode, stderr).toBe(0);
 		expect(stderr).toBe("");
-		expect(stdout).toBe("served:@oh-my-pi/pi-utils");
+		expect(stdout).toBe("served:@oh-my-tau/pi-utils");
 	});
 });

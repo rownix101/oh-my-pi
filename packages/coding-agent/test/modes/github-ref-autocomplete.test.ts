@@ -1,8 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { KeybindingsManager as AppKeybindingsManager } from "@oh-my-pi/pi-coding-agent/config/keybindings";
-import { getGithubRefContext, getGithubRefSuggestions } from "@oh-my-pi/pi-coding-agent/modes/github-ref-autocomplete";
-import { createPromptActionAutocompleteProvider } from "@oh-my-pi/pi-coding-agent/modes/prompt-action-autocomplete";
-import type { SlashCommand } from "@oh-my-pi/pi-tui";
+import type { SlashCommand } from "@oh-my-tau/pi-tui";
+import { KeybindingsManager as AppKeybindingsManager } from "@oh-my-tau/tau/config/keybindings";
+import { getGithubRefContext, getGithubRefSuggestions } from "@oh-my-tau/tau/modes/github-ref-autocomplete";
+import { createPromptActionAutocompleteProvider } from "@oh-my-tau/tau/modes/prompt-action-autocomplete";
 
 function makeProvider(commands: SlashCommand[] = []) {
 	return createPromptActionAutocompleteProvider({

@@ -4,9 +4,9 @@ import {
 	generateBranchSummary,
 	prepareBranchEntries,
 	type SessionEntry,
-} from "@oh-my-pi/pi-agent-core/compaction";
-import type { AssistantMessage, Model, Usage } from "@oh-my-pi/pi-ai";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
+} from "@oh-my-tau/pi-agent-core/compaction";
+import type { AssistantMessage, Model, Usage } from "@oh-my-tau/pi-ai";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
 
 const MODEL: Model = buildModel({
 	id: "mock-model",

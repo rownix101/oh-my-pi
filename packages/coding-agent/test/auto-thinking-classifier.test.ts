@@ -1,18 +1,19 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
 import * as path from "node:path";
-import { ThinkingLevel } from "@oh-my-pi/pi-agent-core";
-import * as ai from "@oh-my-pi/pi-ai";
-import { Effort, type Model } from "@oh-my-pi/pi-ai";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
+import { ThinkingLevel } from "@oh-my-tau/pi-agent-core";
+import * as ai from "@oh-my-tau/pi-ai";
+import { Effort, type Model } from "@oh-my-tau/pi-ai";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { TempDir } from "@oh-my-tau/pi-utils";
 import {
 	classifyDifficulty,
 	parseDifficultyBucket,
 	parseDifficultyLevel,
-} from "@oh-my-pi/pi-coding-agent/auto-thinking/classifier";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
+} from "@oh-my-tau/tau/auto-thinking/classifier";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
 import {
 	AUTO_THINKING,
 	clampAutoThinkingEffort,
@@ -22,10 +23,9 @@ import {
 	parseThinkingLevel,
 	resolveProvisionalAutoLevel,
 	resolveTaskEffortLevel,
-} from "@oh-my-pi/pi-coding-agent/thinking";
-import type { TinyMemoryLocalModelKey } from "@oh-my-pi/pi-coding-agent/tiny/models";
-import { tinyModelClient } from "@oh-my-pi/pi-coding-agent/tiny/title-client";
-import { TempDir } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/thinking";
+import type { TinyMemoryLocalModelKey } from "@oh-my-tau/tau/tiny/models";
+import { tinyModelClient } from "@oh-my-tau/tau/tiny/title-client";
 
 describe("auto thinking classifier helpers", () => {
 	afterEach(() => {

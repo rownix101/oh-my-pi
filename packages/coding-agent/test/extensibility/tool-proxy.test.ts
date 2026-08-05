@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { type } from "@oh-my-pi/omptype";
-import { isArkSchema } from "@oh-my-pi/pi-ai/utils/schema";
+import { type } from "@oh-my-tau/omptype";
+import { isArkSchema } from "@oh-my-tau/pi-ai/utils/schema";
 import { applyToolProxy } from "../../src/extensibility/tool-proxy";
 
 describe("applyToolProxy", () => {

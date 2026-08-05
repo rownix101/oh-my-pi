@@ -1,4 +1,4 @@
-import { formatBytes } from "@oh-my-pi/pi-utils";
+import { formatBytes } from "@oh-my-tau/pi-utils";
 import chalk from "chalk";
 import {
 	DEFAULT_TINY_TITLE_LOCAL_MODEL_KEY,
@@ -35,7 +35,7 @@ function writeLine(text = ""): void {
 	process.stdout.write(`${text}\n`);
 }
 
-const ACTIONABLE_DOWNLOAD_ERROR_LINE = /PI_TINY_|CUDA|cuDNN|cudnn|libcudnn|tiny-title-runtime|onnxruntime-node/i;
+const ACTIONABLE_DOWNLOAD_ERROR_LINE = /TAU_TINY_|CUDA|cuDNN|cudnn|libcudnn|tiny-title-runtime|onnxruntime-node/i;
 
 function downloadErrorSummary(error: string | undefined): string | undefined {
 	const lines =

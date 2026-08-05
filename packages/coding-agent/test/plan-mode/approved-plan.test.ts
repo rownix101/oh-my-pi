@@ -5,8 +5,8 @@ import {
 	planFileUrlForSlug,
 	resolveApprovedPlan,
 	resolvePlanTitle,
-} from "@oh-my-pi/pi-coding-agent/plan-mode/approved-plan";
-import { normalizeLocalScheme } from "@oh-my-pi/pi-coding-agent/tools/path-utils";
+} from "@oh-my-tau/tau/plan-mode/approved-plan";
+import { normalizeLocalScheme } from "@oh-my-tau/tau/tools/path-utils";
 
 describe("planFileUrlForSlug", () => {
 	it("maps a slug to its local plan URL", () => {

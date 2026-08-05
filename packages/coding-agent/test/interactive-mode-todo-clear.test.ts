@@ -1,18 +1,18 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import * as path from "node:path";
-import { Agent } from "@oh-my-pi/pi-agent-core";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { InteractiveMode } from "@oh-my-pi/pi-coding-agent/modes/interactive-mode";
-import { initTheme, theme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { TASK_SUBAGENT_LIFECYCLE_CHANNEL } from "@oh-my-pi/pi-coding-agent/task";
-import type { TodoPhase } from "@oh-my-pi/pi-coding-agent/tools/todo";
-import { EventBus } from "@oh-my-pi/pi-coding-agent/utils/event-bus";
-import type { NativeScrollbackLiveRegion } from "@oh-my-pi/pi-tui";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import { Agent } from "@oh-my-tau/pi-agent-core";
+import type { NativeScrollbackLiveRegion } from "@oh-my-tau/pi-tui";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { InteractiveMode } from "@oh-my-tau/tau/modes/interactive-mode";
+import { initTheme, theme } from "@oh-my-tau/tau/modes/theme/theme";
+import { AgentSession } from "@oh-my-tau/tau/session/agent-session";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
+import { TASK_SUBAGENT_LIFECYCLE_CHANNEL } from "@oh-my-tau/tau/task";
+import type { TodoPhase } from "@oh-my-tau/tau/tools/todo";
+import { EventBus } from "@oh-my-tau/tau/utils/event-bus";
 
 function renderTodos(mode: InteractiveMode): string {
 	return Bun.stripANSI(mode.todoContainer.render(120).join("\n"));

@@ -1,30 +1,27 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
-import { Agent, AgentBusyError, ThinkingLevel } from "@oh-my-pi/pi-agent-core";
-import type { AssistantMessage, Usage } from "@oh-my-pi/pi-ai";
-import * as AIError from "@oh-my-pi/pi-ai/error";
-import { KeybindingsManager } from "@oh-my-pi/pi-coding-agent/config/keybindings";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { resolveLocalUrlToPath } from "@oh-my-pi/pi-coding-agent/internal-urls";
-import { AssistantMessageComponent } from "@oh-my-pi/pi-coding-agent/modes/components/assistant-message";
-import type { HookSelectorSlider } from "@oh-my-pi/pi-coding-agent/modes/components/hook-selector";
-import {
-	type PlanReviewAnnotationState,
-	PlanReviewOverlay,
-} from "@oh-my-pi/pi-coding-agent/modes/components/plan-review-overlay";
-import { InteractiveMode } from "@oh-my-pi/pi-coding-agent/modes/interactive-mode";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { SubmittedUserInput } from "@oh-my-pi/pi-coding-agent/modes/types";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SILENT_ABORT_MARKER, USER_INTERRUPT_LABEL } from "@oh-my-pi/pi-coding-agent/session/messages";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { AUTO_THINKING } from "@oh-my-pi/pi-coding-agent/thinking";
-import * as clipboard from "@oh-my-pi/pi-coding-agent/utils/clipboard";
-import { type OverlayHandle, type OverlayOptions, setKeybindings, Text } from "@oh-my-pi/pi-tui";
-import { formatNumber, TempDir } from "@oh-my-pi/pi-utils";
+import { Agent, AgentBusyError, ThinkingLevel } from "@oh-my-tau/pi-agent-core";
+import type { AssistantMessage, Usage } from "@oh-my-tau/pi-ai";
+import * as AIError from "@oh-my-tau/pi-ai/error";
+import { type OverlayHandle, type OverlayOptions, setKeybindings, Text } from "@oh-my-tau/pi-tui";
+import { formatNumber, TempDir } from "@oh-my-tau/pi-utils";
+import { KeybindingsManager } from "@oh-my-tau/tau/config/keybindings";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { resolveLocalUrlToPath } from "@oh-my-tau/tau/internal-urls";
+import { AssistantMessageComponent } from "@oh-my-tau/tau/modes/components/assistant-message";
+import type { HookSelectorSlider } from "@oh-my-tau/tau/modes/components/hook-selector";
+import { type PlanReviewAnnotationState, PlanReviewOverlay } from "@oh-my-tau/tau/modes/components/plan-review-overlay";
+import { InteractiveMode } from "@oh-my-tau/tau/modes/interactive-mode";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
+import type { SubmittedUserInput } from "@oh-my-tau/tau/modes/types";
+import { AgentSession } from "@oh-my-tau/tau/session/agent-session";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
+import { SILENT_ABORT_MARKER, USER_INTERRUPT_LABEL } from "@oh-my-tau/tau/session/messages";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
+import { AUTO_THINKING } from "@oh-my-tau/tau/thinking";
+import * as clipboard from "@oh-my-tau/tau/utils/clipboard";
 
 /**
  * Matches the plan-approved synthetic-prompt dispatch. `#approvePlan` calls

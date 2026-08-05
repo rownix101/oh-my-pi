@@ -1,9 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import * as path from "node:path";
-import type { AuthStorage, FetchImpl } from "@oh-my-pi/pi-ai";
-import { AuthStorage as CodingAuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { searchAnthropic } from "@oh-my-pi/pi-coding-agent/web/search/providers/anthropic";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import type { AuthStorage, FetchImpl } from "@oh-my-tau/pi-ai";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { AuthStorage as CodingAuthStorage } from "@oh-my-tau/tau/session/auth-storage";
+import { searchAnthropic } from "@oh-my-tau/tau/web/search/providers/anthropic";
 
 function makeCaptureFetch(): { fetch: FetchImpl; body: () => Record<string, unknown> | undefined } {
 	let captured: Record<string, unknown> | undefined;

@@ -1,7 +1,7 @@
 /**
  * CLI argument parsing and help display
  */
-import { $env, APP_NAME, logger } from "@oh-my-pi/pi-utils";
+import { $env, APP_NAME, logger } from "@oh-my-tau/pi-utils";
 import chalk from "chalk";
 import type { ServiceTierOpenAISettingValue } from "../config/service-tier";
 import { CLI_THINKING_LEVELS, type ConfiguredThinkingLevel, parseCliThinkingLevel } from "../thinking";
@@ -99,7 +99,7 @@ export interface Args {
 /**
  * Runtime dependencies the data-driven setters need. Constructed once at
  * module load and passed to every {@link STRING_SETTERS} call so the
- * setter table itself can stay free of `@oh-my-pi/pi-utils` runtime imports
+ * setter table itself can stay free of `@oh-my-tau/pi-utils` runtime imports
  * (which would otherwise trip the profile bootstrap's env-init ordering).
  */
 const PARSE_DEPS: ParseDeps = {
@@ -150,7 +150,7 @@ export function parseArgs(inputArgs: string[], extensionFlags?: Map<string, { ty
 		fileArgs: [],
 		unknownFlags: new Map(),
 		unrecognizedFlags: [],
-		sessionDir: $env.PI_CODING_AGENT_SESSION_DIR || undefined,
+		sessionDir: $env.TAU_CODING_AGENT_SESSION_DIR || undefined,
 	};
 
 	// `--` ends option parsing (POSIX end-of-options). Everything after it is

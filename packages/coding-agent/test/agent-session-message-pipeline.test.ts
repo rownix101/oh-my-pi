@@ -5,7 +5,7 @@ import {
 	type AgentTool,
 	AppendOnlyContextManager,
 	type StreamFn,
-} from "@oh-my-pi/pi-agent-core";
+} from "@oh-my-tau/pi-agent-core";
 import {
 	type Api,
 	type Context,
@@ -17,21 +17,21 @@ import {
 	registerCustomApi,
 	type SimpleStreamOptions,
 	type TextContent,
-} from "@oh-my-pi/pi-ai";
-import { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/utils/event-stream";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import * as memoryBackend from "@oh-my-pi/pi-coding-agent/memory-backend";
-import type { MemoryBackend } from "@oh-my-pi/pi-coding-agent/memory-backend/types";
-import { type MnemopiSessionState, setMnemopiSessionState } from "@oh-my-pi/pi-coding-agent/mnemopi/state";
-import { createAgentSession, type ExtensionContext, type ExtensionFactory } from "@oh-my-pi/pi-coding-agent/sdk";
-import { obfuscateProviderContext, SecretObfuscator } from "@oh-my-pi/pi-coding-agent/secrets";
-import { AgentSession, type AgentSessionEvent } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { convertToLlm, wrapSteeringForModel } from "@oh-my-pi/pi-coding-agent/session/messages";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { TempDir } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/pi-ai";
+import { AssistantMessageEventStream } from "@oh-my-tau/pi-ai/utils/event-stream";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import * as memoryBackend from "@oh-my-tau/tau/memory-backend";
+import type { MemoryBackend } from "@oh-my-tau/tau/memory-backend/types";
+import { type MnemopiSessionState, setMnemopiSessionState } from "@oh-my-tau/tau/mnemopi/state";
+import { createAgentSession, type ExtensionContext, type ExtensionFactory } from "@oh-my-tau/tau/sdk";
+import { obfuscateProviderContext, SecretObfuscator } from "@oh-my-tau/tau/secrets";
+import { AgentSession, type AgentSessionEvent } from "@oh-my-tau/tau/session/agent-session";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
+import { convertToLlm, wrapSteeringForModel } from "@oh-my-tau/tau/session/messages";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
 import { createAssistantMessage } from "./helpers/agent-session-setup";
 
 function createAgent(): Agent {
@@ -66,15 +66,15 @@ function getConvertedUserText(message: Message | undefined): string {
 }
 
 async function withNativeDialectEnv<T>(fn: () => Promise<T>): Promise<T> {
-	const previous = Bun.env.PI_DIALECT;
-	delete Bun.env.PI_DIALECT;
+	const previous = Bun.env.TAU_DIALECT;
+	delete Bun.env.TAU_DIALECT;
 	try {
 		return await fn();
 	} finally {
 		if (previous === undefined) {
-			delete Bun.env.PI_DIALECT;
+			delete Bun.env.TAU_DIALECT;
 		} else {
-			Bun.env.PI_DIALECT = previous;
+			Bun.env.TAU_DIALECT = previous;
 		}
 	}
 }

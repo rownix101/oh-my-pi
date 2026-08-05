@@ -10,8 +10,8 @@ import {
 	filterFacts,
 	initAnnotations,
 	queryAnnotations,
-} from "@oh-my-pi/pi-mnemopi/core/annotations";
-import { openDatabase } from "@oh-my-pi/pi-mnemopi/db";
+} from "@oh-my-tau/pi-mnemopi/core/annotations";
+import { openDatabase } from "@oh-my-tau/pi-mnemopi/db";
 
 const cleanup: string[] = [];
 

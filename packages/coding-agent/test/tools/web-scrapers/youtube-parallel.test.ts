@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import * as toolsManager from "@oh-my-pi/pi-coding-agent/utils/tools-manager";
-import * as parallelModule from "@oh-my-pi/pi-coding-agent/web/parallel";
-import { handleYouTube } from "@oh-my-pi/pi-coding-agent/web/scrapers/youtube";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import * as toolsManager from "@oh-my-tau/tau/utils/tools-manager";
+import * as parallelModule from "@oh-my-tau/tau/web/parallel";
+import { handleYouTube } from "@oh-my-tau/tau/web/scrapers/youtube";
 
 describe("handleYouTube with Parallel extract", () => {
 	beforeEach(async () => {

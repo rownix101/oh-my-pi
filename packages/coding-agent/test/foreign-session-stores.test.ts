@@ -14,7 +14,7 @@ import { FileSessionStorage } from "../src/session/session-storage";
 let tempRoot: string;
 
 beforeEach(async () => {
-	tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "omp-foreign-sessions-"));
+	tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "tau-foreign-sessions-"));
 });
 
 afterEach(async () => {
@@ -302,9 +302,9 @@ describe("CodexSessionStore", () => {
 });
 
 describe("foreign session persistence", () => {
-	it("writes a fresh OMP identity with source provenance", async () => {
+	it("writes a fresh TAU identity with source provenance", async () => {
 		const { info, store } = await createClaudeFixture();
-		const sessionDir = path.join(tempRoot, "omp-sessions");
+		const sessionDir = path.join(tempRoot, "tau-sessions");
 
 		const persisted = await persistForeignSession(store, info, { sessionDir, suppressBreadcrumb: true });
 		const sessionFile = persisted.getSessionFile();

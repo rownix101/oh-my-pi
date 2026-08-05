@@ -35,7 +35,7 @@ Collected entries contain normalized forward-slash relative paths and file types
 
 Traversal-adjacent parallel work uses a shared Rayon pool:
 
-- `PI_WALK_WORKERS` defaults to `4`
+- `TAU_WALK_WORKERS` defaults to `4`
 - `0` auto-detects available parallelism
 - `1` forces serial work
 - helper operations parallelize only at 256 or more items

@@ -1,17 +1,13 @@
 import { afterEach, describe, expect, it } from "bun:test";
-import {
-	disposeAllKernelSessions,
-	disposeKernelSessionsByOwner,
-	executePython,
-} from "@oh-my-pi/pi-coding-agent/eval/py/executor";
+import { disposeAllKernelSessions, disposeKernelSessionsByOwner, executePython } from "@oh-my-tau/tau/eval/py/executor";
 import {
 	type KernelExecuteOptions,
 	type KernelExecuteResult,
 	type KernelShutdownResult,
 	PythonKernel,
-} from "@oh-my-pi/pi-coding-agent/eval/py/kernel";
+} from "@oh-my-tau/tau/eval/py/kernel";
 
-Bun.env.PI_PYTHON_SKIP_CHECK = "1";
+Bun.env.TAU_PYTHON_SKIP_CHECK = "1";
 
 class FakeKernel {
 	#result: KernelExecuteResult;

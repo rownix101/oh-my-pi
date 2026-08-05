@@ -1,8 +1,8 @@
 import type { Effort } from "./effort";
 
-// Re-exported from @oh-my-pi/pi-utils so the whole workspace shares one
+// Re-exported from @oh-my-tau/pi-utils so the whole workspace shares one
 // `fetch`-compatible signature (tls-fetch's wrappers produce/accept it).
-export type { FetchImpl } from "@oh-my-pi/pi-utils";
+export type { FetchImpl } from "@oh-my-tau/pi-utils";
 export type { KnownProvider } from "./provider-models/descriptors";
 
 export type KnownApi =
@@ -406,8 +406,8 @@ export interface AnthropicCompat {
 	 * Set to 0 to disable the inter-event idle watchdog entirely, matching
 	 * `OpenAICompat.streamIdleTimeoutMs`.
 	 *
-	 * When unset, direct Anthropic streams use `PI_STREAM_IDLE_TIMEOUT_MS`,
-	 * then the legacy `PI_OPENAI_STREAM_IDLE_TIMEOUT_MS` alias, then 300s.
+	 * When unset, direct Anthropic streams use `TAU_STREAM_IDLE_TIMEOUT_MS`,
+	 * then the legacy `TAU_OPENAI_STREAM_IDLE_TIMEOUT_MS` alias, then 300s.
 	 */
 	streamIdleTimeoutMs?: number;
 	/**
@@ -715,7 +715,7 @@ export interface ResolvedOpenAIResponsesCompat extends ResolvedOpenAISharedCompa
 
 /**
  * OpenRouter is a pseudo API: runtime dispatch can use either Responses
- * (default) or Chat Completions (`PI_OPENROUTER_RESPONSES=0`) with the same
+ * (default) or Chat Completions (`TAU_OPENROUTER_RESPONSES=0`) with the same
  * model object, so its resolved compat must satisfy both handlers.
  */
 export type ResolvedOpenRouterCompat = ResolvedOpenAICompat & ResolvedOpenAIResponsesCompat;
@@ -724,8 +724,8 @@ export type ResolvedOpenRouterCompat = ResolvedOpenAICompat & ResolvedOpenAIResp
 export type ResolvedAnthropicCompat = Required<Omit<AnthropicCompat, "streamIdleTimeoutMs">> & {
 	/**
 	 * Stream-watchdog idle-timeout fallback in ms for slow reasoning hosts; 0 disables the idle watchdog.
-	 * Undefined defers to `PI_STREAM_IDLE_TIMEOUT_MS`, then the legacy
-	 * `PI_OPENAI_STREAM_IDLE_TIMEOUT_MS` alias, then 300s.
+	 * Undefined defers to `TAU_STREAM_IDLE_TIMEOUT_MS`, then the legacy
+	 * `TAU_OPENAI_STREAM_IDLE_TIMEOUT_MS` alias, then 300s.
 	 */
 	streamIdleTimeoutMs?: number;
 	/**
@@ -833,7 +833,7 @@ export interface Model<TApi extends Api = Api> {
 	input: ("text" | "image")[];
 	/**
 	 * Decoder family used for image inputs when it has narrower format support
-	 * than OMP's general image pipeline. `stb` local backends reject WebP.
+	 * than TAU's general image pipeline. `stb` local backends reject WebP.
 	 */
 	imageInputDecoder?: "stb";
 	/**
@@ -869,7 +869,7 @@ export interface Model<TApi extends Api = Api> {
 	 * the wire field is suppressed.
 	 *
 	 * Use this for proxies (notably Ollama) that forward to a backend whose true
-	 * output limit OMP cannot discover — sending the wrong value triggers 400s
+	 * output limit TAU cannot discover — sending the wrong value triggers 400s
 	 * from the upstream provider.
 	 */
 	omitMaxOutputTokens?: boolean;
@@ -878,11 +878,11 @@ export interface Model<TApi extends Api = Api> {
 	 * Streaming transport override. When `"pi-native"`, `streamSimple` routes
 	 * the request to the model's `baseUrl` via the auth-gateway's
 	 * `POST /v1/pi/stream` endpoint instead of dispatching the per-API
-	 * provider client. The `baseUrl` must point at an `omp auth-gateway`
+	 * provider client. The `baseUrl` must point at an `tau auth-gateway`
 	 * (or compatible) host; `headers.Authorization` (or `apiKey` resolved by
 	 * the registry) carries the gateway bearer.
 	 *
-	 * Used by containerized omp installs (e.g. robomp slots) to route every
+	 * Used by containerized tau installs (e.g. robomp slots) to route every
 	 * LLM call through a sidecar gateway that holds the real provider
 	 * credentials. The model's other metadata (pricing, context window,
 	 * thinking config, …) still resolves locally; only the streaming

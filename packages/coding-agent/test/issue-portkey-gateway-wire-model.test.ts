@@ -2,12 +2,12 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { Effort } from "@oh-my-pi/pi-catalog/effort";
-import { resolveWireModelId } from "@oh-my-pi/pi-catalog/model-thinking";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { resetSettingsForTest } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { removeSyncWithRetries, Snowflake } from "@oh-my-pi/pi-utils";
+import { Effort } from "@oh-my-tau/pi-catalog/effort";
+import { resolveWireModelId } from "@oh-my-tau/pi-catalog/model-thinking";
+import { removeSyncWithRetries, Snowflake } from "@oh-my-tau/pi-utils";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { resetSettingsForTest } from "@oh-my-tau/tau/config/settings";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
 
 describe("Portkey gateway custom models", () => {
 	let tempDir: string;

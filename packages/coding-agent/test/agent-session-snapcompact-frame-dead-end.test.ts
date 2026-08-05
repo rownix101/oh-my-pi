@@ -1,19 +1,19 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { Agent, RESCUE_SHAKE_CONFIG } from "@oh-my-pi/pi-agent-core";
-import * as compactionModule from "@oh-my-pi/pi-agent-core/compaction";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { loadExtensions } from "@oh-my-pi/pi-coding-agent/extensibility/extensions/loader";
-import { ExtensionRunner } from "@oh-my-pi/pi-coding-agent/extensibility/extensions/runner";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import type { CompactionEntry } from "@oh-my-pi/pi-coding-agent/session/session-entries";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { getProjectAgentDir, TempDir } from "@oh-my-pi/pi-utils";
-import * as snapcompact from "@oh-my-pi/snapcompact";
+import { Agent, RESCUE_SHAKE_CONFIG } from "@oh-my-tau/pi-agent-core";
+import * as compactionModule from "@oh-my-tau/pi-agent-core/compaction";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { getProjectAgentDir, TempDir } from "@oh-my-tau/pi-utils";
+import * as snapcompact from "@oh-my-tau/snapcompact";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { loadExtensions } from "@oh-my-tau/tau/extensibility/extensions/loader";
+import { ExtensionRunner } from "@oh-my-tau/tau/extensibility/extensions/runner";
+import { AgentSession } from "@oh-my-tau/tau/session/agent-session";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
+import type { CompactionEntry } from "@oh-my-tau/tau/session/session-entries";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
 
 /**
  * Regression test for the snapcompact frame dead-end.

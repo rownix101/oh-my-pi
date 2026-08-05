@@ -2,22 +2,22 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import { AuthStorage, SqliteAuthCredentialStore } from "@oh-my-pi/pi-ai";
+import { AuthStorage, SqliteAuthCredentialStore } from "@oh-my-tau/pi-ai";
 import {
 	type AuthBrokerServerHandle,
 	readAuthBrokerSnapshotCache,
 	type SnapshotResponse,
 	startAuthBroker,
 	writeAuthBrokerSnapshotCache,
-} from "@oh-my-pi/pi-ai/auth-broker";
-import { discoverAuthStorage } from "@oh-my-pi/pi-coding-agent/sdk";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/pi-ai/auth-broker";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
+import { discoverAuthStorage } from "@oh-my-tau/tau/sdk";
 
 const ENV_KEYS = [
-	"OMP_AUTH_BROKER_URL",
-	"OMP_AUTH_BROKER_TOKEN",
-	"OMP_AUTH_BROKER_SNAPSHOT_CACHE",
-	"OMP_AUTH_BROKER_SNAPSHOT_TTL_MS",
+	"TAU_AUTH_BROKER_URL",
+	"TAU_AUTH_BROKER_TOKEN",
+	"TAU_AUTH_BROKER_SNAPSHOT_CACHE",
+	"TAU_AUTH_BROKER_SNAPSHOT_TTL_MS",
 ] as const;
 const PROVIDER = "unit-auth-broker-cache";
 const TOKEN = "coding-agent-cache-token";
@@ -75,10 +75,10 @@ describe("discoverAuthStorage auth-broker snapshot cache", () => {
 	test("boots from a fresh encrypted cache when the broker is down", async () => {
 		const cachePath = path.join(tempDir, "snapshot.enc");
 		const downUrl = "http://127.0.0.1:1";
-		process.env.OMP_AUTH_BROKER_URL = downUrl;
-		process.env.OMP_AUTH_BROKER_TOKEN = TOKEN;
-		process.env.OMP_AUTH_BROKER_SNAPSHOT_CACHE = cachePath;
-		process.env.OMP_AUTH_BROKER_SNAPSHOT_TTL_MS = "3600000";
+		process.env.TAU_AUTH_BROKER_URL = downUrl;
+		process.env.TAU_AUTH_BROKER_TOKEN = TOKEN;
+		process.env.TAU_AUTH_BROKER_SNAPSHOT_CACHE = cachePath;
+		process.env.TAU_AUTH_BROKER_SNAPSHOT_TTL_MS = "3600000";
 		await writeAuthBrokerSnapshotCache({
 			path: cachePath,
 			token: TOKEN,
@@ -109,10 +109,10 @@ describe("discoverAuthStorage auth-broker snapshot cache", () => {
 				bearerTokens: [TOKEN],
 				disableRefresher: true,
 			});
-			process.env.OMP_AUTH_BROKER_URL = handle.url;
-			process.env.OMP_AUTH_BROKER_TOKEN = TOKEN;
-			process.env.OMP_AUTH_BROKER_SNAPSHOT_CACHE = cachePath;
-			process.env.OMP_AUTH_BROKER_SNAPSHOT_TTL_MS = "3600000";
+			process.env.TAU_AUTH_BROKER_URL = handle.url;
+			process.env.TAU_AUTH_BROKER_TOKEN = TOKEN;
+			process.env.TAU_AUTH_BROKER_SNAPSHOT_CACHE = cachePath;
+			process.env.TAU_AUTH_BROKER_SNAPSHOT_TTL_MS = "3600000";
 
 			storage = await discoverAuthStorage(tempDir);
 			expect(await storage.getApiKey(PROVIDER)).toBe("broker-api-key");
@@ -150,10 +150,10 @@ describe("discoverAuthStorage auth-broker snapshot cache", () => {
 		const url = server.url.toString();
 		let storage: AuthStorage | undefined;
 		try {
-			process.env.OMP_AUTH_BROKER_URL = url;
-			process.env.OMP_AUTH_BROKER_TOKEN = TOKEN;
-			process.env.OMP_AUTH_BROKER_SNAPSHOT_CACHE = cachePath;
-			process.env.OMP_AUTH_BROKER_SNAPSHOT_TTL_MS = "3600000";
+			process.env.TAU_AUTH_BROKER_URL = url;
+			process.env.TAU_AUTH_BROKER_TOKEN = TOKEN;
+			process.env.TAU_AUTH_BROKER_SNAPSHOT_CACHE = cachePath;
+			process.env.TAU_AUTH_BROKER_SNAPSHOT_TTL_MS = "3600000";
 			await writeAuthBrokerSnapshotCache({
 				path: cachePath,
 				token: TOKEN,
@@ -177,10 +177,10 @@ describe("discoverAuthStorage auth-broker snapshot cache", () => {
 		});
 		const url = server.url.toString();
 		try {
-			process.env.OMP_AUTH_BROKER_URL = url;
-			process.env.OMP_AUTH_BROKER_TOKEN = TOKEN;
-			process.env.OMP_AUTH_BROKER_SNAPSHOT_CACHE = cachePath;
-			process.env.OMP_AUTH_BROKER_SNAPSHOT_TTL_MS = "3600000";
+			process.env.TAU_AUTH_BROKER_URL = url;
+			process.env.TAU_AUTH_BROKER_TOKEN = TOKEN;
+			process.env.TAU_AUTH_BROKER_SNAPSHOT_CACHE = cachePath;
+			process.env.TAU_AUTH_BROKER_SNAPSHOT_TTL_MS = "3600000";
 			await writeAuthBrokerSnapshotCache({
 				path: cachePath,
 				token: TOKEN,
@@ -209,10 +209,10 @@ describe("discoverAuthStorage auth-broker snapshot cache", () => {
 				bearerTokens: [TOKEN],
 				disableRefresher: true,
 			});
-			process.env.OMP_AUTH_BROKER_URL = handle.url;
-			process.env.OMP_AUTH_BROKER_TOKEN = TOKEN;
-			process.env.OMP_AUTH_BROKER_SNAPSHOT_CACHE = cachePath;
-			process.env.OMP_AUTH_BROKER_SNAPSHOT_TTL_MS = "3600000";
+			process.env.TAU_AUTH_BROKER_URL = handle.url;
+			process.env.TAU_AUTH_BROKER_TOKEN = TOKEN;
+			process.env.TAU_AUTH_BROKER_SNAPSHOT_CACHE = cachePath;
+			process.env.TAU_AUTH_BROKER_SNAPSHOT_TTL_MS = "3600000";
 			await writeAuthBrokerSnapshotCache({
 				path: cachePath,
 				token: TOKEN,

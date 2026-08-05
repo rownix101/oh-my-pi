@@ -11,7 +11,7 @@
  * behavior: the result validates every constraint the schema can express in
  * omptype IR and passes the rest through.
  */
-import { OmpTypeError } from "./errors";
+import { TauTypeError } from "./errors";
 import { type EmbeddableSchema, type IR, IR_BRAND, type PropIR, type TupleItemIR } from "./ir";
 import { keywordIR, patternIR } from "./keywords";
 import { type BaseType, type } from "./type";
@@ -46,10 +46,10 @@ class Importer {
 			target = this.#root;
 		} else {
 			const defsMatch = /^#\/(\$defs|definitions)\/(.+)$/.exec(ref);
-			if (defsMatch === null) throw new OmpTypeError(`unsupported $ref: ${ref}`);
+			if (defsMatch === null) throw new TauTypeError(`unsupported $ref: ${ref}`);
 			const defs = this.#root[defsMatch[1]];
 			target = typeof defs === "object" && defs !== null ? (defs as JsonSchema)[defsMatch[2]] : undefined;
-			if (target === undefined) throw new OmpTypeError(`unresolved $ref: ${ref}`);
+			if (target === undefined) throw new TauTypeError(`unresolved $ref: ${ref}`);
 		}
 
 		// Register the alias before lowering so recursive references resolve
@@ -71,7 +71,7 @@ class Importer {
 		if (schema === true) return { k: "unknown" };
 		if (schema === false) return { k: "never" };
 		if (typeof schema !== "object" || schema === null) {
-			throw new OmpTypeError("JSON Schema nodes must be booleans or objects");
+			throw new TauTypeError("JSON Schema nodes must be booleans or objects");
 		}
 		const node = schema as JsonSchema;
 		const desc = typeof node.description === "string" ? node.description : undefined;
@@ -142,7 +142,7 @@ class Importer {
 			case "array":
 				return this.#lowerArray(node);
 			default:
-				throw new OmpTypeError(`unsupported JSON Schema type: ${kind}`);
+				throw new TauTypeError(`unsupported JSON Schema type: ${kind}`);
 		}
 	}
 
@@ -215,7 +215,7 @@ class Importer {
  * Build a callable omptype schema from a JSON Schema document.
  *
  * # Errors
- * Throws {@link OmpTypeError} on malformed nodes, unresolvable `$ref`s, or
+ * Throws {@link TauTypeError} on malformed nodes, unresolvable `$ref`s, or
  * types omptype cannot represent.
  */
 export function fromJsonSchema(schema: unknown): BaseType {

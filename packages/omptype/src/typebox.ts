@@ -1,6 +1,6 @@
-import { OmpTypeError } from "./errors";
+import { TauTypeError } from "./errors";
 import type { Def, EmbeddableSchema } from "./ir";
-import { type NarrowContext, type Type as OmpType, type ToJsonSchemaOptions, type } from "./type";
+import { type NarrowContext, type Type as TauType, type ToJsonSchemaOptions, type } from "./type";
 
 export interface Meta {
 	title?: string;
@@ -81,7 +81,7 @@ export interface TSchema extends AnySchema {
 }
 
 /** Schema carrying a statically known type; every `TXxx` alias resolves here. */
-export type TTyped<T> = OmpType<T> & LegacyTypeBoxCompat<T>;
+export type TTyped<T> = TauType<T> & LegacyTypeBoxCompat<T>;
 export type Static<T extends AnySchema> = T["infer"];
 export type TAny = TTyped<unknown>;
 export type TUnknown = TTyped<unknown>;
@@ -123,7 +123,7 @@ type RequiredProps<P extends Record<string, AnySchema>> = {
 	[K in keyof P]: P[K] extends TOptional<infer E> ? E : P[K];
 };
 
-interface RuntimeType<T> extends OmpType<T> {
+interface RuntimeType<T> extends TauType<T> {
 	[OPTIONAL_INNER]?: AnySchema;
 	[OBJECT_INFO]?: ObjectInfo;
 	describe(description: string): RuntimeType<T>;
@@ -157,7 +157,7 @@ function validationFailure(message: string): TypeBoxValidationFailure {
 	return { message };
 }
 
-function withLegacyCompat<T>(schema: OmpType<T>): CompatRuntime<T> {
+function withLegacyCompat<T>(schema: TauType<T>): CompatRuntime<T> {
 	const compatSchema = schema as unknown as CompatRuntime<T>;
 	if (!Object.hasOwn(compatSchema, "__validator")) {
 		Object.defineProperty(compatSchema, "__validator", {
@@ -197,7 +197,7 @@ function withJsonSchemaKeywords<T>(schema: CompatRuntime<T>, keywords: Record<st
 }
 
 function checkFiniteOption(name: string, value: number | undefined): void {
-	if (value !== undefined && !Number.isFinite(value)) throw new OmpTypeError(`${name} must be finite`);
+	if (value !== undefined && !Number.isFinite(value)) throw new TauTypeError(`${name} must be finite`);
 }
 
 function tString(opts?: StringOpts): TString {
@@ -211,7 +211,7 @@ function tString(opts?: StringOpts): TString {
 		try {
 			regex = new RegExp(opts.pattern);
 		} catch {
-			throw new OmpTypeError(`invalid regular expression pattern ${JSON.stringify(opts.pattern)}`);
+			throw new TauTypeError(`invalid regular expression pattern ${JSON.stringify(opts.pattern)}`);
 		}
 		schema = schema.narrow((value, ctx) => regex.test(value) || ctx.mustBe(`a string matching ${opts.pattern}`));
 	}
@@ -255,7 +255,7 @@ function tNumber(opts?: NumberOpts, integer = false): TNumber {
 		checkFiniteOption(key, opts?.[key]);
 	}
 	if (opts?.multipleOf !== undefined && opts.multipleOf <= 0)
-		throw new OmpTypeError("multipleOf must be greater than zero");
+		throw new TauTypeError("multipleOf must be greater than zero");
 	let lower: { value: number; exclusive: boolean } | undefined;
 	if (opts?.minimum !== undefined) lower = { value: opts.minimum, exclusive: false };
 	if (opts?.exclusiveMinimum !== undefined && (!lower || opts.exclusiveMinimum >= lower.value)) {
@@ -332,7 +332,7 @@ function tIntersect<const E extends readonly AnySchema[]>(
 	try {
 		for (let i = 1; i < schemas.length; i++) result = result.and(schemas[i]);
 	} catch (error) {
-		if (error instanceof OmpTypeError) return applyMeta(validateAll(), opts);
+		if (error instanceof TauTypeError) return applyMeta(validateAll(), opts);
 		throw error;
 	}
 	return asSchema<UnionToIntersection<Static<E[number]>>>(applyMeta(result, opts));
@@ -450,7 +450,7 @@ function tNullable<E extends AnySchema>(schema: E, opts?: Meta): TTyped<Static<E
 
 function requireObject(schema: AnySchema, operation: string): ObjectInfo {
 	const info = asRuntime<unknown>(schema)[OBJECT_INFO];
-	if (!info) throw new OmpTypeError(`Type.${operation} requires a schema created by Type.Object`);
+	if (!info) throw new TauTypeError(`Type.${operation} requires a schema created by Type.Object`);
 	return info;
 }
 
@@ -504,7 +504,7 @@ function tComposite<const E extends readonly TObject<Record<string, AnySchema>>[
 function tUnsafe<T = unknown>(_jsonSchema: Record<string, unknown> = {}): TUnsafe<T> {
 	// Raw JSON Schema is accepted for source compatibility but is not retained or validated:
 	// omptype cannot honestly implement that contract without importing a second validator.
-	return withLegacyCompat(type.unknown as OmpType<T>);
+	return withLegacyCompat(type.unknown as TauType<T>);
 }
 
 export const Type = {

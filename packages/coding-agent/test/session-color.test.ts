@@ -1,8 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { getThemeByName } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-
-import { getSessionAccentHex } from "@oh-my-pi/pi-coding-agent/utils/session-color";
-import { hexToHsv, relativeLuminance } from "@oh-my-pi/pi-utils";
+import { hexToHsv, relativeLuminance } from "@oh-my-tau/pi-utils";
+import { getThemeByName } from "@oh-my-tau/tau/modes/theme/theme";
+import { getSessionAccentHex } from "@oh-my-tau/tau/utils/session-color";
 
 const NO_THEME_COLORS: string[] = [];
 

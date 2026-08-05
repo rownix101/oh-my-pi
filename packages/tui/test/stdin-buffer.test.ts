@@ -6,8 +6,8 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
-import { setKittyProtocolActive } from "@oh-my-pi/pi-tui/keys";
-import { StdinBuffer } from "@oh-my-pi/pi-tui/stdin-buffer";
+import { setKittyProtocolActive } from "@oh-my-tau/pi-tui/keys";
+import { StdinBuffer } from "@oh-my-tau/pi-tui/stdin-buffer";
 
 describe("StdinBuffer", () => {
 	let buffer: StdinBuffer;

@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from "bun:test";
-import type { MCPReconnect } from "@oh-my-pi/pi-coding-agent/mcp/tool-bridge";
+import { logger } from "@oh-my-tau/pi-utils";
+import type { MCPReconnect } from "@oh-my-tau/tau/mcp/tool-bridge";
 import {
 	DeferredMCPTool,
 	deduplicateMCPToolsByName,
 	isRetriableConnectionError,
 	MCPTool,
-} from "@oh-my-pi/pi-coding-agent/mcp/tool-bridge";
-import type { MCPServerConnection, MCPToolCallResult, MCPTransport } from "@oh-my-pi/pi-coding-agent/mcp/types";
-import { ToolAbortError } from "@oh-my-pi/pi-coding-agent/tools/tool-errors";
-import { logger } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/mcp/tool-bridge";
+import type { MCPServerConnection, MCPToolCallResult, MCPTransport } from "@oh-my-tau/tau/mcp/types";
+import { ToolAbortError } from "@oh-my-tau/tau/tools/tool-errors";
 
 // ---------------------------------------------------------------------------
 // Helpers

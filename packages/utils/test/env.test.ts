@@ -8,7 +8,7 @@ import {
 	getDbBusyTimeoutMs,
 	parseEnvFile,
 	setInteractiveHost,
-} from "@oh-my-pi/pi-utils/env";
+} from "@oh-my-tau/pi-utils/env";
 
 const tempDirs: string[] = [];
 const runtimeProbePath = path.join(import.meta.dir, "fixtures", "test-runtime-probe.ts");
@@ -87,12 +87,11 @@ describe("parseEnvFile", () => {
 		});
 	});
 
-	it("mirrors valid OMP_ variables to PI_ variables", () => {
-		const filePath = writeTempEnv("OMP_FEATURE=enabled\nOMP_BAD=before\0after\n");
+	it("mirrors valid TAU_ variables to TAU_ variables", () => {
+		const filePath = writeTempEnv("TAU_FEATURE=enabled\nOMP_BAD=before\0after\n");
 
 		expect(parseEnvFile(filePath)).toEqual({
-			OMP_FEATURE: "enabled",
-			PI_FEATURE: "enabled",
+			TAU_FEATURE: "enabled",
 		});
 	});
 
@@ -170,12 +169,12 @@ describe("filterProcessEnv", () => {
 
 describe("isBunTestRuntime", () => {
 	it("does not treat shared application env names as a test runner signal", async () => {
-		expect(await runRuntimeProbe({ NODE_ENV: "test", BUN_ENV: undefined, PI_TEST_RUNTIME: undefined })).toBe(false);
-		expect(await runRuntimeProbe({ NODE_ENV: undefined, BUN_ENV: "test", PI_TEST_RUNTIME: undefined })).toBe(false);
+		expect(await runRuntimeProbe({ NODE_ENV: "test", BUN_ENV: undefined, TAU_TEST_RUNTIME: undefined })).toBe(false);
+		expect(await runRuntimeProbe({ NODE_ENV: undefined, BUN_ENV: "test", TAU_TEST_RUNTIME: undefined })).toBe(false);
 	});
 
 	it("honors the private test runner signal", async () => {
-		expect(await runRuntimeProbe({ NODE_ENV: undefined, BUN_ENV: undefined, PI_TEST_RUNTIME: "1" })).toBe(true);
+		expect(await runRuntimeProbe({ NODE_ENV: undefined, BUN_ENV: undefined, TAU_TEST_RUNTIME: "1" })).toBe(true);
 	});
 
 	it("recognizes Bun's underscore test entrypoints", async () => {
@@ -188,7 +187,7 @@ describe("isBunTestRuntime", () => {
 		);
 		expect(
 			await runRuntimeProbe(
-				{ NODE_ENV: "test", BUN_ENV: undefined, PI_TEST_RUNTIME: undefined },
+				{ NODE_ENV: "test", BUN_ENV: undefined, TAU_TEST_RUNTIME: undefined },
 				underscoreProbePath,
 			),
 		).toBe(true);
@@ -244,7 +243,7 @@ describe("$envExact", () => {
 	});
 
 	it("reads process.env by default", () => {
-		const name = `PI_ENVEXACT_TEST_${Date.now()}`;
+		const name = `TAU_ENVEXACT_TEST_${Date.now()}`;
 		process.env[name] = "value";
 		try {
 			expect($envExact(name)).toBe("value");

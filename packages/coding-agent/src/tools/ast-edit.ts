@@ -1,12 +1,12 @@
 import * as path from "node:path";
-import { formatHashlineHeader } from "@oh-my-pi/hashline";
-import { type } from "@oh-my-pi/omptype";
-import type { AgentTool, AgentToolContext, AgentToolResult, AgentToolUpdateCallback } from "@oh-my-pi/pi-agent-core";
-import type { ToolExample } from "@oh-my-pi/pi-ai";
-import { type AstReplaceChange, type AstReplaceFileChange, astEdit } from "@oh-my-pi/pi-natives";
-import type { Component } from "@oh-my-pi/pi-tui";
-import { replaceTabs, Text } from "@oh-my-pi/pi-tui";
-import { $envpos, prompt, untilAborted } from "@oh-my-pi/pi-utils";
+import { formatHashlineHeader } from "@oh-my-tau/hashline";
+import { type } from "@oh-my-tau/omptype";
+import type { AgentTool, AgentToolContext, AgentToolResult, AgentToolUpdateCallback } from "@oh-my-tau/pi-agent-core";
+import type { ToolExample } from "@oh-my-tau/pi-ai";
+import { type AstReplaceChange, type AstReplaceFileChange, astEdit } from "@oh-my-tau/pi-natives";
+import type { Component } from "@oh-my-tau/pi-tui";
+import { replaceTabs, Text } from "@oh-my-tau/pi-tui";
+import { $envpos, prompt, untilAborted } from "@oh-my-tau/pi-utils";
 import { canonicalSnapshotKey, getFileSnapshotStore } from "../edit/file-snapshot-store";
 import { normalizeToLF } from "../edit/normalize";
 import type { RenderResultOptions } from "../extensibility/custom-tools/types";
@@ -282,7 +282,7 @@ export class AstEditTool implements AgentTool<typeof astEditSchema, AstEditToolD
 				seenPatterns.add(pat);
 			}
 			const normalizedRewrites = Object.fromEntries(ops);
-			const maxFiles = $envpos("PI_MAX_AST_FILES", 1000);
+			const maxFiles = $envpos("TAU_MAX_AST_FILES", 1000);
 
 			const scope = await resolveToolSearchScope({
 				rawPaths: params.paths,

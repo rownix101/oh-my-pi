@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { type Component, TUI } from "@oh-my-pi/pi-tui";
-import type { Terminal, TerminalAppearance } from "@oh-my-pi/pi-tui/terminal";
+import { type Component, TUI } from "@oh-my-tau/pi-tui";
+import type { Terminal, TerminalAppearance } from "@oh-my-tau/pi-tui/terminal";
 
 class CaptureTerminal implements Terminal {
 	writes: string[] = [];

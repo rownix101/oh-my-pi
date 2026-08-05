@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { convertMessages } from "@oh-my-pi/pi-ai/providers/google-shared";
-import type { Context, Model, Usage } from "@oh-my-pi/pi-ai/types";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
+import { convertMessages } from "@oh-my-tau/pi-ai/providers/google-shared";
+import type { Context, Model, Usage } from "@oh-my-tau/pi-ai/types";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
 
 const ZERO_USAGE: Usage = {
 	input: 0,

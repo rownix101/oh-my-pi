@@ -1,11 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import type { Api, Model } from "@oh-my-pi/pi-ai";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { kNoAuth } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import {
-	type ModelLookupRegistry,
-	resolveModelOverrideWithAuthFallback,
-} from "@oh-my-pi/pi-coding-agent/config/model-resolver";
+import type { Api, Model } from "@oh-my-tau/pi-ai";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import { kNoAuth } from "@oh-my-tau/tau/config/model-registry";
+import { type ModelLookupRegistry, resolveModelOverrideWithAuthFallback } from "@oh-my-tau/tau/config/model-resolver";
 
 /**
  * Regression test for #985.

@@ -3,20 +3,20 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { stripVTControlCharacters } from "node:util";
-import { ThinkingLevel } from "@oh-my-pi/pi-agent-core";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { getSupportedEfforts } from "@oh-my-pi/pi-catalog/model-thinking";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { AssistantMessageComponent } from "@oh-my-pi/pi-coding-agent/modes/components/assistant-message";
-import { ReadToolGroupComponent } from "@oh-my-pi/pi-coding-agent/modes/components/read-tool-group";
-import { ToolExecutionComponent } from "@oh-my-pi/pi-coding-agent/modes/components/tool-execution";
-import { SelectorController } from "@oh-my-pi/pi-coding-agent/modes/controllers/selector-controller";
-import { getThemeByName, setThemeInstance } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
-import type { ResolvedRoleModel } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AUTO_THINKING } from "@oh-my-pi/pi-coding-agent/thinking";
-import { removeSyncWithRetries, Snowflake } from "@oh-my-pi/pi-utils";
+import { ThinkingLevel } from "@oh-my-tau/pi-agent-core";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import { getSupportedEfforts } from "@oh-my-tau/pi-catalog/model-thinking";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { removeSyncWithRetries, Snowflake } from "@oh-my-tau/pi-utils";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { AssistantMessageComponent } from "@oh-my-tau/tau/modes/components/assistant-message";
+import { ReadToolGroupComponent } from "@oh-my-tau/tau/modes/components/read-tool-group";
+import { ToolExecutionComponent } from "@oh-my-tau/tau/modes/components/tool-execution";
+import { SelectorController } from "@oh-my-tau/tau/modes/controllers/selector-controller";
+import { getThemeByName, setThemeInstance } from "@oh-my-tau/tau/modes/theme/theme";
+import type { InteractiveModeContext } from "@oh-my-tau/tau/modes/types";
+import type { ResolvedRoleModel } from "@oh-my-tau/tau/session/agent-session";
+import { AUTO_THINKING } from "@oh-my-tau/tau/thinking";
 import { beginSettingsTest, restoreSettingsTestState, type SettingsTestState } from "./helpers/settings-test-state";
 
 let settingsState: SettingsTestState | undefined;
@@ -536,8 +536,8 @@ describe("selector setting side effects", () => {
 		const globalSelector = `${globalModel.provider}/${globalModel.id}`;
 		const testDir = path.join(os.tmpdir(), `selector-runtime-identical-${Snowflake.next()}`);
 		const projectDir = path.join(testDir, "project");
-		fs.mkdirSync(path.join(projectDir, ".omp"), { recursive: true });
-		fs.writeFileSync(path.join(projectDir, ".omp", "config.yml"), `modelRoles:\n  default: ${projectSelector}\n`);
+		fs.mkdirSync(path.join(projectDir, ".tau"), { recursive: true });
+		fs.writeFileSync(path.join(projectDir, ".tau", "config.yml"), `modelRoles:\n  default: ${projectSelector}\n`);
 
 		try {
 			const settings = await Settings.loadIsolated({
@@ -732,7 +732,7 @@ describe("selector setting side effects", () => {
 				expect(settings.getGlobalModelRole("default")).toBeUndefined();
 				expect(settings.getModelRole("default")).toBe(overlaySelector);
 				expect(settings.getModelRoleProvenance("default")).toBe("overlay");
-				expect(await Bun.file(path.join(projectDir, ".omp", "config.yml")).text()).toContain(
+				expect(await Bun.file(path.join(projectDir, ".tau", "config.yml")).text()).toContain(
 					`default: ${projectSelector}`,
 				);
 				expect(setModel).not.toHaveBeenCalled();

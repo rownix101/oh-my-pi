@@ -1,6 +1,6 @@
-# @oh-my-pi/pi-mnemopi
+# @oh-my-tau/pi-mnemopi
 
-Local SQLite memory engine for Oh My Pi agents.
+Local SQLite memory engine for Oh My Tau agents.
 
 This package is the Bun/TypeScript port of the Mnemosyne memory engine. It provides:
 
@@ -14,7 +14,7 @@ The package does not bundle or download a local GGUF LLM. LLM paths are host-bac
 ## Basic use
 
 ```ts
-import { Mnemopi } from "@oh-my-pi/pi-mnemopi";
+import { Mnemopi } from "@oh-my-tau/pi-mnemopi";
 
 const memory = new Mnemopi({ dbPath: "./mnemopi.db", bank: "project" });
 const id = memory.remember("The deployment target is stable-cluster.", {
@@ -34,8 +34,8 @@ memory.close();
 `Mnemopi` accepts LLM and embedding options directly. `MNEMOPI_*` environment variables remain fallbacks/defaults when the matching constructor option is omitted.
 
 ```ts
-import { Mnemopi } from "@oh-my-pi/pi-mnemopi";
-import type { Model } from "@oh-my-pi/pi-ai";
+import { Mnemopi } from "@oh-my-tau/pi-mnemopi";
+import type { Model } from "@oh-my-tau/pi-ai";
 
 const ftsOnly = new Mnemopi({ noEmbeddings: true });
 
@@ -72,7 +72,7 @@ const dynamicLlm = new Mnemopi({
 
 `Mnemopi` itself exposes banks directly through constructor options such as `bank`; it does not hard-code coding-agent project scoping.
 
-The Oh My Pi coding-agent wrapper adds `mnemopi.scoping` on top of those constructor options:
+The Oh My Tau coding-agent wrapper adds `mnemopi.scoping` on top of those constructor options:
 
 - `global`: one shared bank
 - `per-project`: isolated project memory

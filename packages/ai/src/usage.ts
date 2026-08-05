@@ -4,7 +4,7 @@
  * Provides a normalized schema to represent multiple limit windows, model tiers,
  * and shared quotas across providers.
  */
-import { type } from "@oh-my-pi/omptype";
+import { type } from "@oh-my-tau/omptype";
 import type { FetchImpl, Provider } from "./types";
 export type UsageUnit = "percent" | "tokens" | "requests" | "usd" | "minutes" | "bytes" | "unknown";
 
@@ -109,7 +109,7 @@ export interface UsageReport {
 	resetCredits?: UsageResetCredits;
 	/**
 	 * Provider-wide disclaimers shown once above per-account sections.
-	 * Use this for caveats that apply to every limit (e.g. "OMP-observed
+	 * Use this for caveats that apply to every limit (e.g. "TAU-observed
 	 * spend only"). Per-limit notes that differ per window (e.g. "Overage
 	 * requests: N") stay on {@link UsageLimit.notes}.
 	 */

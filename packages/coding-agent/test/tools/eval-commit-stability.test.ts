@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, it } from "bun:test";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import type { EvalStatusEvent, EvalToolDetails } from "@oh-my-pi/pi-coding-agent/eval/types";
-import { ToolExecutionComponent } from "@oh-my-pi/pi-coding-agent/modes/components/tool-execution";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { TUI } from "@oh-my-pi/pi-tui";
+import type { TUI } from "@oh-my-tau/pi-tui";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import type { EvalStatusEvent, EvalToolDetails } from "@oh-my-tau/tau/eval/types";
+import { ToolExecutionComponent } from "@oh-my-tau/tau/modes/components/tool-execution";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
 
 const uiStub = { requestRender() {}, requestComponentRender() {} } as unknown as TUI;
 

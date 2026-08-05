@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { stripVTControlCharacters } from "node:util";
-import { resetSettingsForTest, Settings, settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { MCPAuthorizationLinkPrompt } from "@oh-my-pi/pi-coding-agent/modes/controllers/mcp-command-controller";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { visibleWidth } from "@oh-my-pi/pi-tui";
+import { visibleWidth } from "@oh-my-tau/pi-tui";
+import { resetSettingsForTest, Settings, settings } from "@oh-my-tau/tau/config/settings";
+import { MCPAuthorizationLinkPrompt } from "@oh-my-tau/tau/modes/controllers/mcp-command-controller";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
 
 const OSC = "\x1b]";
 const BEL = "\x07";

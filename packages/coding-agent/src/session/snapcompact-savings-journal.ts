@@ -19,8 +19,8 @@
 
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
-import type { Model } from "@oh-my-pi/pi-ai";
-import { getStatsDbPath, isEnoent, logger } from "@oh-my-pi/pi-utils";
+import type { Model } from "@oh-my-tau/pi-ai";
+import { getStatsDbPath, isEnoent, logger } from "@oh-my-tau/pi-utils";
 
 export interface SnapcompactSavingsRecord {
 	/** Epoch milliseconds when the swap was applied. */
@@ -33,7 +33,7 @@ export interface SnapcompactSavingsRecord {
 	savedTokens: number;
 }
 
-/** `~/.omp/.../snapcompact-savings.jsonl`, colocated with stats.db. */
+/** `~/.tau/.../snapcompact-savings.jsonl`, colocated with stats.db. */
 export function snapcompactSavingsJournalPath(): string {
 	return path.join(path.dirname(getStatsDbPath()), "snapcompact-savings.jsonl");
 }

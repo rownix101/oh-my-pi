@@ -4,8 +4,8 @@
  * Note: command execution is async to avoid blocking the TUI.
  */
 
-import { executeShell } from "@oh-my-pi/pi-natives";
-import { $envExact } from "@oh-my-pi/pi-utils";
+import { executeShell } from "@oh-my-tau/pi-natives";
+import { $envExact } from "@oh-my-tau/pi-utils";
 
 /** Cache for successful shell command results (persists for process lifetime). */
 const commandResultCache = new Map<string, string>();

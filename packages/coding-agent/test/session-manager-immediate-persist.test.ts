@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { MemorySessionStorage, type WriteTextAtomicOptions } from "@oh-my-pi/pi-coding-agent/session/session-storage";
-import { parseJsonlLenient, TempDir } from "@oh-my-pi/pi-utils";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { parseJsonlLenient, TempDir } from "@oh-my-tau/pi-utils";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
+import { MemorySessionStorage, type WriteTextAtomicOptions } from "@oh-my-tau/tau/session/session-storage";
 
 const tempDirs: TempDir[] = [];
 

@@ -3,18 +3,18 @@ import {
 	type InputItem,
 	type RequestBody,
 	transformRequestBody,
-} from "@oh-my-pi/pi-ai/providers/openai-codex/request-transformer";
+} from "@oh-my-tau/pi-ai/providers/openai-codex/request-transformer";
 import {
 	buildTransformedCodexRequestBody,
 	convertCodexResponsesMessages,
 	resetOpenAICodexHistoryAfterCompaction,
 	streamOpenAICodexResponses,
-} from "@oh-my-pi/pi-ai/providers/openai-codex-responses";
-import { isOpenAIResponsesProgressEvent } from "@oh-my-pi/pi-ai/providers/openai-shared";
-import { configureCredentialRedaction } from "@oh-my-pi/pi-ai/providers/transform-messages";
-import type { CodexCompactionRequestContext, Context, FetchImpl, ProviderSessionState } from "@oh-my-pi/pi-ai/types";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import * as piUtils from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/pi-ai/providers/openai-codex-responses";
+import { isOpenAIResponsesProgressEvent } from "@oh-my-tau/pi-ai/providers/openai-shared";
+import { configureCredentialRedaction } from "@oh-my-tau/pi-ai/providers/transform-messages";
+import type { CodexCompactionRequestContext, Context, FetchImpl, ProviderSessionState } from "@oh-my-tau/pi-ai/types";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import * as piUtils from "@oh-my-tau/pi-utils";
 import { createCodexModel } from "./helpers";
 
 beforeAll(() => configureCredentialRedaction(true));
@@ -370,28 +370,28 @@ describe("openai-codex Responses Lite input shaping", () => {
 	});
 
 	it("resolves Lite from explicit options, the environment, then the model default", async () => {
-		const previous = Bun.env.PI_CODEX_RESPONSES_LITE;
+		const previous = Bun.env.TAU_CODEX_RESPONSES_LITE;
 		const model = createCodexModel("gpt-5.6-terra", { useResponsesLite: true });
 		try {
-			delete Bun.env.PI_CODEX_RESPONSES_LITE;
+			delete Bun.env.TAU_CODEX_RESPONSES_LITE;
 			const modelDefault = await transformRequestBody({ model: model.id, instructions: "sys" }, model, {});
 			expect(modelDefault.instructions).toBeUndefined();
 			expect(modelDefault.input?.[0]?.type).toBe("additional_tools");
 
-			Bun.env.PI_CODEX_RESPONSES_LITE = "false";
+			Bun.env.TAU_CODEX_RESPONSES_LITE = "false";
 			const envOptOut = await transformRequestBody({ model: model.id, instructions: "sys" }, model, {});
 			expect(envOptOut.instructions).toBe("sys");
 			expect(envOptOut.input?.some(item => item.type === "additional_tools")).toBe(false);
 
-			Bun.env.PI_CODEX_RESPONSES_LITE = "true";
+			Bun.env.TAU_CODEX_RESPONSES_LITE = "true";
 			const explicitOptOut = await transformRequestBody({ model: model.id, instructions: "sys" }, model, {
 				responsesLite: false,
 			});
 			expect(explicitOptOut.instructions).toBe("sys");
 			expect(explicitOptOut.input?.some(item => item.type === "additional_tools")).toBe(false);
 		} finally {
-			if (previous === undefined) delete Bun.env.PI_CODEX_RESPONSES_LITE;
-			else Bun.env.PI_CODEX_RESPONSES_LITE = previous;
+			if (previous === undefined) delete Bun.env.TAU_CODEX_RESPONSES_LITE;
+			else Bun.env.TAU_CODEX_RESPONSES_LITE = previous;
 		}
 	});
 });

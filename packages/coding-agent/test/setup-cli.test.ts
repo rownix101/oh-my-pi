@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import { TempDir } from "@oh-my-tau/pi-utils";
 
 const cliEntry = path.join(import.meta.dir, "..", "src", "cli.ts");
 
@@ -15,7 +15,7 @@ async function runSetupPython(cwd: string, envOverrides?: NodeJS.ProcessEnv): Pr
 	const env: NodeJS.ProcessEnv = {
 		...process.env,
 		NO_COLOR: "1",
-		PI_CODING_AGENT_DIR: path.join(cwd, "agent"),
+		TAU_CODING_AGENT_DIR: path.join(cwd, "agent"),
 		...envOverrides,
 	};
 	delete env.VIRTUAL_ENV;
@@ -33,7 +33,7 @@ async function runSetupPython(cwd: string, envOverrides?: NodeJS.ProcessEnv): Pr
 	return { exitCode, output: stdout, error: stderr };
 }
 
-describe("omp setup python", () => {
+describe("tau setup python", () => {
 	let projectDir: TempDir | undefined;
 
 	afterEach(async () => {
@@ -44,12 +44,12 @@ describe("omp setup python", () => {
 	it.skipIf(process.platform === "win32")(
 		"probes the project-configured interpreter instead of the PATH interpreter",
 		async () => {
-			projectDir = TempDir.createSync("@omp-setup-python-");
+			projectDir = TempDir.createSync("@tau-setup-python-");
 			const cwd = projectDir.path();
 			const interpreter = path.join(cwd, "configured-python");
 			await Bun.write(interpreter, "#!/bin/sh\nexit 0\n");
 			await fs.chmod(interpreter, 0o755);
-			await Bun.write(path.join(cwd, ".omp", "config.yml"), `python:\n  interpreter: ${interpreter}\n`);
+			await Bun.write(path.join(cwd, ".tau", "config.yml"), `python:\n  interpreter: ${interpreter}\n`);
 
 			const result = await runSetupPython(cwd);
 
@@ -63,7 +63,7 @@ describe("omp setup python", () => {
 		},
 	);
 	it.skipIf(process.platform === "win32")("prefers the project venv over the PATH interpreter", async () => {
-		projectDir = TempDir.createSync("@omp-setup-python-");
+		projectDir = TempDir.createSync("@tau-setup-python-");
 		const cwd = projectDir.path();
 		const interpreter = path.join(cwd, ".venv", "bin", "python");
 		await Bun.write(interpreter, "#!/bin/sh\nexit 0\n");
@@ -80,14 +80,14 @@ describe("omp setup python", () => {
 		});
 	});
 	it.skipIf(process.platform === "win32")("does not let the global probe bypass skip setup validation", async () => {
-		projectDir = TempDir.createSync("@omp-setup-python-");
+		projectDir = TempDir.createSync("@tau-setup-python-");
 		const cwd = projectDir.path();
 		const interpreter = path.join(cwd, "configured-python");
 		await Bun.write(interpreter, "#!/bin/sh\nexit 23\n");
 		await fs.chmod(interpreter, 0o755);
-		await Bun.write(path.join(cwd, ".omp", "config.yml"), `python:\n  interpreter: ${interpreter}\n`);
+		await Bun.write(path.join(cwd, ".tau", "config.yml"), `python:\n  interpreter: ${interpreter}\n`);
 
-		const result = await runSetupPython(cwd, { PI_PYTHON_SKIP_CHECK: "1" });
+		const result = await runSetupPython(cwd, { TAU_PYTHON_SKIP_CHECK: "1" });
 
 		expect(result.error).toBe("");
 		expect(result.exitCode).toBe(1);

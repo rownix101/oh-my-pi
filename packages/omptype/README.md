@@ -1,4 +1,4 @@
-# @oh-my-pi/omptype
+# @oh-my-tau/omptype
 
 Fast, ArkType-compatible schema validation for JavaScript and TypeScript.
 Schemas start with a small interpreter and lazily compile after repeated use,
@@ -7,9 +7,9 @@ keeping construction cheap without giving up hot-path validation speed.
 ## Installation
 
 ```sh
-npm install @oh-my-pi/omptype
+npm install @oh-my-tau/omptype
 # or
-bun add @oh-my-pi/omptype
+bun add @oh-my-tau/omptype
 ```
 
 Runs on Node 20+ (published as compiled ESM with bundled type declarations)
@@ -19,7 +19,7 @@ export condition). No runtime dependencies.
 ## Usage
 
 ```ts
-import { type } from "@oh-my-pi/omptype";
+import { type } from "@oh-my-tau/omptype";
 
 const Config = type({
   name: "string",
@@ -63,7 +63,7 @@ Scopes resolve aliases lazily, including cycles. `type.module()` exports a
 scope directly, `type.define()` preserves literal definitions, and
 `type.generic("<value>", definition)` builds parameterized runtime schemas.
 
-Failed validation returns `OmpErrors`; each entry exposes `code`, `path`,
+Failed validation returns `TauErrors`; each entry exposes `code`, `path`,
 `expected`, `actual`, `problem`, and `message`, while the aggregate exposes
 `summary` and `byPath`. `.configure()` accepts string or callback overrides for
 error text. `.toJsonSchema()` accepts `target`, `dialect`, and `fallback`
@@ -74,8 +74,8 @@ options.
 TypeBox-style and Zod-style builders produce native omptype schemas:
 
 ```ts
-import { Type, type Static } from "@oh-my-pi/omptype/typebox";
-import { z } from "@oh-my-pi/omptype/zod";
+import { Type, type Static } from "@oh-my-tau/omptype/typebox";
+import { z } from "@oh-my-tau/omptype/zod";
 
 const TypeBoxUser = Type.Object({ name: Type.String() });
 type TypeBoxUser = Static<typeof TypeBoxUser>;
@@ -84,7 +84,7 @@ const ZodUser = z.object({ name: z.string() });
 const user = ZodUser.parse({ name: "Ada" });
 ```
 
-`@oh-my-pi/omptype/ark` provides the repository's ArkType compatibility facade
+`@oh-my-tau/omptype/ark` provides the repository's ArkType compatibility facade
 and re-exports the same `type` and `scope` implementations.
 
 ## Performance

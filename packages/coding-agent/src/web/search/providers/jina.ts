@@ -5,7 +5,7 @@
  * cleaned content.
  */
 
-import type { AuthStorage, FetchImpl } from "@oh-my-pi/pi-ai";
+import type { AuthStorage, FetchImpl } from "@oh-my-tau/pi-ai";
 import type { SearchResponse, SearchSource } from "../../../web/search/types";
 import { SearchProviderError } from "../../../web/search/types";
 import { formatQuery, parseSearchQuery } from "../query";
@@ -81,7 +81,7 @@ export async function searchJina(params: JinaSearchParams): Promise<SearchRespon
 	const apiKey = await findApiKey(params.authStorage, params.sessionId, params.signal);
 	if (!apiKey) {
 		throw new Error(
-			"Jina credentials not found. Set JINA_API_KEY or login with 'omp /login jina' or 'omp /login' and pick Jina.",
+			"Jina credentials not found. Set JINA_API_KEY or login with 'tau /login jina' or 'tau /login' and pick Jina.",
 		);
 	}
 

@@ -2,12 +2,12 @@ import { describe, expect, test } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import { clearAwsCredentialCache } from "@oh-my-pi/pi-ai/providers/aws-credentials";
-import type { BedrockMantleOptions } from "@oh-my-pi/pi-ai/providers/bedrock-mantle";
-import { getProviderDefinition } from "@oh-my-pi/pi-ai/registry";
-import { stream, streamSimple } from "@oh-my-pi/pi-ai/stream";
-import type { Context, FetchImpl, Model, SimpleStreamOptions } from "@oh-my-pi/pi-ai/types";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
+import { clearAwsCredentialCache } from "@oh-my-tau/pi-ai/providers/aws-credentials";
+import type { BedrockMantleOptions } from "@oh-my-tau/pi-ai/providers/bedrock-mantle";
+import { getProviderDefinition } from "@oh-my-tau/pi-ai/registry";
+import { stream, streamSimple } from "@oh-my-tau/pi-ai/stream";
+import type { Context, FetchImpl, Model, SimpleStreamOptions } from "@oh-my-tau/pi-ai/types";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
 import { removeWithRetries } from "../../utils/src/temp";
 import { withEnv } from "./helpers";
 

@@ -2,7 +2,7 @@
  * Show what the read tool will return for a path, URL, or internal URI.
  */
 
-import { Args, Command } from "@oh-my-pi/pi-utils/cli";
+import { Args, Command } from "@oh-my-tau/pi-utils/cli";
 import { readHelp as commandHelp } from "../cli/command-help";
 import { type ReadCommandArgs, runReadCommand } from "../cli/read-cli";
 import { initTheme } from "../modes/theme/theme";
@@ -18,14 +18,14 @@ export default class Read extends Command {
 	};
 
 	static examples = [
-		"omp read src/foo.ts",
-		"omp read src/foo.ts:50-100",
-		"omp read src/foo.ts:raw",
-		"omp read https://example.com",
-		"omp read omp://",
-		"omp read issue://123",
-		"omp read path/to/archive.zip:dir/file.ts",
-		"omp read path/to/db.sqlite:users:42",
+		"tau read src/foo.ts",
+		"tau read src/foo.ts:50-100",
+		"tau read src/foo.ts:raw",
+		"tau read https://example.com",
+		"tau read tau://",
+		"tau read issue://123",
+		"tau read path/to/archive.zip:dir/file.ts",
+		"tau read path/to/db.sqlite:users:42",
 	];
 
 	async run(): Promise<void> {

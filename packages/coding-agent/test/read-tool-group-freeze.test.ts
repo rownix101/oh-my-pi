@@ -1,9 +1,9 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "bun:test";
-import { resetSettingsForTest, Settings, settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { ReadToolGroupComponent } from "@oh-my-pi/pi-coding-agent/modes/components/read-tool-group";
-import { TranscriptContainer } from "@oh-my-pi/pi-coding-agent/modes/components/transcript-container";
-import * as themeModule from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { Component } from "@oh-my-pi/pi-tui";
+import type { Component } from "@oh-my-tau/pi-tui";
+import { resetSettingsForTest, Settings, settings } from "@oh-my-tau/tau/config/settings";
+import { ReadToolGroupComponent } from "@oh-my-tau/tau/modes/components/read-tool-group";
+import { TranscriptContainer } from "@oh-my-tau/tau/modes/components/transcript-container";
+import * as themeModule from "@oh-my-tau/tau/modes/theme/theme";
 
 /** Minimal transcript block whose finalized state is fixed at construction. */
 class StubBlock implements Component {

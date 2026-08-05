@@ -20,20 +20,20 @@
  *     unrelated provider call.
  */
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import type { StreamFn } from "@oh-my-pi/pi-agent-core";
+import type { StreamFn } from "@oh-my-tau/pi-agent-core";
 import {
 	type CompactionPreparation,
 	compact,
 	createFileOps,
 	DEFAULT_COMPACTION_SETTINGS,
-} from "@oh-my-pi/pi-agent-core/compaction";
-import type { AgentMessage } from "@oh-my-pi/pi-agent-core/types";
-import type { AssistantMessage, Model } from "@oh-my-pi/pi-ai";
-import * as ai from "@oh-my-pi/pi-ai";
-import { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/utils/event-stream";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { wrapStreamFnWithProviderConcurrency } from "@oh-my-pi/pi-coding-agent/task/provider-concurrency";
+} from "@oh-my-tau/pi-agent-core/compaction";
+import type { AgentMessage } from "@oh-my-tau/pi-agent-core/types";
+import type { AssistantMessage, Model } from "@oh-my-tau/pi-ai";
+import * as ai from "@oh-my-tau/pi-ai";
+import { AssistantMessageEventStream } from "@oh-my-tau/pi-ai/utils/event-stream";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { wrapStreamFnWithProviderConcurrency } from "@oh-my-tau/tau/task/provider-concurrency";
 
 interface Deferred {
 	promise: Promise<void>;

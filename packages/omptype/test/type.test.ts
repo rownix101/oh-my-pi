@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { OmpErrors, Type, type } from "../src";
+import { TauErrors, Type, type } from "../src";
 import { scope as arkScope } from "../src/ark";
 
 /** Call count that guarantees the JIT has kicked in (threshold is 3). */
@@ -14,7 +14,7 @@ function everyStage(build: () => (data: unknown) => unknown, data: unknown): unk
 }
 
 function normalized(result: unknown): unknown {
-	return result instanceof OmpErrors ? { error: result.summary } : result;
+	return result instanceof TauErrors ? { error: result.summary } : result;
 }
 
 describe("validation", () => {
@@ -33,50 +33,50 @@ describe("validation", () => {
 	it("rejects wrong primitive, bad literal, broken bound, and missing key with path-aware errors", () => {
 		const missing = tool({ mode: "read" });
 		expect(missing).toBeInstanceOf(type.errors);
-		if (missing instanceof OmpErrors) {
+		if (missing instanceof TauErrors) {
 			expect(missing[0].path).toEqual(["path"]);
 			expect(missing.summary).toContain("path");
 		}
-		expect(tool({ path: "x", mode: "delete" })).toBeInstanceOf(OmpErrors);
-		expect(tool({ path: "x", mode: "read", offset: 0 })).toBeInstanceOf(OmpErrors);
-		expect(tool({ path: "x", mode: "read", offset: 1.5 })).toBeInstanceOf(OmpErrors);
-		expect(tool({ path: "x", mode: "read", tags: ["a", 1] })).toBeInstanceOf(OmpErrors);
+		expect(tool({ path: "x", mode: "delete" })).toBeInstanceOf(TauErrors);
+		expect(tool({ path: "x", mode: "read", offset: 0 })).toBeInstanceOf(TauErrors);
+		expect(tool({ path: "x", mode: "read", offset: 1.5 })).toBeInstanceOf(TauErrors);
+		expect(tool({ path: "x", mode: "read", tags: ["a", 1] })).toBeInstanceOf(TauErrors);
 	});
 
 	it("bounds: numbers (exclusive/inclusive) and string length", () => {
 		const s = type({ t: "0 < number <= 3600", name: "1 <= string <= 8" });
 		expect(s({ t: 1, name: "ok" })).toEqual({ t: 1, name: "ok" });
-		expect(s({ t: 0, name: "ok" })).toBeInstanceOf(OmpErrors);
-		expect(s({ t: 3601, name: "ok" })).toBeInstanceOf(OmpErrors);
-		expect(s({ t: 1, name: "" })).toBeInstanceOf(OmpErrors);
-		expect(s({ t: 1, name: "toolongname" })).toBeInstanceOf(OmpErrors);
+		expect(s({ t: 0, name: "ok" })).toBeInstanceOf(TauErrors);
+		expect(s({ t: 3601, name: "ok" })).toBeInstanceOf(TauErrors);
+		expect(s({ t: 1, name: "" })).toBeInstanceOf(TauErrors);
+		expect(s({ t: 1, name: "toolongname" })).toBeInstanceOf(TauErrors);
 	});
 
 	it("array suffix binds outside a trailing bound: string>0[]", () => {
 		const s = type({ files: "string>0|string>0[]" });
 		expect(s({ files: "a.ts" })).toEqual({ files: "a.ts" });
 		expect(s({ files: ["a.ts", "b.ts"] })).toEqual({ files: ["a.ts", "b.ts"] });
-		expect(s({ files: [""] })).toBeInstanceOf(OmpErrors);
-		expect(s({ files: "" })).toBeInstanceOf(OmpErrors);
+		expect(s({ files: [""] })).toBeInstanceOf(TauErrors);
+		expect(s({ files: "" })).toBeInstanceOf(TauErrors);
 	});
 
 	it("string.url validates parseability", () => {
 		const s = type("string.url");
 		expect(s("https://omp.sh/x")).toBe("https://omp.sh/x");
-		expect(s("not a url")).toBeInstanceOf(OmpErrors);
+		expect(s("not a url")).toBeInstanceOf(TauErrors);
 	});
 
 	it("index signatures validate every value", () => {
 		const s = type({ env: { "[string]": "string" } });
 		expect(s({ env: { A: "1" } })).toEqual({ env: { A: "1" } });
-		expect(s({ env: { A: 1 } })).toBeInstanceOf(OmpErrors);
+		expect(s({ env: { A: 1 } })).toBeInstanceOf(TauErrors);
 	});
 
 	it("null/undefined union members", () => {
 		const s = type("string | null");
 		expect(s(null)).toBe(null);
 		expect(s("x")).toBe("x");
-		expect(s(5)).toBeInstanceOf(OmpErrors);
+		expect(s(5)).toBeInstanceOf(TauErrors);
 	});
 });
 
@@ -168,20 +168,20 @@ describe("methods", () => {
 		expect(s("x")).toBe("x");
 		expect(s(null)).toBe(null);
 		expect(s(5)).toBe(5);
-		expect(s(true)).toBeInstanceOf(OmpErrors);
+		expect(s(true)).toBeInstanceOf(TauErrors);
 	});
 
 	it(".array() with length bounds", () => {
 		const s = type({ id: "string" }).array().atLeastLength(1).atMostLength(2);
 		expect(s([{ id: "a" }])).toEqual([{ id: "a" }]);
-		expect(s([])).toBeInstanceOf(OmpErrors);
-		expect(s([{ id: "a" }, { id: "b" }, { id: "c" }])).toBeInstanceOf(OmpErrors);
+		expect(s([])).toBeInstanceOf(TauErrors);
+		expect(s([{ id: "a" }, { id: "b" }, { id: "c" }])).toBeInstanceOf(TauErrors);
 	});
 
 	it(".pipe() transforms output; chained after validation", () => {
 		const s = type("string").pipe(v => Number.parseInt(v, 10));
 		expect(s("42")).toBe(42);
-		expect(s(42)).toBeInstanceOf(OmpErrors);
+		expect(s(42)).toBeInstanceOf(TauErrors);
 	});
 
 	it(".narrow() with ctx.mustBe records the expectation", () => {
@@ -190,14 +190,14 @@ describe("methods", () => {
 		);
 		expect(s({ action: "delete" })).toEqual({ action: "delete" });
 		const bad = s({ action: "create" });
-		expect(bad).toBeInstanceOf(OmpErrors);
-		if (bad instanceof OmpErrors) expect(bad.summary).toContain("a body unless deleting");
+		expect(bad).toBeInstanceOf(TauErrors);
+		if (bad instanceof TauErrors) expect(bad.summary).toContain("a body unless deleting");
 	});
 
 	it(".narrow() runs after morphs (sees defaults)", () => {
 		const s = type({ n: "number = 5" }).narrow(v => v.n === 5);
 		expect(s({})).toEqual({ n: 5 });
-		expect(s({ n: 6 })).toBeInstanceOf(OmpErrors);
+		expect(s({ n: 6 })).toBeInstanceOf(TauErrors);
 	});
 
 	it(".allows() checks without running pipes", () => {
@@ -232,14 +232,14 @@ describe("methods", () => {
 		const s = type({ a: "string" }).and({ "b?": "number" });
 		expect(s({ a: "x" })).toEqual({ a: "x" });
 		expect(s({ a: "x", b: 2 })).toEqual({ a: "x", b: 2 });
-		expect(s({ b: 2 })).toBeInstanceOf(OmpErrors);
+		expect(s({ b: 2 })).toBeInstanceOf(TauErrors);
 	});
 
 	it("type.enumerated builds literal unions from runtime arrays", () => {
 		const langs = ["py", "js"];
 		const s = type.enumerated(...langs);
 		expect(s("py")).toBe("py");
-		expect(s("rs")).toBeInstanceOf(OmpErrors);
+		expect(s("rs")).toBeInstanceOf(TauErrors);
 	});
 
 	it(".describe() lands in JSON Schema and keeps validation identical", () => {
@@ -255,8 +255,8 @@ describe("embedded schemas", () => {
 		const parent = type({ meta: { port: num } });
 		expect(parent({ meta: { port: "8080" } })).toEqual({ meta: { port: 8080 } });
 		const bad = parent({ meta: { port: 8080 } });
-		expect(bad).toBeInstanceOf(OmpErrors);
-		if (bad instanceof OmpErrors) {
+		expect(bad).toBeInstanceOf(TauErrors);
+		if (bad instanceof TauErrors) {
 			expect(bad[0].path).toEqual(["meta", "port"]);
 		}
 	});
@@ -286,8 +286,8 @@ describe("embedded schemas", () => {
 		const s = type(move.or(wait));
 		for (let i = 0; i < JIT; i++) {
 			const out = s({ op: "wait", ms: "soon" });
-			expect(out).toBeInstanceOf(OmpErrors);
-			if (out instanceof OmpErrors) {
+			expect(out).toBeInstanceOf(TauErrors);
+			if (out instanceof TauErrors) {
 				expect(out[0].path).toEqual(["ms"]);
 				expect(out.summary).toContain("a number");
 			}
@@ -299,8 +299,8 @@ describe("error contract", () => {
 	it("entries support stable indexing, iteration, map(), and filter()", () => {
 		const s = type({ server: { port: "number.integer" } });
 		const out = s({ server: { port: "80" } });
-		expect(out).toBeInstanceOf(OmpErrors);
-		if (out instanceof OmpErrors) {
+		expect(out).toBeInstanceOf(TauErrors);
+		if (out instanceof TauErrors) {
 			const mapped = out.map(e => ({
 				instancePath: e.path.length === 0 ? "root" : e.path.join("."),
 				message: e.problem,
@@ -319,7 +319,7 @@ describe("error contract", () => {
 	it("summary is line-per-error human text", () => {
 		const s = type({ a: "string" });
 		const out = s({});
-		if (out instanceof OmpErrors) {
+		if (out instanceof TauErrors) {
 			expect(out.summary).toContain("a ");
 			expect(out.summary).toContain("missing");
 		}
@@ -334,8 +334,8 @@ describe("advanced ArkType compatibility", () => {
 			next: { value: 2 },
 		});
 		const invalid = schemas.Node({ value: 1, next: { value: "two" } });
-		expect(invalid).toBeInstanceOf(OmpErrors);
-		if (invalid instanceof OmpErrors) expect(invalid[0].path).toEqual(["next", "value"]);
+		expect(invalid).toBeInstanceOf(TauErrors);
+		if (invalid instanceof TauErrors) expect(invalid[0].path).toEqual(["next", "value"]);
 	});
 
 	it("resolves recursive scopes, modules, utility generics, and runtime generics", () => {
@@ -357,30 +357,30 @@ describe("advanced ArkType compatibility", () => {
 		expect(schemas.Public({ name: "Ada" })).toEqual({ name: "Ada" });
 		expect(schemas.Maybe({})).toEqual({});
 		const bad = schemas.User({ name: "Ada", manager: { name: 1 } });
-		expect(bad).toBeInstanceOf(OmpErrors);
-		if (bad instanceof OmpErrors) expect(bad[0].path).toEqual(["manager", "name"]);
+		expect(bad).toBeInstanceOf(TauErrors);
+		if (bad instanceof TauErrors) expect(bad[0].path).toEqual(["manager", "name"]);
 
 		const module = type.module({ Name: "string", User: { name: "Name" } });
 		expect(module.User({ name: "Ada" })).toEqual({ name: "Ada" });
 		const box = type.generic("<value>", { value: "value" });
 		expect(box("number")({ value: 2 })).toEqual({ value: 2 });
-		expect(box("number")({ value: "2" })).toBeInstanceOf(OmpErrors);
+		expect(box("number")({ value: "2" })).toBeInstanceOf(TauErrors);
 	});
 
 	it("supports fixed, optional, defaulted, and variadic tuple elements", () => {
 		const fixed = type(["string", "number"]);
 		expect(fixed(["x", 1])).toEqual(["x", 1]);
-		expect(fixed(["x"])).toBeInstanceOf(OmpErrors);
+		expect(fixed(["x"])).toBeInstanceOf(TauErrors);
 
 		const optional = type(["string", ["number", "?"]]);
 		expect(optional(["x"])).toEqual(["x"]);
 		expect(optional(["x", 1])).toEqual(["x", 1]);
-		expect(optional(["x", 1, 2])).toBeInstanceOf(OmpErrors);
+		expect(optional(["x", 1, 2])).toBeInstanceOf(TauErrors);
 
 		const variadic = type(["string", "...", ["boolean", "[]"], "number"]);
 		expect(variadic(["x", 1])).toEqual(["x", 1]);
 		expect(variadic(["x", true, false, 1])).toEqual(["x", true, false, 1]);
-		expect(variadic(["x", true])).toBeInstanceOf(OmpErrors);
+		expect(variadic(["x", true])).toBeInstanceOf(TauErrors);
 
 		const defaulted = type([
 			["string", "=", "x"],
@@ -395,16 +395,16 @@ describe("advanced ArkType compatibility", () => {
 		const bounded = type("Date >= d'2024-01-01T00:00:00.000Z'");
 		for (let index = 0; index < JIT; index++) {
 			expect(exact(new Date("2024-01-02T00:00:00.000Z"))).toEqual(new Date("2024-01-02T00:00:00.000Z"));
-			expect(exact(new Date("2024-01-03T00:00:00.000Z"))).toBeInstanceOf(OmpErrors);
+			expect(exact(new Date("2024-01-03T00:00:00.000Z"))).toBeInstanceOf(TauErrors);
 			expect(bounded(new Date("2024-01-01T00:00:00.000Z"))).toEqual(new Date("2024-01-01T00:00:00.000Z"));
-			expect(bounded(new Date("2023-12-31T23:59:59.999Z"))).toBeInstanceOf(OmpErrors);
+			expect(bounded(new Date("2023-12-31T23:59:59.999Z"))).toBeInstanceOf(TauErrors);
 		}
 	});
 
 	it("supports disjointness-aware intersections and semantic comparison", () => {
 		const bounded = type("number > 0").and("number < 3");
 		expect(bounded(2)).toBe(2);
-		expect(bounded(0)).toBeInstanceOf(OmpErrors);
+		expect(bounded(0)).toBeInstanceOf(TauErrors);
 		expect(type("'a' | 'b'").and("'b' | 'c'")("b")).toBe("b");
 		const stringSchema = type.raw("string");
 		const and = Reflect.get(stringSchema, "and");
@@ -431,7 +431,7 @@ describe("advanced ArkType compatibility", () => {
 		).toEqual(["red", "blue"]);
 		const distributed = type("'a' | 'b'").distribute(branch => branch.array());
 		expect(distributed(["a"])).toEqual(["a"]);
-		expect(distributed(["c"])).toBeInstanceOf(OmpErrors);
+		expect(distributed(["c"])).toBeInstanceOf(TauErrors);
 	});
 
 	it("exposes nested keyword modules and configurable error codes", () => {
@@ -453,8 +453,8 @@ describe("advanced ArkType compatibility", () => {
 		});
 		for (let index = 0; index < JIT; index++) {
 			const out = configured({ user: { age: 10 } });
-			expect(out).toBeInstanceOf(OmpErrors);
-			if (out instanceof OmpErrors) {
+			expect(out).toBeInstanceOf(TauErrors);
+			if (out instanceof TauErrors) {
 				expect(out[0].code).toBe("min");
 				expect(out.summary).toContain("user/age: must be expected:min");
 				expect(Object.keys(out.byPath)).toEqual(["user.age"]);
@@ -481,7 +481,7 @@ describe("Standard Schema V1", () => {
 		expect(staticDefault["~standard"].validate(undefined)).toEqual({ value: "dev" });
 		expect(staticDefault(undefined)).toBe("dev");
 		expect(staticDefault("prod")).toBe("prod");
-		expect(staticDefault(5)).toBeInstanceOf(OmpErrors);
+		expect(staticDefault(5)).toBeInstanceOf(TauErrors);
 
 		// Factory defaults run per call — distinct instances each time.
 		const factoryDefault = type("string[]").default(() => []);

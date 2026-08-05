@@ -1,5 +1,5 @@
-import * as AIError from "@oh-my-pi/pi-ai/error";
-import { logger, readSseEvents } from "@oh-my-pi/pi-utils";
+import * as AIError from "@oh-my-tau/pi-ai/error";
+import { logger, readSseEvents } from "@oh-my-tau/pi-utils";
 import type {
 	JsonRpcError,
 	JsonRpcMessage,

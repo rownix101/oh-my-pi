@@ -3,12 +3,12 @@ import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
 import { create, fromBinary } from "@bufbuild/protobuf";
-import { type } from "@oh-my-pi/omptype";
-import type { AgentEvent, AgentTool, AgentToolContext } from "@oh-my-pi/pi-agent-core";
-import { type BlockState, handleServerMessage, type ToolCallState } from "@oh-my-pi/pi-ai/providers/cursor";
-import { buildPiLsResult, piTruncation } from "@oh-my-pi/pi-ai/providers/cursor/exec-modern";
-import type { AssistantMessage } from "@oh-my-pi/pi-ai/types";
-import { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/utils/event-stream";
+import { type } from "@oh-my-tau/omptype";
+import type { AgentEvent, AgentTool, AgentToolContext } from "@oh-my-tau/pi-agent-core";
+import { type BlockState, handleServerMessage, type ToolCallState } from "@oh-my-tau/pi-ai/providers/cursor";
+import { buildPiLsResult, piTruncation } from "@oh-my-tau/pi-ai/providers/cursor/exec-modern";
+import type { AssistantMessage } from "@oh-my-tau/pi-ai/types";
+import { AssistantMessageEventStream } from "@oh-my-tau/pi-ai/utils/event-stream";
 import {
 	AgentClientMessageSchema,
 	AgentServerMessageSchema,
@@ -17,21 +17,17 @@ import {
 	McpArgsSchema,
 	ReadArgsSchema,
 	ShellArgsSchema,
-} from "@oh-my-pi/pi-catalog/discovery/cursor-gen/agent_pb";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { CursorExecHandlers } from "@oh-my-pi/pi-coding-agent/cursor";
-import {
-	bridgeToolMap,
-	createBridgeEditTool,
-	createBridgeGrepFactory,
-} from "@oh-my-pi/pi-coding-agent/cursor-bridge-tools";
-import { EditTool } from "@oh-my-pi/pi-coding-agent/edit";
-import type { ExtensionRunner } from "@oh-my-pi/pi-coding-agent/extensibility/extensions";
-import { ExtensionToolWrapper } from "@oh-my-pi/pi-coding-agent/extensibility/extensions";
-import { BUILTIN_TOOLS, GrepTool, ReadTool, type Tool, type ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { BashTool } from "@oh-my-pi/pi-coding-agent/tools/bash";
-import type { TruncationMeta } from "@oh-my-pi/pi-coding-agent/tools/output-meta";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/pi-catalog/discovery/cursor-gen/agent_pb";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { CursorExecHandlers } from "@oh-my-tau/tau/cursor";
+import { bridgeToolMap, createBridgeEditTool, createBridgeGrepFactory } from "@oh-my-tau/tau/cursor-bridge-tools";
+import { EditTool } from "@oh-my-tau/tau/edit";
+import type { ExtensionRunner } from "@oh-my-tau/tau/extensibility/extensions";
+import { ExtensionToolWrapper } from "@oh-my-tau/tau/extensibility/extensions";
+import { BUILTIN_TOOLS, GrepTool, ReadTool, type Tool, type ToolSession } from "@oh-my-tau/tau/tools";
+import { BashTool } from "@oh-my-tau/tau/tools/bash";
+import type { TruncationMeta } from "@oh-my-tau/tau/tools/output-meta";
 import { AdviseTool } from "../src/advisor/advise-tool";
 
 function createTestSession(cwd: string, overrides: Partial<ToolSession> = {}): ToolSession {

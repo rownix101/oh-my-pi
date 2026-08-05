@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
-import { KeybindingsManager as AppKeybindingsManager } from "@oh-my-pi/pi-coding-agent/config/keybindings";
-import { createPromptActionAutocompleteProvider } from "@oh-my-pi/pi-coding-agent/modes/prompt-action-autocomplete";
-import { KeybindingsManager, setKeybindings, TUI_KEYBINDINGS } from "@oh-my-pi/pi-tui";
+import { KeybindingsManager, setKeybindings, TUI_KEYBINDINGS } from "@oh-my-tau/pi-tui";
+import { KeybindingsManager as AppKeybindingsManager } from "@oh-my-tau/tau/config/keybindings";
+import { createPromptActionAutocompleteProvider } from "@oh-my-tau/tau/modes/prompt-action-autocomplete";
 
 describe("prompt action autocomplete", () => {
 	beforeEach(() => {
@@ -199,11 +199,11 @@ describe("prompt action autocomplete", () => {
 			moveCursorToLineEnd: () => {},
 		});
 
-		const line = "/btw omp://";
+		const line = "/btw tau://";
 		const suggestions = await provider.getSuggestions([line], 0, line.length);
 
 		expect(suggestions).not.toBeNull();
-		expect(suggestions?.prefix).toBe("omp://");
+		expect(suggestions?.prefix).toBe("tau://");
 		expect(suggestions?.items.length).toBeGreaterThan(0);
 	});
 
@@ -228,11 +228,11 @@ describe("prompt action autocomplete", () => {
 			moveCursorToLineEnd: () => {},
 		});
 
-		const line = "/mcp omp://";
+		const line = "/mcp tau://";
 		const suggestions = await provider.getSuggestions([line], 0, line.length);
 
 		expect(suggestions).not.toBeNull();
-		expect(suggestions?.prefix).toBe("omp://");
+		expect(suggestions?.prefix).toBe("tau://");
 		expect(suggestions?.items.length).toBeGreaterThan(0);
 	});
 

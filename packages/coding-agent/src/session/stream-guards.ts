@@ -1,9 +1,9 @@
 import * as fs from "node:fs";
-import type { Agent, AgentEvent, AgentMessage, AgentTurnEndContext } from "@oh-my-pi/pi-agent-core";
-import type { AssistantMessage, AssistantMessageEvent, Model, ToolCall } from "@oh-my-pi/pi-ai";
-import { GeminiHeaderRunDetector, isGeminiThinkingModel } from "@oh-my-pi/pi-ai/utils/thinking-loop";
-import { type RepeatedToolCallDetection, ToolCallLoopGuard } from "@oh-my-pi/pi-ai/utils/tool-call-loop-guard";
-import { isEnoent, logger, prompt } from "@oh-my-pi/pi-utils";
+import type { Agent, AgentEvent, AgentMessage, AgentTurnEndContext } from "@oh-my-tau/pi-agent-core";
+import type { AssistantMessage, AssistantMessageEvent, Model, ToolCall } from "@oh-my-tau/pi-ai";
+import { GeminiHeaderRunDetector, isGeminiThinkingModel } from "@oh-my-tau/pi-ai/utils/thinking-loop";
+import { type RepeatedToolCallDetection, ToolCallLoopGuard } from "@oh-my-tau/pi-ai/utils/tool-call-loop-guard";
+import { isEnoent, logger, prompt } from "@oh-my-tau/pi-utils";
 import type { Settings } from "../config/settings";
 import { normalizeDiff, normalizeToLF, ParseError, previewPatch, stripBom } from "../edit";
 import { type LocalProtocolOptions, resolveLocalUrlToPath } from "../internal-urls";
@@ -358,7 +358,7 @@ export class LoopGuards {
 	#geminiHeaderGuardActive(): boolean {
 		const model = this.#host.model();
 		return (
-			process.env.PI_NO_THINKING_LOOP_GUARD !== "1" &&
+			process.env.TAU_NO_THINKING_LOOP_GUARD !== "1" &&
 			this.#host.settings.get("model.loopGuard.enabled") === true &&
 			this.#host.settings.get("model.loopGuard.toolCallReminder") === true &&
 			model !== undefined &&

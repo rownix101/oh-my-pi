@@ -1,9 +1,9 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "bun:test";
 import * as path from "node:path";
 import * as url from "node:url";
-import { resetSettingsForTest, Settings, settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { getThemeByName } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { sanitizeText } from "@oh-my-pi/pi-utils";
+import { sanitizeText } from "@oh-my-tau/pi-utils";
+import { resetSettingsForTest, Settings, settings } from "@oh-my-tau/tau/config/settings";
+import { getThemeByName } from "@oh-my-tau/tau/modes/theme/theme";
 import { grepToolRenderer } from "../../src/tools/grep";
 
 function extractLinkUris(text: string): string[] {
@@ -126,7 +126,7 @@ describe("grepToolRenderer", () => {
 		expect(theme).toBeDefined();
 		const uiTheme = theme!;
 
-		const projectRoot = path.resolve("/tmp/omp-project");
+		const projectRoot = path.resolve("/tmp/tau-project");
 		const filePath = path.join(projectRoot, "src", "file.ts");
 		const result = {
 			content: [{ type: "text", text: "" }],
@@ -158,7 +158,7 @@ describe("grepToolRenderer", () => {
 		expect(theme).toBeDefined();
 		const uiTheme = theme!;
 
-		const filePath = path.resolve("/tmp/omp-project/file.ts");
+		const filePath = path.resolve("/tmp/tau-project/file.ts");
 		const result = {
 			content: [{ type: "text", text: "" }],
 			details: {
@@ -196,7 +196,7 @@ describe("grepToolRenderer", () => {
 			})
 			.join("\n");
 
-		const filePath = path.resolve("/tmp/omp-project/renderer.ts");
+		const filePath = path.resolve("/tmp/tau-project/renderer.ts");
 		const result = {
 			content: [{ type: "text", text: "" }],
 			details: {

@@ -1,11 +1,8 @@
 import { describe, expect, it } from "bun:test";
 
 import * as path from "node:path";
-import {
-	stealthIgnoreDefaultArgsForTest,
-	systemChromiumCandidatesForTest,
-} from "@oh-my-pi/pi-coding-agent/tools/browser/launch";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { stealthIgnoreDefaultArgsForTest, systemChromiumCandidatesForTest } from "@oh-my-tau/tau/tools/browser/launch";
 
 const EXECUTABLE_PROBE = path.resolve(import.meta.dir, "../fixtures/browser-executable-probe.ts");
 
@@ -108,7 +105,7 @@ describe("browser executable selection", () => {
 			const result = Bun.spawnSync([process.execPath, EXECUTABLE_PROBE], {
 				env: {
 					...process.env,
-					OMP_BROWSER_PROBE_PLATFORM: "win32",
+					TAU_BROWSER_PROBE_PLATFORM: "win32",
 					ProgramFiles: tempDir.path(),
 					"ProgramFiles(x86)": path.join(tempDir.path(), "missing-x86"),
 					LOCALAPPDATA: path.join(tempDir.path(), "missing-local"),

@@ -2,26 +2,26 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "bun:te
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { type } from "@oh-my-pi/omptype";
-import type { StreamFn } from "@oh-my-pi/pi-agent-core";
-import type { Model, ToolResultMessage } from "@oh-my-pi/pi-ai";
-import { createMockModel } from "@oh-my-pi/pi-ai/providers/mock";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import type { CursorExecHandlers } from "@oh-my-pi/pi-coding-agent/cursor";
-import type { MCPManager } from "@oh-my-pi/pi-coding-agent/mcp/manager";
+import { type } from "@oh-my-tau/omptype";
+import type { StreamFn } from "@oh-my-tau/pi-agent-core";
+import type { Model, ToolResultMessage } from "@oh-my-tau/pi-ai";
+import { createMockModel } from "@oh-my-tau/pi-ai/providers/mock";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { logger, removeSyncWithRetries, Snowflake } from "@oh-my-tau/pi-utils";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import type { CursorExecHandlers } from "@oh-my-tau/tau/cursor";
+import type { MCPManager } from "@oh-my-tau/tau/mcp/manager";
 import {
 	type CreateAgentSessionOptions,
 	type CustomTool,
 	createAgentSession,
 	discoverAuthStorage,
 	type ExtensionFactory,
-} from "@oh-my-pi/pi-coding-agent/sdk";
-import type { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { VIBE_TOOL_NAMES } from "@oh-my-pi/pi-coding-agent/tools/vibe";
-import { logger, removeSyncWithRetries, Snowflake } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/sdk";
+import type { AgentSession } from "@oh-my-tau/tau/session/agent-session";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
+import { VIBE_TOOL_NAMES } from "@oh-my-tau/tau/tools/vibe";
 
 const toolActivationExtension: ExtensionFactory = pi => {
 	pi.registerTool({

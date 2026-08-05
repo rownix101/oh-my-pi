@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from "bun:test";
 import { stripVTControlCharacters } from "node:util";
-import type { UsageReport } from "@oh-my-pi/pi-ai";
-import { renderUsageReports } from "@oh-my-pi/pi-coding-agent/modes/controllers/command-controller";
-import { initTheme, theme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
+import type { UsageReport } from "@oh-my-tau/pi-ai";
+import { renderUsageReports } from "@oh-my-tau/tau/modes/controllers/command-controller";
+import { initTheme, theme } from "@oh-my-tau/tau/modes/theme/theme";
 
 const HOUR = 3_600_000;
 

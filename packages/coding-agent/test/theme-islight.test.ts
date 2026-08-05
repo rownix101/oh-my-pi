@@ -2,10 +2,10 @@ import { afterEach, describe, expect, it } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import { generateThemeVars } from "@oh-my-pi/pi-coding-agent/export/html";
-import { defaultThemes } from "@oh-my-pi/pi-coding-agent/modes/theme/defaults";
-import { getResolvedThemeColors, getThemeByName, isLightTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { getAgentDir, getCustomThemesDir, removeWithRetries, setAgentDir } from "@oh-my-pi/pi-utils";
+import { getAgentDir, getCustomThemesDir, removeWithRetries, setAgentDir } from "@oh-my-tau/pi-utils";
+import { generateThemeVars } from "@oh-my-tau/tau/export/html";
+import { defaultThemes } from "@oh-my-tau/tau/modes/theme/defaults";
+import { getResolvedThemeColors, getThemeByName, isLightTheme } from "@oh-my-tau/tau/modes/theme/theme";
 
 describe("Theme.isLight", () => {
 	it("classifies built-in themes by their status-line surface", async () => {
@@ -69,9 +69,9 @@ describe("getResolvedThemeColors HTML export defaults", () => {
 		if (tempAgentDir === undefined) return;
 		setAgentDir(originalAgentDir);
 		if (originalAgentDirEnv === undefined) {
-			delete process.env.PI_CODING_AGENT_DIR;
+			delete process.env.TAU_CODING_AGENT_DIR;
 		} else {
-			process.env.PI_CODING_AGENT_DIR = originalAgentDirEnv;
+			process.env.TAU_CODING_AGENT_DIR = originalAgentDirEnv;
 		}
 		await removeWithRetries(tempAgentDir);
 		tempAgentDir = undefined;
@@ -79,8 +79,8 @@ describe("getResolvedThemeColors HTML export defaults", () => {
 
 	it("uses light text when a light-status custom theme derives dark export surfaces from userMessageBg", async () => {
 		originalAgentDir = getAgentDir();
-		originalAgentDirEnv = process.env.PI_CODING_AGENT_DIR;
-		tempAgentDir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-theme-export-"));
+		originalAgentDirEnv = process.env.TAU_CODING_AGENT_DIR;
+		tempAgentDir = await fs.mkdtemp(path.join(os.tmpdir(), "tau-theme-export-"));
 		setAgentDir(tempAgentDir);
 
 		const { export: _ignoredExport, ...themeWithoutExport } = defaultThemes.porcelain;

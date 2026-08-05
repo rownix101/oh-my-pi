@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "bun:test";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { getThemeByName, setThemeInstance, type Theme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { TaskParams } from "@oh-my-pi/pi-coding-agent/task";
-import { taskToolRenderer } from "@oh-my-pi/pi-coding-agent/task/renderer";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { getThemeByName, setThemeInstance, type Theme } from "@oh-my-tau/tau/modes/theme/theme";
+import type { TaskParams } from "@oh-my-tau/tau/task";
+import { taskToolRenderer } from "@oh-my-tau/tau/task/renderer";
 
 describe("task renderer: streaming call preview", () => {
 	let theme: Theme;

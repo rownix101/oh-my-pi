@@ -1,6 +1,6 @@
 {
   "type": "module",
-  "name": "@oh-my-pi/pi-utils",
+  "name": "@oh-my-tau/pi-utils",
   "version": "17.2.9",
   "description": "Shared utilities for pi packages",
   "homepage": "https://omp.sh",
@@ -31,7 +31,7 @@
     "fmt": "biome format --write ."
   },
   "dependencies": {
-    "@oh-my-pi/pi-natives": "catalog:",
+    "@oh-my-tau/pi-natives": "catalog:",
     "handlebars": "catalog:",
     "winston": "catalog:",
     "winston-daily-rotate-file": "catalog:"

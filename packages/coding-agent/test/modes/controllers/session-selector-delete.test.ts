@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from "bun:test";
-import { SessionSelectorComponent } from "@oh-my-pi/pi-coding-agent/modes/components/session-selector";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { SessionInfo } from "@oh-my-pi/pi-coding-agent/session/session-listing";
+import { SessionSelectorComponent } from "@oh-my-tau/tau/modes/components/session-selector";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
+import type { SessionInfo } from "@oh-my-tau/tau/session/session-listing";
 
 beforeAll(() => {
 	initTheme();

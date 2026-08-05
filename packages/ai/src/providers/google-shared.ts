@@ -3,8 +3,8 @@
  */
 
 import { scheduler } from "node:timers/promises";
-import { calculateCost } from "@oh-my-pi/pi-catalog/models";
-import { readSseJson } from "@oh-my-pi/pi-utils";
+import { calculateCost } from "@oh-my-tau/pi-catalog/models";
+import { readSseJson } from "@oh-my-tau/pi-utils";
 import { renderDemotedThinking } from "../dialect/demotion";
 import * as AIError from "../error";
 import type {
@@ -82,7 +82,7 @@ export interface GoogleSharedStreamOptions extends StreamOptions {
 	/**
 	 * Caller-owned Google context-cache resource name for GenerateContent.
 	 * Passed through opaquely as the wire `cachedContent` field on
-	 * `google-generative-ai` and `google-vertex` only. OMP does not create,
+	 * `google-generative-ai` and `google-vertex` only. TAU does not create,
 	 * refresh, validate model/project/location compatibility, or delete the
 	 * resource — callers own that lifecycle.
 	 *

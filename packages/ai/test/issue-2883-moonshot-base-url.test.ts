@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "bun:test";
-import { resolveOpenAIRequestSetup } from "@oh-my-pi/pi-ai/providers/openai-shared";
-import { loginMoonshot } from "@oh-my-pi/pi-ai/registry/moonshot";
-import type { FetchImpl } from "@oh-my-pi/pi-ai/types";
+import { resolveOpenAIRequestSetup } from "@oh-my-tau/pi-ai/providers/openai-shared";
+import { loginMoonshot } from "@oh-my-tau/pi-ai/registry/moonshot";
+import type { FetchImpl } from "@oh-my-tau/pi-ai/types";
 
 const ORIGINAL_MOONSHOT_BASE_URL = Bun.env.MOONSHOT_BASE_URL;
 

@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import * as path from "node:path";
 import { scheduler } from "node:timers/promises";
-import { Agent, type AgentTool } from "@oh-my-pi/pi-agent-core";
+import { Agent, type AgentTool } from "@oh-my-tau/pi-agent-core";
 import {
 	type AssistantMessage,
 	Effort,
@@ -9,24 +9,24 @@ import {
 	type ModelUsageHealth,
 	type ProviderSessionState,
 	z,
-} from "@oh-my-pi/pi-ai";
-import { createMockModel } from "@oh-my-pi/pi-ai/providers/mock";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { writeModelCache } from "@oh-my-pi/pi-catalog/model-cache";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { parseModelPattern, parseModelString } from "@oh-my-pi/pi-coding-agent/config/model-resolver";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import type { ExtensionRunner } from "@oh-my-pi/pi-coding-agent/extensibility/extensions";
-import { IrcBus } from "@oh-my-pi/pi-coding-agent/irc/bus";
-import { AgentHubOverlayComponent } from "@oh-my-pi/pi-coding-agent/modes/components/agent-hub";
-import { SessionObserverRegistry } from "@oh-my-pi/pi-coding-agent/modes/session-observer-registry";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { AgentRegistry } from "@oh-my-pi/pi-coding-agent/registry/agent-registry";
-import { AgentSession, type AgentSessionEvent } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { TempDir } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/pi-ai";
+import { createMockModel } from "@oh-my-tau/pi-ai/providers/mock";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import { writeModelCache } from "@oh-my-tau/pi-catalog/model-cache";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { parseModelPattern, parseModelString } from "@oh-my-tau/tau/config/model-resolver";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import type { ExtensionRunner } from "@oh-my-tau/tau/extensibility/extensions";
+import { IrcBus } from "@oh-my-tau/tau/irc/bus";
+import { AgentHubOverlayComponent } from "@oh-my-tau/tau/modes/components/agent-hub";
+import { SessionObserverRegistry } from "@oh-my-tau/tau/modes/session-observer-registry";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
+import { AgentRegistry } from "@oh-my-tau/tau/registry/agent-registry";
+import { AgentSession, type AgentSessionEvent } from "@oh-my-tau/tau/session/agent-session";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
 
 type AutoRetryStartEvent = Extract<AgentSessionEvent, { type: "auto_retry_start" }>;
 type AutoRetryEndEvent = Extract<AgentSessionEvent, { type: "auto_retry_end" }>;

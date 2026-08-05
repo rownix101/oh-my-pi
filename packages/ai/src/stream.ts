@@ -3,19 +3,23 @@ import * as fsSync from "node:fs";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { scheduler } from "node:timers/promises";
-import { isOfficialAnthropicApiUrl } from "@oh-my-pi/pi-catalog/compat/anthropic";
-import type { Effort } from "@oh-my-pi/pi-catalog/effort";
-import { isVertexExpressOpenAIUrl, isVertexRawPredictUrl, resolveVertexEndpointHost } from "@oh-my-pi/pi-catalog/hosts";
+import { isOfficialAnthropicApiUrl } from "@oh-my-tau/pi-catalog/compat/anthropic";
+import type { Effort } from "@oh-my-tau/pi-catalog/effort";
+import {
+	isVertexExpressOpenAIUrl,
+	isVertexRawPredictUrl,
+	resolveVertexEndpointHost,
+} from "@oh-my-tau/pi-catalog/hosts";
 import {
 	mapEffortToAnthropicAdaptiveEffort,
 	mapEffortToGoogleThinkingLevel,
 	minimumSupportedEffort,
 	requireSupportedEffort,
 	resolveWireModelId,
-} from "@oh-my-pi/pi-catalog/model-thinking";
-import { CATALOG_PROVIDERS, type ProviderCatalogEntry } from "@oh-my-pi/pi-catalog/provider-models";
-import { CODEX_BASE_URL } from "@oh-my-pi/pi-catalog/wire/codex";
-import { $env, $pickenv, getProviderInFlightRoot, isEnoent, logger, withExtraCaFetch } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/pi-catalog/model-thinking";
+import { CATALOG_PROVIDERS, type ProviderCatalogEntry } from "@oh-my-tau/pi-catalog/provider-models";
+import { CODEX_BASE_URL } from "@oh-my-tau/pi-catalog/wire/codex";
+import { $env, $pickenv, getProviderInFlightRoot, isEnoent, logger, withExtraCaFetch } from "@oh-my-tau/pi-utils";
 import { getCustomApi } from "./api-registry";
 import { createAuthRetryKeyState, isApiKeyResolver, resolveNextAuthRetryKey } from "./auth-retry";
 import * as AIError from "./error";
@@ -753,7 +757,7 @@ export function getEnvApiKeyName(provider: string): string | undefined {
 
 /**
  * Enumerate every provider that has an env-var fallback for `getEnvApiKey`.
- * Used by `omp auth-broker migrate --include-env` to discover env-sourced keys
+ * Used by `tau auth-broker migrate --include-env` to discover env-sourced keys
  * that should be uploaded to the broker.
  */
 export function listProvidersWithEnvKey(): string[] {
@@ -847,7 +851,7 @@ function streamDispatch<TApi extends Api>(
 		}
 
 		case "openrouter": {
-			const useResponses = $env.PI_OPENROUTER_RESPONSES !== "0";
+			const useResponses = $env.TAU_OPENROUTER_RESPONSES !== "0";
 			if (useResponses) {
 				return streamOpenAIResponses(
 					providerModel as Model<"openai-responses">,
@@ -1258,7 +1262,7 @@ function maxTokensWithThinkingBudget(
 	return Math.min(uncappedMaxTokens, modelMaxTokens ?? Number.POSITIVE_INFINITY);
 }
 export const OUTPUT_FALLBACK_BUFFER = 4000;
-const ANTHROPIC_USE_INTERLEAVED_THINKING = Bun.env.PI_NO_INTERLEAVED_THINKING !== "1";
+const ANTHROPIC_USE_INTERLEAVED_THINKING = Bun.env.TAU_NO_INTERLEAVED_THINKING !== "1";
 
 export const ANTHROPIC_THINKING: Record<Effort, number> = {
 	minimal: 1024,
@@ -1440,7 +1444,7 @@ function isOpenAIResponsesPromptCacheSurface<TApi extends Api>(model: Model<TApi
 	return (
 		model.api === "openai-responses" ||
 		model.api === "azure-openai-responses" ||
-		(model.api === "openrouter" && $env.PI_OPENROUTER_RESPONSES !== "0")
+		(model.api === "openrouter" && $env.TAU_OPENROUTER_RESPONSES !== "0")
 	);
 }
 
@@ -1631,7 +1635,7 @@ function mapOptionsForApi<TApi extends Api>(
 		}
 
 		case "openrouter": {
-			const useResponses = $env.PI_OPENROUTER_RESPONSES !== "0";
+			const useResponses = $env.TAU_OPENROUTER_RESPONSES !== "0";
 			if (useResponses) {
 				return castApi<"openai-responses">({
 					...base,

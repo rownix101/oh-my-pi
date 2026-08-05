@@ -6,9 +6,9 @@
  * dropped.
  */
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import type { ImageContent } from "@oh-my-pi/pi-ai";
-import { InputController } from "@oh-my-pi/pi-coding-agent/modes/controllers/input-controller";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
+import type { ImageContent } from "@oh-my-tau/pi-ai";
+import { InputController } from "@oh-my-tau/tau/modes/controllers/input-controller";
+import type { InteractiveModeContext } from "@oh-my-tau/tau/modes/types";
 
 interface StubEditor {
 	setText: (text: string) => void;

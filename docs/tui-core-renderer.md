@@ -192,17 +192,17 @@ contract, not a terminal-specific optimization.
 `(env, platform)` and unit-testable.
 
 - `shouldEnableSynchronizedOutputByDefault(env, id)` → DEC 2026 default.
-  Precedence: user opt-out (`PI_NO_SYNC_OUTPUT`/`PI_TUI_SYNC_OUTPUT=0`) → user
-  force-on (`PI_FORCE_SYNC_OUTPUT=1`/`PI_TUI_SYNC_OUTPUT=1`) → `TERM_FEATURES`
+  Precedence: user opt-out (`TAU_NO_SYNC_OUTPUT`/`TAU_TUI_SYNC_OUTPUT=0`) → user
+  force-on (`TAU_FORCE_SYNC_OUTPUT=1`/`TAU_TUI_SYNC_OUTPUT=1`) → `TERM_FEATURES`
   advertises `Sy` → `WT_SESSION` → known direct terminals → off for risky
   multiplexers and unknowns. Reconciled at runtime by the DECRQM mode-2026
   report; a user override still wins.
 - `detectRectangularSgrSupport(id, env)` → DECCARA fills: kitty only, off in
-  multiplexers and under `PI_NO_DECCARA`.
+  multiplexers and under `TAU_NO_DECCARA`.
 - `supportsScreenToScrollback` → kitty's ED22 (used once, on the initial
   paint, to preserve the pre-existing shell screen).
 
-The old ED3-risk classifier (`eagerEraseScrollbackRisk`, `PI_TUI_ED3_SAFE`,
+The old ED3-risk classifier (`eagerEraseScrollbackRisk`, `TAU_TUI_ED3_SAFE`,
 `submitPinsViewportToTail`) is gone: behavior no longer depends on which
 terminal is rendering, so there is no risk class to detect. Env sniffing now
 only selects _optimizations_ (sync output, DECCARA, images), where a miss is
@@ -215,7 +215,7 @@ cosmetic, not corrupting.
 `visibleWidth` / `truncateToWidth` / `sliceByColumn` / `wrapTextWithAnsi`
 (`utils.ts`) all agree on **one UAX#11 width model**. Slicing, truncation,
 wrapping, and segment extraction run on the native engine
-(`@oh-my-pi/pi-natives`, Rust `unicode-width`); `visibleWidth` measures with
+(`@oh-my-tau/pi-natives`, Rust `unicode-width`); `visibleWidth` measures with
 `Bun.stringWidth` **pinned to that same model** (`STRING_WIDTH_OPTS`:
 `countAnsiEscapeCodes: false`, `ambiguousIsNarrow: true`) — a JSC builtin that
 shares the native width tables without the per-call N-API box the native
@@ -292,8 +292,8 @@ line), so demotion never shrinks the block and never shifts committed content
 below it.
 
 **Rule:** never re-emit full base64 per frame. Kitty Unicode placeholders are
-default-on only for kitty/ghostty (`PI_NO_KITTY_PLACEHOLDERS` /
-`PI_KITTY_PLACEHOLDERS`).
+default-on only for kitty/ghostty (`TAU_NO_KITTY_PLACEHOLDERS` /
+`TAU_KITTY_PLACEHOLDERS`).
 
 ---
 
@@ -301,20 +301,20 @@ default-on only for kitty/ghostty (`PI_NO_KITTY_PLACEHOLDERS` /
 
 | Var                                                      | Effect                                                                                                                                                                      |
 | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PI_NO_SYNC_OUTPUT=1`                                    | Disable DEC 2026 BSU/ESU wrappers (autowrap discipline stays on).                                                                                                           |
-| `PI_TUI_SYNC_OUTPUT=0\|1` / `PI_FORCE_SYNC_OUTPUT=1`     | Force sync output off / on.                                                                                                                                                 |
-| `PI_NO_DECCARA`                                          | Disable Kitty DECCARA rectangular-fill optimization.                                                                                                                        |
-| `PI_FORCE_IMAGE_PROTOCOL=kitty\|iterm2\|sixel\|off`      | Override image protocol detection.                                                                                                                                          |
-| `PI_NO_KITTY_PLACEHOLDERS=1` / `PI_KITTY_PLACEHOLDERS=1` | Force Kitty Unicode placeholders off / on.                                                                                                                                  |
-| `PI_HARDWARE_CURSOR=1`                                   | Show the real hardware cursor instead of a rendered one.                                                                                                                    |
-| `PI_NOTIFICATIONS=off\|0\|false`                         | Suppress terminal notifications.                                                                                                                                            |
-| `PI_DEBUG_REDRAW=1`                                      | Log the chosen render intent + ledger state per frame to the debug log.                                                                                                     |
-| `PI_TUI_RESIZE_IN_PLACE=1\|0`                            | Force resize to repaint in place (no alt-screen borrow, no ED3 rewrap) on / off. Default-on for terminals that re-report size on alt-screen toggles (Warp).                 |
-| `PI_TUI_SCROLLBACK_REBUILD=1`                            | Initialize low-level `TUI` divergence rebuild on. Coding-agent subsequently applies `tui.scrollbackRebuild` (default `false`), so use the setting for interactive sessions. |
+| `TAU_NO_SYNC_OUTPUT=1`                                    | Disable DEC 2026 BSU/ESU wrappers (autowrap discipline stays on).                                                                                                           |
+| `TAU_TUI_SYNC_OUTPUT=0\|1` / `TAU_FORCE_SYNC_OUTPUT=1`     | Force sync output off / on.                                                                                                                                                 |
+| `TAU_NO_DECCARA`                                          | Disable Kitty DECCARA rectangular-fill optimization.                                                                                                                        |
+| `TAU_FORCE_IMAGE_PROTOCOL=kitty\|iterm2\|sixel\|off`      | Override image protocol detection.                                                                                                                                          |
+| `TAU_NO_KITTY_PLACEHOLDERS=1` / `TAU_KITTY_PLACEHOLDERS=1` | Force Kitty Unicode placeholders off / on.                                                                                                                                  |
+| `TAU_HARDWARE_CURSOR=1`                                   | Show the real hardware cursor instead of a rendered one.                                                                                                                    |
+| `TAU_NOTIFICATIONS=off\|0\|false`                         | Suppress terminal notifications.                                                                                                                                            |
+| `TAU_DEBUG_REDRAW=1`                                      | Log the chosen render intent + ledger state per frame to the debug log.                                                                                                     |
+| `TAU_TUI_RESIZE_IN_PLACE=1\|0`                            | Force resize to repaint in place (no alt-screen borrow, no ED3 rewrap) on / off. Default-on for terminals that re-report size on alt-screen toggles (Warp).                 |
+| `TAU_TUI_SCROLLBACK_REBUILD=1`                            | Initialize low-level `TUI` divergence rebuild on. Coding-agent subsequently applies `tui.scrollbackRebuild` (default `false`), so use the setting for interactive sessions. |
 
-Removed with the old engine: `PI_TUI_ED3_SAFE` (no ED3-risk lever exists),
-`PI_CLEAR_ON_SHRINK`, and `PI_TUI_DEBUG` (per-render dump superseded by
-`PI_DEBUG_REDRAW` ledger logging and the stress-harness replay/reduce tooling).
+Removed with the old engine: `TAU_TUI_ED3_SAFE` (no ED3-risk lever exists),
+`TAU_CLEAR_ON_SHRINK`, and `TAU_TUI_DEBUG` (per-render dump superseded by
+`TAU_DEBUG_REDRAW` ledger logging and the stress-harness replay/reduce tooling).
 
 ---
 

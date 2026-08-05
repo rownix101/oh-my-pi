@@ -1,9 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import type { AssistantMessage } from "@oh-my-pi/pi-ai";
-import {
-	createConventionalAnalysisTool,
-	parseConventionalAnalysisResponse,
-} from "@oh-my-pi/pi-coding-agent/commit/shared-llm";
+import type { AssistantMessage } from "@oh-my-tau/pi-ai";
+import { createConventionalAnalysisTool, parseConventionalAnalysisResponse } from "@oh-my-tau/tau/commit/shared-llm";
 
 describe("commit shared LLM parsing", () => {
 	it("ignores harmless extra fields in conventional analysis tool output", () => {

@@ -2,18 +2,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import { type } from "@oh-my-pi/omptype";
-import { Agent, type AgentTool } from "@oh-my-pi/pi-agent-core";
-import { Effort } from "@oh-my-pi/pi-ai";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import * as autoThinkingClassifier from "@oh-my-pi/pi-coding-agent/auto-thinking/classifier";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { AUTO_THINKING } from "@oh-my-pi/pi-coding-agent/thinking";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+import { type } from "@oh-my-tau/omptype";
+import { Agent, type AgentTool } from "@oh-my-tau/pi-agent-core";
+import { Effort } from "@oh-my-tau/pi-ai";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
+import * as autoThinkingClassifier from "@oh-my-tau/tau/auto-thinking/classifier";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { AgentSession } from "@oh-my-tau/tau/session/agent-session";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
+import { AUTO_THINKING } from "@oh-my-tau/tau/thinking";
 
 const mockTaskTool: AgentTool = {
 	name: "task",
@@ -69,7 +69,7 @@ describe("AgentSession magic keyword settings", () => {
 	let authStorage: AuthStorage | undefined;
 
 	beforeEach(async () => {
-		root = await fs.mkdtemp(path.join(os.tmpdir(), "omp-magic-keywords-"));
+		root = await fs.mkdtemp(path.join(os.tmpdir(), "tau-magic-keywords-"));
 	});
 
 	afterEach(async () => {

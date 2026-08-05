@@ -1,5 +1,5 @@
 import * as path from "node:path";
-import { getProjectDir, logger } from "@oh-my-pi/pi-utils";
+import { getProjectDir, logger } from "@oh-my-tau/pi-utils";
 import type { ToolSession } from "../../tools";
 import {
 	attachSessionOwner,
@@ -206,15 +206,15 @@ function buildKernelEnvPatch(options: {
 	localRoots?: Record<string, string>;
 }): Record<string, string | undefined> {
 	const patch: Record<string, string | undefined> = {};
-	if (options.sessionFile) patch.PI_SESSION_FILE = options.sessionFile;
-	if (options.artifactsDir) patch.PI_ARTIFACTS_DIR = options.artifactsDir;
+	if (options.sessionFile) patch.TAU_SESSION_FILE = options.sessionFile;
+	if (options.artifactsDir) patch.TAU_ARTIFACTS_DIR = options.artifactsDir;
 	if (options.bridge) {
-		patch.PI_TOOL_BRIDGE_URL = options.bridge.url;
-		patch.PI_TOOL_BRIDGE_TOKEN = options.bridge.token;
-		patch.PI_TOOL_BRIDGE_SESSION = options.bridgeSessionId ?? "";
+		patch.TAU_TOOL_BRIDGE_URL = options.bridge.url;
+		patch.TAU_TOOL_BRIDGE_TOKEN = options.bridge.token;
+		patch.TAU_TOOL_BRIDGE_SESSION = options.bridgeSessionId ?? "";
 	}
 	if (options.localRoots) {
-		patch.PI_EVAL_LOCAL_ROOTS = JSON.stringify(options.localRoots);
+		patch.TAU_EVAL_LOCAL_ROOTS = JSON.stringify(options.localRoots);
 	}
 	return patch;
 }

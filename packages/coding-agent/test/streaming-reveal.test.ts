@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from "bun:test";
-import type { AssistantMessage } from "@oh-my-pi/pi-ai";
-import { AssistantMessageComponent } from "@oh-my-pi/pi-coding-agent/modes/components/assistant-message";
+import type { AssistantMessage } from "@oh-my-tau/pi-ai";
+import { getSegmenter } from "@oh-my-tau/pi-tui";
+import { AssistantMessageComponent } from "@oh-my-tau/tau/modes/components/assistant-message";
 import {
 	BlockUnitCounter,
 	buildDisplayMessage,
@@ -10,9 +11,8 @@ import {
 	STREAMING_REVEAL_FRAME_MS,
 	StreamingRevealController,
 	visibleUnits,
-} from "@oh-my-pi/pi-coding-agent/modes/controllers/streaming-reveal";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { getSegmenter } from "@oh-my-pi/pi-tui";
+} from "@oh-my-tau/tau/modes/controllers/streaming-reveal";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
 
 beforeAll(async () => {
 	await initTheme(false);

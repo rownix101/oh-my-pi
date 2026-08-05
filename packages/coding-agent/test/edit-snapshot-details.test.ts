@@ -2,8 +2,9 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import { formatHashlineHeader } from "@oh-my-pi/hashline";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
+import { formatHashlineHeader } from "@oh-my-tau/hashline";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
 import {
 	canonicalSnapshotKey,
 	DEFAULT_FUZZY_THRESHOLD,
@@ -15,10 +16,9 @@ import {
 	getFileSnapshotStore,
 	MAX_EDIT_SNAPSHOT_TEXT_CHARS,
 	pruneOversizedEditSnapshots,
-} from "@oh-my-pi/pi-coding-agent/edit";
-import { writethroughNoop } from "@oh-my-pi/pi-coding-agent/lsp";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/edit";
+import { writethroughNoop } from "@oh-my-tau/tau/lsp";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
 
 function makeSession(cwd: string): ToolSession {
 	return {
@@ -49,7 +49,7 @@ let tempDir: string;
 
 beforeEach(async () => {
 	resetSettingsForTest();
-	tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-edit-snapshot-"));
+	tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "tau-edit-snapshot-"));
 	await Settings.init({ inMemory: true, cwd: tempDir });
 });
 

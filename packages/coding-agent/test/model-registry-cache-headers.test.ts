@@ -2,11 +2,11 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { writeModelCache } from "@oh-my-pi/pi-catalog/model-cache";
-import { getBundledModels } from "@oh-my-pi/pi-catalog/models";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { removeSyncWithRetries } from "@oh-my-pi/pi-utils";
+import { writeModelCache } from "@oh-my-tau/pi-catalog/model-cache";
+import { getBundledModels } from "@oh-my-tau/pi-catalog/models";
+import { removeSyncWithRetries } from "@oh-my-tau/pi-utils";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
 
 describe("startup model cache header restoration (#5780)", () => {
 	let tempDir: string;

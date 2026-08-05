@@ -74,7 +74,7 @@ export type ServerToolUseBlockParam = {
 	[key: string]: unknown;
 };
 
-/** Web-search server-tool call whose matching result is replayable by omp. */
+/** Web-search server-tool call whose matching result is replayable by tau. */
 export type WebSearchServerToolUseBlockParam = ServerToolUseBlockParam & { name: "web_search" };
 
 /** Native web-search result replayed inside an assistant turn. */
@@ -85,7 +85,7 @@ export type WebSearchToolResultBlockParam = {
 	[key: string]: unknown;
 };
 
-/** True for the complete native web-search history variants omp can replay. */
+/** True for the complete native web-search history variants tau can replay. */
 export function isAnthropicWebSearchHistoryBlock(block: {
 	type: string;
 	name?: unknown;

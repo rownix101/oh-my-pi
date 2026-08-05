@@ -57,17 +57,17 @@ describe("OPTIONAL_VALUE_FLAGS table is honored by args.ts parseArgs", () => {
 });
 
 describe("--session-dir", () => {
-	it("uses PI_CODING_AGENT_SESSION_DIR unless the CLI flag overrides it", () => {
-		const previous = Bun.env.PI_CODING_AGENT_SESSION_DIR;
-		Bun.env.PI_CODING_AGENT_SESSION_DIR = "/env/sessions";
+	it("uses TAU_CODING_AGENT_SESSION_DIR unless the CLI flag overrides it", () => {
+		const previous = Bun.env.TAU_CODING_AGENT_SESSION_DIR;
+		Bun.env.TAU_CODING_AGENT_SESSION_DIR = "/env/sessions";
 		try {
 			expect(parseArgs([]).sessionDir).toBe("/env/sessions");
 			expect(parseArgs(["--session-dir", "/cli/sessions"]).sessionDir).toBe("/cli/sessions");
 		} finally {
 			if (previous === undefined) {
-				delete Bun.env.PI_CODING_AGENT_SESSION_DIR;
+				delete Bun.env.TAU_CODING_AGENT_SESSION_DIR;
 			} else {
-				Bun.env.PI_CODING_AGENT_SESSION_DIR = previous;
+				Bun.env.TAU_CODING_AGENT_SESSION_DIR = previous;
 			}
 		}
 	});

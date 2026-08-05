@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Preloaded omp-kata runner image.
+# Preloaded tau-kata runner image.
 #
 # Stock GitHub Actions runner (Ubuntu 24.04) with the dependencies CI installs
 # on every job baked in, so each ephemeral Kata microVM boots with them already
@@ -13,7 +13,7 @@
 #   - bazelisk (+ pre-warmed bazel 9.2.0) for the Bazel native pipeline
 #   - rust nightly (pinned) + clippy/rustfmt/rust-analyzer + linux-arm64/windows-msvc targets
 #
-# Rebuild + reimport (see /root/omp-kata-runner.md) after bumping the ARGs below
+# Rebuild + reimport (see /root/tau-kata-runner.md) after bumping the ARGs below
 # or the apt set. Keep the apt set in sync with .github/actions/setup-system-deps.
 FROM ghcr.io/actions/actions-runner:latest
 
@@ -87,7 +87,7 @@ RUN arch="$(dpkg --print-architecture)" \
 RUN chmod -R a+rX "$BAZELISK_HOME" \
  && rm -rf /root/.cache/bazel /root/.bazelrc
 # Pre-own ~/.cache for the runner user: kubelet otherwise creates it root-owned
-# as the parent of the omp-bazel-repo subPath mountpoint, breaking sibling dirs
+# as the parent of the tau-bazel-repo subPath mountpoint, breaking sibling dirs
 # like bazel's default output_user_root.
 RUN install -d -o 1001 -g 1001 -m 0755 /home/runner/.cache
 

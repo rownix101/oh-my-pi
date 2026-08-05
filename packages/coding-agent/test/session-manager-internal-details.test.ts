@@ -12,9 +12,9 @@
  * `__`-prefixed fields not in the allowlist) is preserved verbatim.
  */
 import { describe, expect, it } from "bun:test";
-import { type SkillPromptDetails, stripInternalDetailsFields } from "@oh-my-pi/pi-coding-agent/session/messages";
-import type { CustomMessageEntry } from "@oh-my-pi/pi-coding-agent/session/session-entries";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
+import { type SkillPromptDetails, stripInternalDetailsFields } from "@oh-my-tau/tau/session/messages";
+import type { CustomMessageEntry } from "@oh-my-tau/tau/session/session-entries";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
 
 const SKILL_TYPE = "skill-prompt";
 
@@ -39,7 +39,7 @@ describe("SessionManager.appendCustomMessageEntry (allowlist strip + persistence
 				path: "/s.md",
 				args: "bar",
 				lineCount: 10,
-				__queueChipText: "omp-cmd-1-0",
+				__queueChipText: "tau-cmd-1-0",
 			},
 			"user",
 		);

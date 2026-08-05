@@ -1,4 +1,4 @@
-import { type OmpErrors, OmpTypeError } from "./errors";
+import { type TauErrors, TauTypeError } from "./errors";
 import { type EmbeddableSchema, embed, type IR, IR_BRAND, type PropIR } from "./ir";
 import { type NarrowContext, type Type, type } from "./type";
 
@@ -12,9 +12,9 @@ interface RefineOptions {
 }
 
 interface Decoratable<out Out> extends EmbeddableSchema {
-	(value: unknown): Out | OmpErrors;
+	(value: unknown): Out | TauErrors;
 	narrow(predicate: (value: Out, context: NarrowContext) => unknown): Decoratable<Out>;
-	pipe<Next>(transform: (value: Out, context: NarrowContext) => Next): Decoratable<Exclude<Next, OmpErrors>>;
+	pipe<Next>(transform: (value: Out, context: NarrowContext) => Next): Decoratable<Exclude<Next, TauErrors>>;
 	or(def: unknown): Decoratable<unknown>;
 	describe(description: string): Decoratable<Out>;
 	default(value: Out | (() => Out)): Decoratable<Out>;
@@ -79,7 +79,7 @@ function restrictBase<Out>(source: Decoratable<Out>, ir: IR): Decoratable<Out> {
 function lengthBound(kind: "min" | "max", schema: Decoratable<unknown>, bound: number): void {
 	if (schema.ir.k !== "string" && schema.ir.k !== "array") return;
 	if (!Number.isSafeInteger(bound) || bound < 0) {
-		throw new OmpTypeError(`${kind} length must be a nonnegative safe integer`);
+		throw new TauTypeError(`${kind} length must be a nonnegative safe integer`);
 	}
 }
 
@@ -106,7 +106,7 @@ function isStringKeyIR(ir: IR): boolean {
 function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchema<Out> {
 	const next = (inner: Decoratable<Out>, nextOptional = optional): ZodLikeSchema<Out> => decorate(inner, nextOptional);
 	const withObjectExtras = (extras: "keep" | "reject" | "delete"): ZodLikeSchema<Out> => {
-		if (schema.ir.k !== "object") throw new OmpTypeError("object mode requires an object schema");
+		if (schema.ir.k !== "object") throw new TauTypeError("object mode requires an object schema");
 		return next(restrictBase(schema, { ...schema.ir, extras }));
 	};
 	Object.defineProperty(schema, "isOptional", { value: optional, enumerable: false });
@@ -136,11 +136,11 @@ function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchem
 				return next(restrictBase(schema, { ...ir, min }));
 			}
 			if (ir.k === "number") {
-				if (Number.isNaN(bound)) throw new OmpTypeError("number min must not be NaN");
+				if (Number.isNaN(bound)) throw new TauTypeError("number min must not be NaN");
 				if (ir.min !== undefined && ir.min >= bound) return next(restrictBase(schema, ir));
 				return next(restrictBase(schema, { ...ir, min: bound, xmin: false }));
 			}
-			throw new OmpTypeError(`cannot apply min to ${ir.k}`);
+			throw new TauTypeError(`cannot apply min to ${ir.k}`);
 		},
 		max(bound: number): ZodLikeSchema<Out> {
 			const ir = schema.ir;
@@ -150,28 +150,28 @@ function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchem
 				return next(restrictBase(schema, { ...ir, max }));
 			}
 			if (ir.k === "number") {
-				if (Number.isNaN(bound)) throw new OmpTypeError("number max must not be NaN");
+				if (Number.isNaN(bound)) throw new TauTypeError("number max must not be NaN");
 				if (ir.max !== undefined && ir.max <= bound) return next(restrictBase(schema, ir));
 				return next(restrictBase(schema, { ...ir, max: bound, xmax: false }));
 			}
-			throw new OmpTypeError(`cannot apply max to ${ir.k}`);
+			throw new TauTypeError(`cannot apply max to ${ir.k}`);
 		},
 		int(): ZodLikeSchema<Out> {
-			if (schema.ir.k !== "number") throw new OmpTypeError(`cannot apply int to ${schema.ir.k}`);
+			if (schema.ir.k !== "number") throw new TauTypeError(`cannot apply int to ${schema.ir.k}`);
 			return next(restrictBase(schema, { ...schema.ir, int: true }));
 		},
 		positive(): ZodLikeSchema<Out> {
-			if (schema.ir.k !== "number") throw new OmpTypeError(`cannot apply positive to ${schema.ir.k}`);
+			if (schema.ir.k !== "number") throw new TauTypeError(`cannot apply positive to ${schema.ir.k}`);
 			const ir = schema.ir;
 			if (ir.min !== undefined && ir.min > 0) return next(restrictBase(schema, ir));
 			return next(restrictBase(schema, { ...ir, min: 0, xmin: true }));
 		},
 		nonnegative(): ZodLikeSchema<Out> {
-			if (schema.ir.k !== "number") throw new OmpTypeError(`cannot apply nonnegative to ${schema.ir.k}`);
+			if (schema.ir.k !== "number") throw new TauTypeError(`cannot apply nonnegative to ${schema.ir.k}`);
 			return this.min(0);
 		},
 		regex(expression: RegExp, message?: string): ZodLikeSchema<Out> {
-			if (schema.ir.k !== "string") throw new OmpTypeError(`cannot apply regex to ${schema.ir.k}`);
+			if (schema.ir.k !== "string") throw new TauTypeError(`cannot apply regex to ${schema.ir.k}`);
 			const expectation = message ?? `matching ${expression}`;
 			const narrowed = schema.narrow((value, ctx) => {
 				expression.lastIndex = 0;
@@ -182,7 +182,7 @@ function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchem
 			return next(narrowed);
 		},
 		url(): ZodLikeSchema<Out> {
-			if (schema.ir.k !== "string") throw new OmpTypeError(`cannot apply url to ${schema.ir.k}`);
+			if (schema.ir.k !== "string") throw new TauTypeError(`cannot apply url to ${schema.ir.k}`);
 			return next(restrictBase(schema, { ...schema.ir, url: true }));
 		},
 		optional(): ZodLikeSchema<Out | undefined> & OptionalSchemaMarker {
@@ -238,7 +238,7 @@ function decorate<Out>(schema: Decoratable<Out>, optional = false): ZodLikeSchem
 			return withObjectExtras("delete");
 		},
 		partial(): Out extends object ? ZodLikeSchema<Partial<Out>> : ZodLikeSchema<Out> {
-			if (schema.ir.k !== "object") throw new OmpTypeError(`cannot apply partial to ${schema.ir.k}`);
+			if (schema.ir.k !== "object") throw new TauTypeError(`cannot apply partial to ${schema.ir.k}`);
 			const props = schema.ir.props.map(prop => ({ ...prop, opt: true }));
 			return next(restrictBase(schema, { ...schema.ir, props })) as Out extends object
 				? ZodLikeSchema<Partial<Out>>
@@ -288,7 +288,7 @@ export const literal = <const Value>(value: Value): ZodLikeSchema<Value> =>
 const enumSchema = <const Values extends readonly [string, ...string[]]>(
 	values: Values,
 ): ZodLikeSchema<Values[number]> => {
-	if (values.length === 0) throw new OmpTypeError("enum requires at least one value");
+	if (values.length === 0) throw new TauTypeError("enum requires at least one value");
 	return decorate(schemaFromIR<Values[number]>(type.enumerated(...values).ir));
 };
 
@@ -307,7 +307,7 @@ export const record = <Key extends string, Value>(
 	keySchema: ZodLikeSchema<Key>,
 	valueSchema: ZodLikeSchema<Value>,
 ): ZodLikeSchema<Record<string, Value>> => {
-	if (!isStringKeyIR(keySchema.ir)) throw new OmpTypeError("record keys must use a string schema");
+	if (!isStringKeyIR(keySchema.ir)) throw new TauTypeError("record keys must use a string schema");
 	const base = schemaFromIR<Record<string, Value>>({
 		k: "object",
 		props: [],

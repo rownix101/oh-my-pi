@@ -18,7 +18,7 @@
 - Added `$defs`/`$ref` emission for recursive alias schemas in `toJsonSchema()` (draft-07 converts to `definitions`), preventing unbounded recursion on cyclic scopes.
 - Added `AnyType`, a minimal structural constraint for generic functions accepting any schema without descending the recursive fluent surface.
 - Root `.default()` values now materialize for `undefined` input in direct calls and at the Standard Schema boundary (factories run per call).
-- `.narrow()`/`.filter()` boolean overloads accept `OmpErrors` returns, so `cond || ctx.reject(...)` recipes typecheck.
+- `.narrow()`/`.filter()` boolean overloads accept `TauErrors` returns, so `cond || ctx.reject(...)` recipes typecheck.
 
 ### Changed
 
@@ -37,7 +37,7 @@
 
 - Introduced omptype, an ArkType-compatible schema validation library featuring a lazy JIT runtime that compiles specialized validators on the third call for ultra-fast hot-path validation and low construction overhead.
 - Added support for a rich string definition DSL (primitives, literals, unions, arrays, bounds, inline defaults, and optional keys), object definitions (including index signatures and strict key rejection/deletion), and comprehensive composition methods (.or, .and, .array, .pipe, .narrow, .describe, .default, .allows, .assert).
-- Added TypeBox-style (@oh-my-pi/omptype/typebox) and Zod-style (@oh-my-pi/omptype/zod) authoring adapters that produce native omptype schemas.
+- Added TypeBox-style (@oh-my-tau/omptype/typebox) and Zod-style (@oh-my-tau/omptype/zod) authoring adapters that produce native omptype schemas.
 - Added support for recursive named scopes, modules, runtime generics, fixed/optional/variadic tuples, Date literals/bounds, disjointness-aware intersections, separate input/output inference, and draft-2020-12 JSON Schema emission.
 - Shipped transpiled ESM and TypeScript declarations in the npm package to support plain Node.js environments, while preserving TS source resolution for Bun consumers.
 

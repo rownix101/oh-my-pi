@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "bun:test";
-import { executeAcpBuiltinSlashCommand } from "@oh-my-pi/pi-coding-agent/slash-commands/acp-builtins";
-import type { SlashCommandRuntime } from "@oh-my-pi/pi-coding-agent/slash-commands/types";
-import type { DesktopCapabilities } from "@oh-my-pi/pi-natives";
+import type { DesktopCapabilities } from "@oh-my-tau/pi-natives";
+import { executeAcpBuiltinSlashCommand } from "@oh-my-tau/tau/slash-commands/acp-builtins";
+import type { SlashCommandRuntime } from "@oh-my-tau/tau/slash-commands/types";
 
 const capabilities: DesktopCapabilities = {
 	backend: "quartz",

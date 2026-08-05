@@ -34,7 +34,7 @@ static MAX_CACHE_ENTRIES: LazyLock<usize> =
 const DEFAULT_WALK_WORKERS: usize = 4;
 
 static WALK_WORKERS: LazyLock<usize> = LazyLock::new(|| {
-	normalize_worker_count(env_uint("PI_WALK_WORKERS", DEFAULT_WALK_WORKERS, 0, usize::MAX))
+	normalize_worker_count(env_uint("TAU_WALK_WORKERS", DEFAULT_WALK_WORKERS, 0, usize::MAX))
 });
 static WALK_POOL: LazyLock<Option<ThreadPool>> = LazyLock::new(|| {
 	let workers = walk_workers();
@@ -93,7 +93,7 @@ pub fn max_cache_entries() -> usize {
 
 /// Effective worker count for filesystem traversal and related parallel work.
 ///
-/// `PI_WALK_WORKERS=0` means auto-detect; `PI_WALK_WORKERS=1` forces serial
+/// `TAU_WALK_WORKERS=0` means auto-detect; `TAU_WALK_WORKERS=1` forces serial
 /// work.
 pub fn walk_workers() -> usize {
 	*WALK_WORKERS

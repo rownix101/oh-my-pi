@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import * as arktype from "@oh-my-pi/omptype";
-import type * as TypeBox from "@oh-my-pi/omptype/typebox";
-import * as zod from "@oh-my-pi/omptype/zod";
-import * as piCodingAgent from "@oh-my-pi/pi-coding-agent";
-import { GreenCommand } from "@oh-my-pi/pi-coding-agent/extensibility/custom-commands/bundled/ci-green";
-import type { CustomCommandAPI } from "@oh-my-pi/pi-coding-agent/extensibility/custom-commands/types";
-import type { HookCommandContext } from "@oh-my-pi/pi-coding-agent/extensibility/hooks/types";
-import * as git from "@oh-my-pi/pi-coding-agent/utils/git";
+import * as arktype from "@oh-my-tau/omptype";
+import type * as TypeBox from "@oh-my-tau/omptype/typebox";
+import * as zod from "@oh-my-tau/omptype/zod";
+import * as piCodingAgent from "@oh-my-tau/tau";
+import { GreenCommand } from "@oh-my-tau/tau/extensibility/custom-commands/bundled/ci-green";
+import type { CustomCommandAPI } from "@oh-my-tau/tau/extensibility/custom-commands/types";
+import type { HookCommandContext } from "@oh-my-tau/tau/extensibility/hooks/types";
+import * as git from "@oh-my-tau/tau/utils/git";
 
 afterEach(() => {
 	vi.restoreAllMocks();

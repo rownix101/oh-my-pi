@@ -17,13 +17,13 @@
  *         `errorMessage` is NOT set (TTSR existing behavior unchanged).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
-import type { AssistantMessage } from "@oh-my-pi/pi-ai";
-import * as AIError from "@oh-my-pi/pi-ai/error";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { EventController } from "@oh-my-pi/pi-coding-agent/modes/controllers/event-controller";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
-import type { AgentSessionEvent } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { SILENT_ABORT_MARKER, USER_INTERRUPT_LABEL } from "@oh-my-pi/pi-coding-agent/session/messages";
+import type { AssistantMessage } from "@oh-my-tau/pi-ai";
+import * as AIError from "@oh-my-tau/pi-ai/error";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { EventController } from "@oh-my-tau/tau/modes/controllers/event-controller";
+import type { InteractiveModeContext } from "@oh-my-tau/tau/modes/types";
+import type { AgentSessionEvent } from "@oh-my-tau/tau/session/agent-session";
+import { SILENT_ABORT_MARKER, USER_INTERRUPT_LABEL } from "@oh-my-tau/tau/session/messages";
 
 function makeAssistantMessage(overrides: Partial<AssistantMessage> = {}): AssistantMessage {
 	return {

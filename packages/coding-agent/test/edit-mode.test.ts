@@ -1,19 +1,19 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { type EditMode, type EditModeSessionLike, resolveEditMode } from "@oh-my-pi/pi-coding-agent/utils/edit-mode";
+import { type EditMode, type EditModeSessionLike, resolveEditMode } from "@oh-my-tau/tau/utils/edit-mode";
 
-const originalEditVariant = Bun.env.PI_EDIT_VARIANT;
-const originalStrictEditMode = Bun.env.PI_STRICT_EDIT_MODE;
+const originalEditVariant = Bun.env.TAU_EDIT_VARIANT;
+const originalStrictEditMode = Bun.env.TAU_STRICT_EDIT_MODE;
 
 function restoreEnv(): void {
 	if (originalEditVariant === undefined) {
-		delete Bun.env.PI_EDIT_VARIANT;
+		delete Bun.env.TAU_EDIT_VARIANT;
 	} else {
-		Bun.env.PI_EDIT_VARIANT = originalEditVariant;
+		Bun.env.TAU_EDIT_VARIANT = originalEditVariant;
 	}
 	if (originalStrictEditMode === undefined) {
-		delete Bun.env.PI_STRICT_EDIT_MODE;
+		delete Bun.env.TAU_STRICT_EDIT_MODE;
 	} else {
-		Bun.env.PI_STRICT_EDIT_MODE = originalStrictEditMode;
+		Bun.env.TAU_STRICT_EDIT_MODE = originalStrictEditMode;
 	}
 }
 
@@ -33,8 +33,8 @@ function createSession(args: {
 
 describe("resolveEditMode", () => {
 	beforeEach(() => {
-		delete Bun.env.PI_EDIT_VARIANT;
-		delete Bun.env.PI_STRICT_EDIT_MODE;
+		delete Bun.env.TAU_EDIT_VARIANT;
+		delete Bun.env.TAU_STRICT_EDIT_MODE;
 	});
 
 	afterEach(() => {
@@ -42,19 +42,19 @@ describe("resolveEditMode", () => {
 	});
 
 	test("falls back from hashline to replace for Kimi models", () => {
-		delete Bun.env.PI_EDIT_VARIANT;
+		delete Bun.env.TAU_EDIT_VARIANT;
 
 		expect(resolveEditMode(createSession({ activeModel: "openrouter/moonshotai/Kimi-K2-Instruct" }))).toBe("replace");
 	});
 
 	test("falls back from hashline to replace for MiMo models", () => {
-		delete Bun.env.PI_EDIT_VARIANT;
+		delete Bun.env.TAU_EDIT_VARIANT;
 
 		expect(resolveEditMode(createSession({ activeModel: "xiaomi/MiMo-V2.5-Pro" }))).toBe("replace");
 	});
 
 	test("falls back from hashline to replace for DeepSeek V4 Flash models", () => {
-		delete Bun.env.PI_EDIT_VARIANT;
+		delete Bun.env.TAU_EDIT_VARIANT;
 
 		expect(resolveEditMode(createSession({ activeModel: "tensormesh/deepseek-ai/DeepSeek-V4-Flash" }))).toBe(
 			"replace",
@@ -62,19 +62,19 @@ describe("resolveEditMode", () => {
 	});
 
 	test("falls back from hashline to replace for Step 3.7 Flash models", () => {
-		delete Bun.env.PI_EDIT_VARIANT;
+		delete Bun.env.TAU_EDIT_VARIANT;
 
 		expect(resolveEditMode(createSession({ activeModel: "kilo/stepfun/step-3.7-flash:free" }))).toBe("replace");
 	});
 
 	test("does not exclude non-Kimi Moonshot models", () => {
-		delete Bun.env.PI_EDIT_VARIANT;
+		delete Bun.env.TAU_EDIT_VARIANT;
 
 		expect(resolveEditMode(createSession({ activeModel: "moonshot/moonshot-v1-128k" }))).toBe("hashline");
 	});
 
 	test("keeps explicit model variants ahead of the Kimi fallback", () => {
-		delete Bun.env.PI_EDIT_VARIANT;
+		delete Bun.env.TAU_EDIT_VARIANT;
 
 		expect(
 			resolveEditMode(
@@ -83,8 +83,8 @@ describe("resolveEditMode", () => {
 		).toBe("hashline");
 	});
 
-	test("keeps PI_EDIT_VARIANT ahead of the Kimi fallback", () => {
-		Bun.env.PI_EDIT_VARIANT = "hashline";
+	test("keeps TAU_EDIT_VARIANT ahead of the Kimi fallback", () => {
+		Bun.env.TAU_EDIT_VARIANT = "hashline";
 
 		expect(resolveEditMode(createSession({ activeModel: "openrouter/moonshotai/Kimi-K2-Instruct" }))).toBe(
 			"hashline",
@@ -92,7 +92,7 @@ describe("resolveEditMode", () => {
 	});
 
 	test("only falls back when the resolved mode is hashline", () => {
-		delete Bun.env.PI_EDIT_VARIANT;
+		delete Bun.env.TAU_EDIT_VARIANT;
 
 		expect(
 			resolveEditMode(
@@ -102,8 +102,8 @@ describe("resolveEditMode", () => {
 	});
 
 	test("keeps strict edit mode ahead of the Kimi fallback", () => {
-		delete Bun.env.PI_EDIT_VARIANT;
-		Bun.env.PI_STRICT_EDIT_MODE = "1";
+		delete Bun.env.TAU_EDIT_VARIANT;
+		Bun.env.TAU_STRICT_EDIT_MODE = "1";
 
 		expect(resolveEditMode(createSession({ activeModel: "openrouter/moonshotai/Kimi-K2-Instruct" }))).toBe(
 			"hashline",

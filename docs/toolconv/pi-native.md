@@ -1,13 +1,13 @@
 # pi-native auth-gateway transport
 
 `pi-native` is the lossless transport between a pi-ai client and an
-`omp auth-gateway`. It is **not a textual tool-call dialect**: there is no
-`<call:NAME>` grammar, parser, renderer, or `PI_DIALECT=pi-native` value in the
+`tau auth-gateway`. It is **not a textual tool-call dialect**: there is no
+`<call:NAME>` grammar, parser, renderer, or `TAU_DIALECT=pi-native` value in the
 current implementation. Tool calls remain canonical pi-ai `ToolCall` content
 blocks inside `Context` and `AssistantMessageEvent`.
 
 Use this transport when the client already speaks pi-ai and the gateway owns
-provider credentials—for example, a containerized omp talking to a host
+provider credentials—for example, a containerized tau talking to a host
 gateway or a robomp slot talking to its sidecar. OpenAI/Anthropic-compatible
 routes translate and can lose pi-specific fields; pi-native sends the
 canonical types directly, preserving service tier, cache markers, thinking
@@ -22,7 +22,7 @@ transport: pi-native
 baseUrl: http://gateway.internal:4000
 ```
 
-`baseUrl` MUST identify an `omp auth-gateway` (or compatible service). Missing
+`baseUrl` MUST identify an `tau auth-gateway` (or compatible service). Missing
 `baseUrl` fails with:
 
 ```text
@@ -120,7 +120,7 @@ The client parses every event and pushes it verbatim into
 `AssistantMessageEventStream`; there is no partial-content reconstruction or
 tool conversion. A caller abort cancels the response body. First-event and
 idle watchdogs use request options when supplied, otherwise the standard
-`PI_STREAM_FIRST_EVENT_TIMEOUT_MS` / `PI_STREAM_IDLE_TIMEOUT_MS` policy.
+`TAU_STREAM_FIRST_EVENT_TIMEOUT_MS` / `TAU_STREAM_IDLE_TIMEOUT_MS` policy.
 The initial `start` event is not considered progress for the idle watchdog.
 
 If the SSE connection closes without a terminal event, the client synthesizes

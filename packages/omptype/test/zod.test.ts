@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { OmpTypeError } from "../src/errors";
+import { TauTypeError } from "../src/errors";
 import { Type, type } from "../src/type";
 import * as zod from "../src/zod";
 import { z } from "../src/zod";
@@ -146,11 +146,11 @@ describe("zod-like parsing", () => {
 		expect(list.parse([true, false])).toEqual([true, false]);
 		expect(list.safeParse([]).success).toBe(false);
 		expect(list.safeParse([true, false, true]).success).toBe(false);
-		expect(() => z.boolean().min(1)).toThrow(OmpTypeError);
+		expect(() => z.boolean().min(1)).toThrow(TauTypeError);
 	});
 
 	it("supports string and number refinements plus nullable and optional values", () => {
-		expect(z.string().regex(/^omp$/).url().safeParse("omp").success).toBe(false);
+		expect(z.string().regex(/^tau$/).url().safeParse("tau").success).toBe(false);
 		expect(z.string().url().parse("https://omp.sh")).toBe("https://omp.sh");
 		expect(z.number().int().nonnegative().parse(0)).toBe(0);
 		expect(z.number().int().safeParse(1.5).success).toBe(false);
@@ -164,7 +164,7 @@ describe("zod-like parsing", () => {
 		expect(env.parse({ HOME: "/tmp" })).toEqual({ HOME: "/tmp" });
 		expect(env.safeParse({ home: "/tmp" }).success).toBe(false);
 		expect(env.safeParse({ HOME: 1 }).success).toBe(false);
-		expect(() => z.record(z.number() as never, z.string())).toThrow(OmpTypeError);
+		expect(() => z.record(z.number() as never, z.string())).toThrow(TauTypeError);
 		const flags = z.record(z.enum(["A", "B"] as const), z.boolean());
 		expect(flags.parse({ A: true, B: false })).toEqual({ A: true, B: false });
 		expect(flags.safeParse({ C: true }).success).toBe(false);

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import type { IrcMessage } from "@oh-my-pi/pi-coding-agent/irc/bus";
-import { getThemeByName } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { type CoordinationDetails, hubToolRenderer } from "@oh-my-pi/pi-coding-agent/tools/hub";
-import { sanitizeText } from "@oh-my-pi/pi-utils";
+import { sanitizeText } from "@oh-my-tau/pi-utils";
+import type { IrcMessage } from "@oh-my-tau/tau/irc/bus";
+import { getThemeByName } from "@oh-my-tau/tau/modes/theme/theme";
+import { type CoordinationDetails, hubToolRenderer } from "@oh-my-tau/tau/tools/hub";
 
 async function theme() {
 	const t = await getThemeByName("dark");

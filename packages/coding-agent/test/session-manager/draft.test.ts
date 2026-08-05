@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import * as path from "node:path";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { isEnoent, TempDir } from "@oh-my-pi/pi-utils";
+import { isEnoent, TempDir } from "@oh-my-tau/pi-utils";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
 
 async function fileExists(p: string): Promise<boolean> {
 	try {

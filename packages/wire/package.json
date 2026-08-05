@@ -1,8 +1,8 @@
 {
   "type": "module",
-  "name": "@oh-my-pi/pi-wire",
+  "name": "@oh-my-tau/pi-wire",
   "version": "17.2.9",
-  "description": "Shared wire protocol types for Oh My Pi packages",
+  "description": "Shared wire protocol types for Oh My Tau packages",
   "homepage": "https://omp.sh",
   "author": "Can Boluk",
   "license": "MIT",

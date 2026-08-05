@@ -21,11 +21,11 @@ import {
 	type ThinkingBudgets,
 	type ToolChoice,
 	type ToolResultMessage,
-} from "@oh-my-pi/pi-ai";
-import type { Dialect } from "@oh-my-pi/pi-ai/dialect";
-import type { HarmonyAuditEvent } from "@oh-my-pi/pi-ai/utils/harmony-leak";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { logger } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/pi-ai";
+import type { Dialect } from "@oh-my-tau/pi-ai/dialect";
+import type { HarmonyAuditEvent } from "@oh-my-tau/pi-ai/utils/harmony-leak";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { logger } from "@oh-my-tau/pi-utils";
 import {
 	abortReasonText,
 	agentLoop,
@@ -768,7 +768,7 @@ export class Agent {
 	): Promise<Context> {
 		const model = this.#state.model;
 		if (!model) throw new Error("No active model on agent");
-		const ownedDialect = this.#dialect ?? resolveOwnedDialectFromEnv(Bun.env.PI_DIALECT);
+		const ownedDialect = this.#dialect ?? resolveOwnedDialectFromEnv(Bun.env.TAU_DIALECT);
 		const messages = normalizeMessagesForProvider(llmMessages, model);
 		const tools = ownedDialect
 			? []

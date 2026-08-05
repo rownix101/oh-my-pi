@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { TaskTool } from "@oh-my-pi/pi-coding-agent/task";
-import * as discoveryModule from "@oh-my-pi/pi-coding-agent/task/discovery";
-import type { TaskParams } from "@oh-my-pi/pi-coding-agent/task/types";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { TaskTool } from "@oh-my-tau/tau/task";
+import * as discoveryModule from "@oh-my-tau/tau/task/discovery";
+import type { TaskParams } from "@oh-my-tau/tau/task/types";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
 
 function createSession(overrides: Partial<Record<string, unknown>> = {}): ToolSession {
 	return {

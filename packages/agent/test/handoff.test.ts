@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test, vi } from "bun:test";
-import type { AgentMessage, AgentTool } from "@oh-my-pi/pi-agent-core";
-import { generateHandoff, generateHandoffFromContext, renderHandoffPrompt } from "@oh-my-pi/pi-agent-core/compaction";
-import { ThinkingLevel } from "@oh-my-pi/pi-agent-core/thinking";
-import type { AssistantMessage, Model, ToolCall } from "@oh-my-pi/pi-ai";
-import * as ai from "@oh-my-pi/pi-ai";
-import { Effort, z } from "@oh-my-pi/pi-ai";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
+import type { AgentMessage, AgentTool } from "@oh-my-tau/pi-agent-core";
+import { generateHandoff, generateHandoffFromContext, renderHandoffPrompt } from "@oh-my-tau/pi-agent-core/compaction";
+import { ThinkingLevel } from "@oh-my-tau/pi-agent-core/thinking";
+import type { AssistantMessage, Model, ToolCall } from "@oh-my-tau/pi-ai";
+import * as ai from "@oh-my-tau/pi-ai";
+import { Effort, z } from "@oh-my-tau/pi-ai";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
 
 function createAssistantMessage(content: AssistantMessage["content"]): AssistantMessage {
 	return {

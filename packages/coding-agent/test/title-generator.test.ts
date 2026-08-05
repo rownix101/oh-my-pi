@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, spyOn, vi } from "bun:test";
-import type { Api, Model } from "@oh-my-pi/pi-ai";
-import * as ai from "@oh-my-pi/pi-ai";
-import { type GeneratedProvider, getBundledModel } from "@oh-my-pi/pi-catalog/models";
+import type { Api, Model } from "@oh-my-tau/pi-ai";
+import * as ai from "@oh-my-tau/pi-ai";
+import { type GeneratedProvider, getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { logger, setTerminalHeadless } from "@oh-my-tau/pi-utils";
 import {
 	disposeTerminalTitleState,
 	generateSessionTitle,
@@ -9,8 +10,7 @@ import {
 	setSessionTerminalTitle,
 	setTerminalTitle,
 	setTerminalTitleState,
-} from "@oh-my-pi/pi-coding-agent/utils/title-generator";
-import { logger, setTerminalHeadless } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/utils/title-generator";
 import { mockWindowsConsoleTitle, type WindowsConsoleTitleMock } from "./terminal-title-test-utils";
 
 function getModelOrThrow(id: string): Model<Api> {

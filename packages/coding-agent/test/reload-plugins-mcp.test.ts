@@ -8,10 +8,10 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
-import { executeBuiltinSlashCommand } from "@oh-my-pi/pi-coding-agent/slash-commands/builtin-registry";
-import type { TuiSlashCommandRuntime } from "@oh-my-pi/pi-coding-agent/slash-commands/types";
-import { getProjectDir, removeWithRetries, setProjectDir } from "@oh-my-pi/pi-utils";
+import { getProjectDir, removeWithRetries, setProjectDir } from "@oh-my-tau/pi-utils";
+import type { InteractiveModeContext } from "@oh-my-tau/tau/modes/types";
+import { executeBuiltinSlashCommand } from "@oh-my-tau/tau/slash-commands/builtin-registry";
+import type { TuiSlashCommandRuntime } from "@oh-my-tau/tau/slash-commands/types";
 
 const originalProjectDir = getProjectDir();
 
@@ -43,7 +43,7 @@ describe("/reload-plugins MCP reconnect (#7189)", () => {
 	let projectDir = "";
 
 	beforeEach(async () => {
-		projectDir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-reload-plugins-mcp-"));
+		projectDir = await fs.mkdtemp(path.join(os.tmpdir(), "tau-reload-plugins-mcp-"));
 		setProjectDir(projectDir);
 	});
 

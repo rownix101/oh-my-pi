@@ -7,9 +7,9 @@ import type {
 	AssistantMessageEventStream,
 	Model,
 	SimpleStreamOptions,
-} from "@oh-my-pi/pi-ai";
-import { type BenchModelRegistry, type BenchSummary, runBenchCommand } from "@oh-my-pi/pi-coding-agent/cli/bench-cli";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
+} from "@oh-my-tau/pi-ai";
+import { type BenchModelRegistry, type BenchSummary, runBenchCommand } from "@oh-my-tau/tau/cli/bench-cli";
+import { Settings } from "@oh-my-tau/tau/config/settings";
 
 function fakeModel(provider: string, id: string): Model<Api> {
 	return {

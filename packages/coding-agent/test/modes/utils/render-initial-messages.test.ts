@@ -5,26 +5,26 @@
  * `sessionManager.buildSessionContext()` — the LLM-context builder — must not be
  * consulted for display.
  *
- * Also guards the cold-launch terminal cleanup: `omp` / `omp -c` leave the
+ * Also guards the cold-launch terminal cleanup: `tau` / `tau -c` leave the
  * previous run's transcript in native scrollback because the TUI's initial
  * paint preserves it, so the cold-launch render must request a
  * scrollback-clearing repaint (`clearTerminalHistory`).
  */
 
 import { afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi } from "bun:test";
-import type { AgentMessage } from "@oh-my-pi/pi-agent-core";
-import type { AssistantMessage, ImageContent, Usage } from "@oh-my-pi/pi-ai";
-import { kStreamingPartialJson } from "@oh-my-pi/pi-ai/utils/block-symbols";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { AssistantMessageComponent } from "@oh-my-pi/pi-coding-agent/modes/components/assistant-message";
-import { StrippedToolCallsPlaceholder } from "@oh-my-pi/pi-coding-agent/modes/components/stripped-tool-calls-placeholder";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
-import { UiHelpers } from "@oh-my-pi/pi-coding-agent/modes/utils/ui-helpers";
-import type { SessionContext, StrippedToolCallsMarker } from "@oh-my-pi/pi-coding-agent/session/session-context";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { type Component, Container, Image, ImageProtocol, setTerminalImageProtocol, TERMINAL } from "@oh-my-pi/pi-tui";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import type { AgentMessage } from "@oh-my-tau/pi-agent-core";
+import type { AssistantMessage, ImageContent, Usage } from "@oh-my-tau/pi-ai";
+import { kStreamingPartialJson } from "@oh-my-tau/pi-ai/utils/block-symbols";
+import { type Component, Container, Image, ImageProtocol, setTerminalImageProtocol, TERMINAL } from "@oh-my-tau/pi-tui";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { AssistantMessageComponent } from "@oh-my-tau/tau/modes/components/assistant-message";
+import { StrippedToolCallsPlaceholder } from "@oh-my-tau/tau/modes/components/stripped-tool-calls-placeholder";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
+import type { InteractiveModeContext } from "@oh-my-tau/tau/modes/types";
+import { UiHelpers } from "@oh-my-tau/tau/modes/utils/ui-helpers";
+import type { SessionContext, StrippedToolCallsMarker } from "@oh-my-tau/tau/session/session-context";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
 
 beforeAll(() => {
 	initTheme();

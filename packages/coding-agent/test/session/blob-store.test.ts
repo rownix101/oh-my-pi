@@ -1,16 +1,16 @@
 import { describe, expect, it } from "bun:test";
+import { TempDir } from "@oh-my-tau/pi-utils";
 import {
 	BlobStore,
 	blobExtensionForImageMimeType,
 	externalizeImageData,
 	parseBlobRef,
 	resolveImageData,
-} from "@oh-my-pi/pi-coding-agent/session/blob-store";
-import { TempDir } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/session/blob-store";
 
 describe("BlobStore image display paths", () => {
 	it("creates an extension-bearing sidecar for image blobs while keeping canonical refs extensionless", async () => {
-		using tempDir = TempDir.createSync("@omp-blob-store-image-link-");
+		using tempDir = TempDir.createSync("@tau-blob-store-image-link-");
 		const store = new BlobStore(tempDir.path());
 		const data = Buffer.from("image-bytes");
 
@@ -23,7 +23,7 @@ describe("BlobStore image display paths", () => {
 	});
 
 	it("externalizes image data with a mime-derived display extension", async () => {
-		using tempDir = TempDir.createSync("@omp-blob-store-image-link-");
+		using tempDir = TempDir.createSync("@tau-blob-store-image-link-");
 		const store = new BlobStore(tempDir.path());
 		const data = Buffer.from("image-bytes");
 

@@ -7,17 +7,17 @@
  * settings. The original `--list-models` short-circuit in `runRootCommand`
  * exited before extensions were loaded.
  *
- * Contract under test: the `omp models` listing entry point loads extensions
+ * Contract under test: the `tau models` listing entry point loads extensions
  * (CLI `-e` paths and configured `settings.extensions`) before listing, so
  * extension-registered providers/models appear in the output.
  */
 
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import * as fs from "node:fs/promises";
-import { AuthStorage } from "@oh-my-pi/pi-ai";
-import { runModelsListing } from "@oh-my-pi/pi-coding-agent/cli/models-cli";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import { AuthStorage } from "@oh-my-tau/pi-ai";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { runModelsListing } from "@oh-my-tau/tau/cli/models-cli";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
 
 let tmp: TempDir;
 let extPath: string;
@@ -67,7 +67,7 @@ beforeAll(async () => {
 	await fs.mkdir(tmp.join("explicit-package", "src"), { recursive: true });
 	await fs.writeFile(
 		tmp.join("explicit-package", "package.json"),
-		JSON.stringify({ name: "explicit-package", omp: { extensions: ["./src/main.ts"] } }),
+		JSON.stringify({ name: "explicit-package", tau: { extensions: ["./src/main.ts"] } }),
 	);
 	await fs.writeFile(
 		tmp.join("explicit-package", "src", "main.ts"),
@@ -116,7 +116,7 @@ afterAll(async () => {
 	await tmp.remove();
 });
 
-test("omp models surfaces extension-registered providers (issue #905)", async () => {
+test("tau models surfaces extension-registered providers (issue #905)", async () => {
 	const authStorage = await AuthStorage.create(dbPath);
 	try {
 		const modelRegistry = new ModelRegistry(authStorage);
@@ -148,7 +148,7 @@ test("omp models surfaces extension-registered providers (issue #905)", async ()
 	}
 });
 
-test("omp models emits extension shutdown after listing (issue #6297)", async () => {
+test("tau models emits extension shutdown after listing (issue #6297)", async () => {
 	const authStorage = await AuthStorage.create(":memory:");
 	try {
 		const modelRegistry = new ModelRegistry(authStorage);
@@ -167,7 +167,7 @@ test("omp models emits extension shutdown after listing (issue #6297)", async ()
 	}
 });
 
-test("omp models explicit-only mode resolves a package and excludes settings providers", async () => {
+test("tau models explicit-only mode resolves a package and excludes settings providers", async () => {
 	const authStorage = await AuthStorage.create(":memory:");
 	try {
 		const modelRegistry = new ModelRegistry(authStorage);
@@ -201,7 +201,7 @@ test("omp models explicit-only mode resolves a package and excludes settings pro
 	}
 });
 
-test("omp models prints invalid models.yml schema errors before listing output", async () => {
+test("tau models prints invalid models.yml schema errors before listing output", async () => {
 	const modelsPath = tmp.join("invalid-models.yml");
 	await fs.writeFile(
 		modelsPath,

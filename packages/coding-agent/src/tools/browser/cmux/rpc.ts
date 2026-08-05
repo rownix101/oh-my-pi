@@ -1,4 +1,4 @@
-import { parseFlag } from "@oh-my-pi/pi-utils";
+import { parseFlag } from "@oh-my-tau/pi-utils";
 import { ToolError } from "../../tool-errors";
 import type { Observation, ObservationEntry } from "../tab-protocol";
 
@@ -140,7 +140,7 @@ export function serializeEvalWithEnvelope(fn: string | ((...args: unknown[]) => 
 	return `(() => {
 		try {
 			const __v = (${expr});
-			if (__v && typeof __v.then === "function") return { __ompPromise: true };
+			if (__v && typeof __v.then === "function") return { __tauPromise: true };
 			return { __ompOk: __v === undefined ? null : __v };
 		} catch (e) {
 			return { __ompErr: (e && (e.stack || e.message)) || String(e) };
@@ -159,7 +159,7 @@ export function unwrapEvalEnvelope<TResult>(value: unknown, label: string): TRes
 		if ("__ompErr" in value && typeof value.__ompErr === "string") {
 			throw new ToolError(`${label} threw a JavaScript exception:\n${value.__ompErr}`);
 		}
-		if ("__ompPromise" in value && value.__ompPromise === true) {
+		if ("__tauPromise" in value && value.__tauPromise === true) {
 			throw new ToolError(
 				`${label} returned a Promise, but this surface evaluates synchronously and cannot await it — return a plain value (poll with waitForFunction for async state instead)`,
 			);
@@ -184,7 +184,7 @@ export function resolveCmuxKind(
 	options?: ResolveCmuxKindOptions | null,
 	env: Record<string, string | undefined> = process.env,
 ): CmuxKind | null {
-	if (!parseFlag(env.PI_BROWSER_CMUX, options?.settingEnabled ?? true)) {
+	if (!parseFlag(env.TAU_BROWSER_CMUX, options?.settingEnabled ?? true)) {
 		return null;
 	}
 	const socketPath = env.CMUX_SOCKET_PATH;

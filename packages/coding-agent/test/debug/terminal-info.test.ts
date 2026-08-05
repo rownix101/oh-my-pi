@@ -1,10 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import {
-	collectTerminalState,
-	formatTerminalState,
-	type TerminalStateInfo,
-} from "@oh-my-pi/pi-coding-agent/debug/terminal-info";
-import { TERMINAL } from "@oh-my-pi/pi-tui";
+import { TERMINAL } from "@oh-my-tau/pi-tui";
+import { collectTerminalState, formatTerminalState, type TerminalStateInfo } from "@oh-my-tau/tau/debug/terminal-info";
 
 const sample: TerminalStateInfo = {
 	detectedId: "kitty",

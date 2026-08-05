@@ -1,16 +1,16 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
 import * as path from "node:path";
-import type { AssistantMessage, Model } from "@oh-my-pi/pi-ai";
-import type { AsyncJobRegisterOptions } from "@oh-my-pi/pi-coding-agent/async/job-manager";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { resolveLocalRoot } from "@oh-my-pi/pi-coding-agent/internal-urls/local-protocol";
-import { TanCommandController } from "@oh-my-pi/pi-coding-agent/modes/controllers/tan-command-controller";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
-import { AgentRegistry, MAIN_AGENT_ID } from "@oh-my-pi/pi-coding-agent/registry/agent-registry";
-import type { CreateAgentSessionOptions, CreateAgentSessionResult } from "@oh-my-pi/pi-coding-agent/sdk";
-import * as sdkModule from "@oh-my-pi/pi-coding-agent/sdk";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import type { AssistantMessage, Model } from "@oh-my-tau/pi-ai";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import type { AsyncJobRegisterOptions } from "@oh-my-tau/tau/async/job-manager";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { resolveLocalRoot } from "@oh-my-tau/tau/internal-urls/local-protocol";
+import { TanCommandController } from "@oh-my-tau/tau/modes/controllers/tan-command-controller";
+import type { InteractiveModeContext } from "@oh-my-tau/tau/modes/types";
+import { AgentRegistry, MAIN_AGENT_ID } from "@oh-my-tau/tau/registry/agent-registry";
+import type { CreateAgentSessionOptions, CreateAgentSessionResult } from "@oh-my-tau/tau/sdk";
+import * as sdkModule from "@oh-my-tau/tau/sdk";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
 
 interface CapturedJobRunContext {
 	jobId: string;
@@ -89,7 +89,7 @@ function createContext(overrides?: {
 	parentPromptCacheKey?: string;
 	register?: (run: CapturedJobRun, options?: AsyncJobRegisterOptions) => string;
 }) {
-	const tempDir = TempDir.createSync("@omp-tan-controller-");
+	const tempDir = TempDir.createSync("@tau-tan-controller-");
 	const parentFile = path.join(tempDir.path(), "parent.jsonl");
 	// The clone nests inside the parent's artifact directory, like a subagent.
 	const cloneFile = path.join(parentFile.slice(0, -6), "clone.jsonl");

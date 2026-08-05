@@ -17,12 +17,12 @@ async function waitUntil(condition: () => boolean | Promise<boolean>, timeoutMs:
 
 describe("browser relay daemon", () => {
 	it("stays alive while a consumer in another project holds the global broker lease", async () => {
-		const home = await fs.mkdtemp(path.join(os.tmpdir(), "omp-relay-global-"));
+		const home = await fs.mkdtemp(path.join(os.tmpdir(), "tau-relay-global-"));
 		const firstProject = path.join(home, "project-a");
 		const secondProject = path.join(home, "project-b");
 		const firstMarker = path.join(home, "first-ready");
 		const secondMarker = path.join(home, "second-ready");
-		const globalRuntimeDir = path.join(home, ".omp", "run", "daemons", "global", "browser-relay");
+		const globalRuntimeDir = path.join(home, ".tau", "run", "daemons", "global", "browser-relay");
 		const cdpUrl = `http://127.0.0.1:${await findFreeCdpPort()}`;
 		const scriptPath = path.join(home, "consumer.ts");
 		await Promise.all([fs.mkdir(firstProject), fs.mkdir(secondProject)]);
@@ -32,8 +32,8 @@ describe("browser relay daemon", () => {
 import { closeDaemonClients } from ${JSON.stringify(path.resolve(import.meta.dir, "../../src/launch/client.ts"))};
 import { ensureRelayDaemon } from ${JSON.stringify(path.resolve(import.meta.dir, "../../src/tools/browser/relay/daemon.ts"))};
 
-const cdpUrl = process.env.OMP_TEST_RELAY_URL;
-const marker = process.env.OMP_TEST_READY_MARKER;
+const cdpUrl = process.env.TAU_TEST_RELAY_URL;
+const marker = process.env.TAU_TEST_READY_MARKER;
 if (!cdpUrl || !marker) throw new Error("relay consumer environment is incomplete");
 try {
 	if (!(await ensureRelayDaemon({ cdpUrl }))) throw new Error("relay did not start");
@@ -55,11 +55,11 @@ try {
 					...process.env,
 					HOME: home,
 					USERPROFILE: home,
-					PI_CONFIG_DIR: ".omp",
-					OMP_PROFILE: profile,
-					OMP_DAEMON_IDLE_GRACE_MS: "200",
-					OMP_TEST_RELAY_URL: cdpUrl,
-					OMP_TEST_READY_MARKER: marker,
+					TAU_CONFIG_DIR: ".tau",
+					TAU_PROFILE: profile,
+					TAU_DAEMON_IDLE_GRACE_MS: "200",
+					TAU_TEST_RELAY_URL: cdpUrl,
+					TAU_TEST_READY_MARKER: marker,
 				},
 				stdin: "pipe",
 				stdout: "ignore",

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import { type } from "@oh-my-pi/omptype";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { TaskTool, taskSchema } from "@oh-my-pi/pi-coding-agent/task";
-import * as discoveryModule from "@oh-my-pi/pi-coding-agent/task/discovery";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
+import { type } from "@oh-my-tau/omptype";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { TaskTool, taskSchema } from "@oh-my-tau/tau/task";
+import * as discoveryModule from "@oh-my-tau/tau/task/discovery";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
 
 // Contract: the single-spawn schema (`task.batch: false`; the exported
 // `taskSchema` instance) carries no batch fields while accepting a caller

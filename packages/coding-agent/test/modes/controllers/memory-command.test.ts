@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { CommandController } from "@oh-my-pi/pi-coding-agent/modes/controllers/command-controller";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { CommandController } from "@oh-my-tau/tau/modes/controllers/command-controller";
+import type { InteractiveModeContext } from "@oh-my-tau/tau/modes/types";
 
 function createMemoryContext(backend: string) {
 	const showWarning = vi.fn();

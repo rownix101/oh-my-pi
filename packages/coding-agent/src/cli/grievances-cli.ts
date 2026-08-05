@@ -1,5 +1,5 @@
 /**
- * CLI handler for `omp grievances` — view, clean, and manually push reported tool issues.
+ * CLI handler for `tau grievances` — view, clean, and manually push reported tool issues.
  */
 import chalk from "chalk";
 import { Settings } from "../config/settings";
@@ -155,7 +155,7 @@ export async function cleanGrievances(options: CleanGrievancesOptions): Promise<
 }
 
 // ───────────────────────────────────────────────────────────────────────────
-// Manual push (`omp grievances push`)
+// Manual push (`tau grievances push`)
 // ───────────────────────────────────────────────────────────────────────────
 
 /**
@@ -230,7 +230,7 @@ export async function pushGrievances(options: PushGrievancesOptions): Promise<vo
 		if (result.skipped) {
 			console.log(
 				chalk.yellow(
-					"Push skipped — no endpoint configured. Set `dev.autoqaPush.endpoint` or `PI_AUTO_QA_PUSH_URL`.",
+					"Push skipped — no endpoint configured. Set `dev.autoqaPush.endpoint` or `TAU_AUTO_QA_PUSH_URL`.",
 				),
 			);
 			return;

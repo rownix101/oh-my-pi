@@ -46,15 +46,15 @@ describe("musl release artifacts", () => {
 
 		expect(result.exitCode, result.stderr).toBe(0);
 		expect(result.stdout).toContain(
-			"Bun.build target=bun-linux-x64-musl-baseline outfile=packages/coding-agent/binaries/omp-linux-musl-x64",
+			"Bun.build target=bun-linux-x64-musl-baseline outfile=packages/coding-agent/binaries/tau-linux-musl-x64",
 		);
 		expect(result.stdout).toContain(
-			"Bun.build target=bun-linux-arm64-musl outfile=packages/coding-agent/binaries/omp-linux-musl-arm64",
+			"Bun.build target=bun-linux-arm64-musl outfile=packages/coding-agent/binaries/tau-linux-musl-arm64",
 		);
 	});
 
 	test("selects the musl asset when the Linux host reports musl", async () => {
-		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-musl-install-"));
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "tau-musl-install-"));
 		tempDirs.push(dir);
 		const binDir = path.join(dir, "bin");
 		const installDir = path.join(dir, "install");
@@ -79,11 +79,11 @@ esac
 			...process.env,
 			PATH: `${binDir}:${process.env.PATH ?? ""}`,
 			HOME: dir,
-			PI_INSTALL_DIR: installDir,
+			TAU_INSTALL_DIR: installDir,
 		});
 
 		expect(result.exitCode, result.stderr).toBe(0);
-		expect(result.stdout).toContain("Downloading omp-linux-musl-x64...");
-		expect(await Bun.file(path.join(installDir, "omp")).text()).toBe("binary");
+		expect(result.stdout).toContain("Downloading tau-linux-musl-x64...");
+		expect(await Bun.file(path.join(installDir, "tau")).text()).toBe("binary");
 	});
 });

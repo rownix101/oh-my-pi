@@ -10,12 +10,12 @@ import {
 	type FetchImpl,
 	getCustomApi,
 	type Model,
-} from "@oh-my-pi/pi-ai";
-import { getOAuthProviders, unregisterOAuthProviders } from "@oh-my-pi/pi-ai/oauth";
-import type { OAuthCredentials } from "@oh-my-pi/pi-ai/oauth/types";
-import { ModelRegistry, type ProviderConfigInput } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { logger, removeSyncWithRetries, Snowflake } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/pi-ai";
+import { getOAuthProviders, unregisterOAuthProviders } from "@oh-my-tau/pi-ai/oauth";
+import type { OAuthCredentials } from "@oh-my-tau/pi-ai/oauth/types";
+import { logger, removeSyncWithRetries, Snowflake } from "@oh-my-tau/pi-utils";
+import { ModelRegistry, type ProviderConfigInput } from "@oh-my-tau/tau/config/model-registry";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
 
 describe("ModelRegistry runtime provider registration", () => {
 	let tempDir: string;

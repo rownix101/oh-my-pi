@@ -1,11 +1,11 @@
 import { beforeAll, describe, expect, it } from "bun:test";
-import { Effort } from "@oh-my-pi/pi-ai";
-import { PluginSelectorComponent } from "@oh-my-pi/pi-coding-agent/modes/components/plugin-selector";
-import { QueueModeSelectorComponent } from "@oh-my-pi/pi-coding-agent/modes/components/queue-mode-selector";
-import { ThemeSelectorComponent } from "@oh-my-pi/pi-coding-agent/modes/components/theme-selector";
-import { ThinkingSelectorComponent } from "@oh-my-pi/pi-coding-agent/modes/components/thinking-selector";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { SgrMouseEvent } from "@oh-my-pi/pi-tui";
+import { Effort } from "@oh-my-tau/pi-ai";
+import type { SgrMouseEvent } from "@oh-my-tau/pi-tui";
+import { PluginSelectorComponent } from "@oh-my-tau/tau/modes/components/plugin-selector";
+import { QueueModeSelectorComponent } from "@oh-my-tau/tau/modes/components/queue-mode-selector";
+import { ThemeSelectorComponent } from "@oh-my-tau/tau/modes/components/theme-selector";
+import { ThinkingSelectorComponent } from "@oh-my-tau/tau/modes/components/thinking-selector";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
 
 beforeAll(async () => {
 	await initTheme();

@@ -2,18 +2,18 @@ import { afterEach, describe, expect, it, vi } from "bun:test";
 import {
 	type AzureOpenAIResponsesOptions,
 	streamAzureOpenAIResponses,
-} from "@oh-my-pi/pi-ai/providers/azure-openai-responses";
+} from "@oh-my-tau/pi-ai/providers/azure-openai-responses";
 import {
 	buildParams,
 	type OpenAIResponsesOptions,
 	streamOpenAIResponses,
-} from "@oh-my-pi/pi-ai/providers/openai-responses";
-import { stream as streamModel, streamSimple } from "@oh-my-pi/pi-ai/stream";
-import type { Context, FetchImpl, Model, ProviderSessionState, SimpleStreamOptions } from "@oh-my-pi/pi-ai/types";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { buildOpenAIResponsesCompat } from "@oh-my-pi/pi-catalog/compat/openai";
+} from "@oh-my-tau/pi-ai/providers/openai-responses";
+import { stream as streamModel, streamSimple } from "@oh-my-tau/pi-ai/stream";
+import type { Context, FetchImpl, Model, ProviderSessionState, SimpleStreamOptions } from "@oh-my-tau/pi-ai/types";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import { buildOpenAIResponsesCompat } from "@oh-my-tau/pi-catalog/compat/openai";
 
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
 import { withEnv } from "./helpers";
 
 const model = getBundledModel("openai", "gpt-5-mini") as Model<"openai-responses">;
@@ -592,7 +592,7 @@ describe("OpenAI Responses explicit prompt cache policy", () => {
 			}),
 		};
 
-		await withEnv({ PI_CACHE_RETENTION: "none" }, async () => {
+		await withEnv({ TAU_CACHE_RETENTION: "none" }, async () => {
 			const body = await captureSimpleOpenAIResponseBody({ promptCache: { mode: "explicit" } }, unsupportedModel);
 
 			if (body === null) throw new Error("Expected disabled prompt-cache request to reach the provider");
@@ -600,7 +600,7 @@ describe("OpenAI Responses explicit prompt cache policy", () => {
 		});
 
 		for (const retention of ["short", "long"] as const) {
-			await withEnv({ PI_CACHE_RETENTION: retention }, () => {
+			await withEnv({ TAU_CACHE_RETENTION: retention }, () => {
 				expect(() =>
 					streamSimple(
 						unsupportedModel,

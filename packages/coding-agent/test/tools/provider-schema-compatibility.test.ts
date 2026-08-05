@@ -8,10 +8,10 @@ import {
 	toolWireSchema,
 	validateSchemaCompatibility,
 	validateStrictSchemaEnforcement,
-} from "@oh-my-pi/pi-ai/utils/schema";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { createTools, HIDDEN_TOOLS, type ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { createVibeTools } from "@oh-my-pi/pi-coding-agent/tools/vibe";
+} from "@oh-my-tau/pi-ai/utils/schema";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { createTools, HIDDEN_TOOLS, type ToolSession } from "@oh-my-tau/tau/tools";
+import { createVibeTools } from "@oh-my-tau/tau/tools/vibe";
 
 interface ToolSchemaEntry {
 	name: string;

@@ -1,4 +1,4 @@
-import { type } from "@oh-my-pi/omptype";
+import { type } from "@oh-my-tau/omptype";
 import type { CommitAgentState } from "../../../commit/agentic/state";
 import {
 	capDetails,

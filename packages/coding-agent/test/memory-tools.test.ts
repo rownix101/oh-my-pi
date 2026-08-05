@@ -11,12 +11,14 @@ import { Database } from "bun:sqlite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { HindsightApi } from "@oh-my-pi/pi-coding-agent/hindsight/client";
-import type { HindsightConfig } from "@oh-my-pi/pi-coding-agent/hindsight/config";
-import { HindsightSessionState } from "@oh-my-pi/pi-coding-agent/hindsight/state";
-import { mnemopiBackend } from "@oh-my-pi/pi-coding-agent/mnemopi/backend";
-import { loadMnemopiConfig, type MnemopiBackendConfig } from "@oh-my-pi/pi-coding-agent/mnemopi/config";
+import { resetMemoryForTests } from "@oh-my-tau/pi-mnemopi";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { HindsightApi } from "@oh-my-tau/tau/hindsight/client";
+import type { HindsightConfig } from "@oh-my-tau/tau/hindsight/config";
+import { HindsightSessionState } from "@oh-my-tau/tau/hindsight/state";
+import { mnemopiBackend } from "@oh-my-tau/tau/mnemopi/backend";
+import { loadMnemopiConfig, type MnemopiBackendConfig } from "@oh-my-tau/tau/mnemopi/config";
 import {
 	getMnemopiScopedDbPaths,
 	getMnemopiSessionState,
@@ -24,15 +26,13 @@ import {
 	loadMnemopiCore,
 	MnemopiSessionState,
 	setMnemopiSessionState,
-} from "@oh-my-pi/pi-coding-agent/mnemopi/state";
-import type { AgentSessionEventListener } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools/index";
-import { MemoryEditTool } from "@oh-my-pi/pi-coding-agent/tools/memory-edit";
-import { MemoryRecallTool } from "@oh-my-pi/pi-coding-agent/tools/memory-recall";
-import { MemoryReflectTool } from "@oh-my-pi/pi-coding-agent/tools/memory-reflect";
-import { MemoryRetainTool } from "@oh-my-pi/pi-coding-agent/tools/memory-retain";
-import { resetMemoryForTests } from "@oh-my-pi/pi-mnemopi";
-import { TempDir } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/mnemopi/state";
+import type { AgentSessionEventListener } from "@oh-my-tau/tau/session/agent-session";
+import type { ToolSession } from "@oh-my-tau/tau/tools/index";
+import { MemoryEditTool } from "@oh-my-tau/tau/tools/memory-edit";
+import { MemoryRecallTool } from "@oh-my-tau/tau/tools/memory-recall";
+import { MemoryReflectTool } from "@oh-my-tau/tau/tools/memory-reflect";
+import { MemoryRetainTool } from "@oh-my-tau/tau/tools/memory-retain";
 
 // Mnemopi is lazy-loaded at runtime; preload it for synchronous state construction.
 await Promise.all([loadMnemopi(), loadMnemopiCore()]);
@@ -57,7 +57,7 @@ function makeConfig(overrides: Partial<HindsightConfig> = {}): HindsightConfig {
 		retainMode: "full-session",
 		retainEveryNTurns: 3,
 		retainOverlapTurns: 2,
-		retainContext: "omp",
+		retainContext: "tau",
 		recallBudget: "mid",
 		recallMaxTokens: 1024,
 		recallTypes: ["world", "experience"],

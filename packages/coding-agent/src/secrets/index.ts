@@ -1,8 +1,8 @@
 import * as crypto from "node:crypto";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { SENSITIVE_TOKEN_RE } from "@oh-my-pi/pi-ai/providers/transform-messages";
-import { getSecretPlaceholderKeyPath, isEnoent, logger } from "@oh-my-pi/pi-utils";
+import { SENSITIVE_TOKEN_RE } from "@oh-my-tau/pi-ai/providers/transform-messages";
+import { getSecretPlaceholderKeyPath, isEnoent, logger } from "@oh-my-tau/pi-utils";
 import { YAML } from "bun";
 import { regexHasUnresolvableShortMatchFallback, type SecretEntry, sanitizeSecretFriendlyName } from "./obfuscator";
 import { compileSecretRegex } from "./regex";
@@ -15,7 +15,7 @@ const cachedPlaceholderKeys = new Map<string, string>();
  * and never sent to a provider, so model-visible placeholders cannot be reversed
  * by dictionary-hashing candidate secrets. Stable across sessions so persisted
  * transcripts deobfuscate consistently. Defaults to `getSecretPlaceholderKeyPath()`
- * — `$XDG_STATE_HOME/omp/secret-placeholder.key` (or `~/.omp/agent/secret-placeholder.key`
+ * — `$XDG_STATE_HOME/tau/secret-placeholder.key` (or `~/.tau/agent/secret-placeholder.key`
  * without XDG), per docs/secrets.md.
  */
 export async function getSecretPlaceholderKey(keyDir?: string): Promise<string> {
@@ -163,7 +163,7 @@ export {
  * Project-local entries override global entries with matching content.
  */
 export async function loadSecrets(cwd: string, agentDir: string): Promise<SecretEntry[]> {
-	const projectPath = path.join(cwd, ".omp", "secrets.yml");
+	const projectPath = path.join(cwd, ".tau", "secrets.yml");
 	const globalPath = path.join(agentDir, "secrets.yml");
 
 	const globalEntries = await loadSecretsFile(globalPath);

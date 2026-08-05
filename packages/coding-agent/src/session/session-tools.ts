@@ -1,6 +1,6 @@
-import type { Agent, AgentTool } from "@oh-my-pi/pi-agent-core";
-import type { Model } from "@oh-my-pi/pi-ai";
-import { isRecord, logger, prompt, stringProperty } from "@oh-my-pi/pi-utils";
+import type { Agent, AgentTool } from "@oh-my-tau/pi-agent-core";
+import type { Model } from "@oh-my-tau/pi-ai";
+import { isRecord, logger, prompt, stringProperty } from "@oh-my-tau/pi-utils";
 import { reset as resetCapabilities } from "../capability";
 import type { ModelRegistry } from "../config/model-registry";
 import { formatModelString } from "../config/model-resolver";

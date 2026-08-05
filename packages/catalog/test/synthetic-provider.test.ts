@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { Effort } from "@oh-my-pi/pi-catalog/effort";
-import { createModelManager } from "@oh-my-pi/pi-catalog/model-manager";
-import { syntheticModelManagerOptions } from "@oh-my-pi/pi-catalog/provider-models/openai-compat";
-import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import { Effort } from "@oh-my-tau/pi-catalog/effort";
+import { createModelManager } from "@oh-my-tau/pi-catalog/model-manager";
+import { syntheticModelManagerOptions } from "@oh-my-tau/pi-catalog/provider-models/openai-compat";
+import type { FetchImpl } from "@oh-my-tau/pi-catalog/types";
 
 /**
  * Entries mirror live `https://api.synthetic.new/openai/v1/models` payloads:

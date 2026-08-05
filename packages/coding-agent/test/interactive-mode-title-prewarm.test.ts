@@ -1,15 +1,15 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import * as path from "node:path";
-import { Agent } from "@oh-my-pi/pi-agent-core";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { InteractiveMode } from "@oh-my-pi/pi-coding-agent/modes/interactive-mode";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { tinyTitleClient } from "@oh-my-pi/pi-coding-agent/tiny/title-client";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import { Agent } from "@oh-my-tau/pi-agent-core";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { InteractiveMode } from "@oh-my-tau/tau/modes/interactive-mode";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
+import { AgentSession } from "@oh-my-tau/tau/session/agent-session";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
+import { tinyTitleClient } from "@oh-my-tau/tau/tiny/title-client";
 
 // Issue #6462: the first submit used to spawn the local tiny-title worker
 // synchronously ahead of the first frame, and title generation started before
@@ -20,7 +20,7 @@ describe("InteractiveMode tiny-title prewarm", () => {
 	let mode: InteractiveMode;
 	let session: AgentSession;
 	let tempDir: TempDir;
-	// Titling (and thus the prewarm gate) is disabled when PI_NO_TITLE is set,
+	// Titling (and thus the prewarm gate) is disabled when TAU_NO_TITLE is set,
 	// which the test env exports globally. Clear it per-test and restore after.
 	let previousNoTitle: string | undefined;
 
@@ -39,8 +39,8 @@ describe("InteractiveMode tiny-title prewarm", () => {
 			vi.spyOn(process.stdin, "setRawMode").mockReturnValue(process.stdin);
 		}
 
-		previousNoTitle = Bun.env.PI_NO_TITLE;
-		delete Bun.env.PI_NO_TITLE;
+		previousNoTitle = Bun.env.TAU_NO_TITLE;
+		delete Bun.env.TAU_NO_TITLE;
 
 		resetSettingsForTest();
 		tempDir = TempDir.createSync("@pi-interactive-mode-title-prewarm-");
@@ -78,8 +78,8 @@ describe("InteractiveMode tiny-title prewarm", () => {
 		authStorage?.close();
 		tempDir?.removeSync();
 		resetSettingsForTest();
-		if (previousNoTitle === undefined) delete Bun.env.PI_NO_TITLE;
-		else Bun.env.PI_NO_TITLE = previousNoTitle;
+		if (previousNoTitle === undefined) delete Bun.env.TAU_NO_TITLE;
+		else Bun.env.TAU_NO_TITLE = previousNoTitle;
 	});
 
 	it("prewarms the configured local worker on startup for an unnamed session", async () => {

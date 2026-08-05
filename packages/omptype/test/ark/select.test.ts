@@ -1,5 +1,5 @@
 import { expect, it } from "bun:test";
-import { type } from "@oh-my-pi/omptype/ark";
+import { type } from "@oh-my-tau/omptype/ark";
 
 it("docs select config example", () => {
 	const SelectivelyConfigured = type({

@@ -2,9 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import { computeFileHash } from "@oh-my-pi/hashline";
-import type { AgentToolResult } from "@oh-my-pi/pi-agent-core";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
+import { computeFileHash } from "@oh-my-tau/hashline";
+import type { AgentToolResult } from "@oh-my-tau/pi-agent-core";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
 import {
 	DEFAULT_FUZZY_THRESHOLD,
 	type EditToolDetails,
@@ -12,14 +13,13 @@ import {
 	executePatchSingle,
 	executeReplace,
 	type hashlineEditParamsSchema,
-} from "@oh-my-pi/pi-coding-agent/edit";
-import { HashlineFilesystem } from "@oh-my-pi/pi-coding-agent/edit/hashline/filesystem";
-import { resolveLocalUrlToPath } from "@oh-my-pi/pi-coding-agent/internal-urls";
-import type { WritethroughCallback } from "@oh-my-pi/pi-coding-agent/lsp";
-import type { PlanModeState } from "@oh-my-pi/pi-coding-agent/plan-mode/state";
-import type { ClientBridge } from "@oh-my-pi/pi-coding-agent/session/client-bridge";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/edit";
+import { HashlineFilesystem } from "@oh-my-tau/tau/edit/hashline/filesystem";
+import { resolveLocalUrlToPath } from "@oh-my-tau/tau/internal-urls";
+import type { WritethroughCallback } from "@oh-my-tau/tau/lsp";
+import type { PlanModeState } from "@oh-my-tau/tau/plan-mode/state";
+import type { ClientBridge } from "@oh-my-tau/tau/session/client-bridge";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
 
 // ─── Shared helpers ───────────────────────────────────────────────────────────
 
@@ -101,7 +101,7 @@ describe("HashlineFilesystem ACP fs routing", () => {
 
 	beforeEach(async () => {
 		resetSettingsForTest();
-		tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-acp-hashline-"));
+		tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "tau-acp-hashline-"));
 		await Settings.init({ inMemory: true, cwd: tmpDir });
 	});
 
@@ -159,7 +159,7 @@ describe("HashlineFilesystem ACP fs routing", () => {
 		// Tag-based path recovery rebinds a bare `cfg-…-plan.md` edit onto its
 		// absolute sandbox path. Even though it is NOT the active plan file
 		// (planFilePath is still the default local://PLAN.md, a fresh-slug plan),
-		// the OMP-owned artifact must be written to disk, never pushed to the editor.
+		// the TAU-owned artifact must be written to disk, never pushed to the editor.
 		const { bridge, spy: bridgeSpy } = makeBridge();
 		const session = createSession(tmpDir, {
 			bridge,
@@ -229,7 +229,7 @@ describe("executeHashlineSingle model-visible payload under write-time drift", (
 
 	beforeEach(async () => {
 		resetSettingsForTest();
-		tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-acp-hashline-e2e-"));
+		tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "tau-acp-hashline-e2e-"));
 		await Settings.init({ inMemory: true, cwd: tmpDir });
 	});
 
@@ -362,7 +362,7 @@ describe("executeReplace ACP fs routing", () => {
 
 	beforeEach(async () => {
 		resetSettingsForTest();
-		tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-acp-replace-"));
+		tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "tau-acp-replace-"));
 		await Settings.init({ inMemory: true, cwd: tmpDir });
 	});
 
@@ -435,7 +435,7 @@ describe("executePatchSingle ACP fs routing", () => {
 
 	beforeEach(async () => {
 		resetSettingsForTest();
-		tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-acp-patch-"));
+		tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "tau-acp-patch-"));
 		await Settings.init({ inMemory: true, cwd: tmpDir });
 	});
 

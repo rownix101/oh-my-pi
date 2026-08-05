@@ -1,6 +1,6 @@
 {
   "type": "module",
-  "name": "@oh-my-pi/hashline",
+  "name": "@oh-my-tau/hashline",
   "version": "17.2.9",
   "description": "Hashline: a compact, line-anchored patch language and applier. Pluggable FS/IO so it works over disk, in-memory, or any custom backend.",
   "homepage": "https://omp.sh",
@@ -33,7 +33,7 @@
     "fmt": "biome format --write ."
   },
   "dependencies": {
-    "@oh-my-pi/pi-natives": "catalog:",
+    "@oh-my-tau/pi-natives": "catalog:",
     "lru-cache": "catalog:"
   },
   "devDependencies": {

@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
-import * as themeModule from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
-import { UiHelpers } from "@oh-my-pi/pi-coding-agent/modes/utils/ui-helpers";
-import type { Component } from "@oh-my-pi/pi-tui";
-import { Text } from "@oh-my-pi/pi-tui";
+import type { Component } from "@oh-my-tau/pi-tui";
+import { Text } from "@oh-my-tau/pi-tui";
+import * as themeModule from "@oh-my-tau/tau/modes/theme/theme";
+import type { InteractiveModeContext } from "@oh-my-tau/tau/modes/types";
+import { UiHelpers } from "@oh-my-tau/tau/modes/utils/ui-helpers";
 
 /**
  * Regression for issue #6337: a status message presented while the auto-theme
@@ -122,6 +122,6 @@ describe("lazy status color re-resolves on theme switch", () => {
 			.split("\n")
 			.map(line => line.trim())
 			.filter(line => line === "Update Available" || line.startsWith("New version "));
-		expect(semanticLines).toEqual(["Update Available", "New version 1.2.3 is available. Run: omp update"]);
+		expect(semanticLines).toEqual(["Update Available", "New version 1.2.3 is available. Run: tau update"]);
 	});
 });

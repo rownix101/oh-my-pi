@@ -1,14 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import * as path from "node:path";
 import * as url from "node:url";
-import type { AgentMessage } from "@oh-my-pi/pi-agent-core";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { CustomEditor } from "@oh-my-pi/pi-coding-agent/modes/components/custom-editor";
-import { UserMessageComponent } from "@oh-my-pi/pi-coding-agent/modes/components/user-message";
-import { getEditorTheme, initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
-import { UiHelpers } from "@oh-my-pi/pi-coding-agent/modes/utils/ui-helpers";
-import { Container } from "@oh-my-pi/pi-tui";
+import type { AgentMessage } from "@oh-my-tau/pi-agent-core";
+import { Container } from "@oh-my-tau/pi-tui";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { CustomEditor } from "@oh-my-tau/tau/modes/components/custom-editor";
+import { UserMessageComponent } from "@oh-my-tau/tau/modes/components/user-message";
+import { getEditorTheme, initTheme } from "@oh-my-tau/tau/modes/theme/theme";
+import type { InteractiveModeContext } from "@oh-my-tau/tau/modes/types";
+import { UiHelpers } from "@oh-my-tau/tau/modes/utils/ui-helpers";
 
 beforeAll(async () => {
 	resetSettingsForTest();
@@ -64,7 +64,7 @@ describe("UserMessageComponent magic-keyword highlighting", () => {
 	});
 
 	it("wraps image references in file hyperlinks when a blob path is available", () => {
-		const imagePath = path.resolve("/tmp/omp-image.png");
+		const imagePath = path.resolve("/tmp/tau-image.png");
 		const imageUri = url.pathToFileURL(path.resolve(imagePath)).href;
 		const raw = new UserMessageComponent("please inspect [Image #1]", false, [imagePath]).render(80).join("\n");
 		expect(Bun.stripANSI(raw)).toContain("[Image #1]");
@@ -74,7 +74,7 @@ describe("UserMessageComponent magic-keyword highlighting", () => {
 
 	it("wraps draft editor image references in file hyperlinks when a blob path is available", () => {
 		const editor = new CustomEditor(getEditorTheme());
-		const imagePath = path.resolve("/tmp/omp-image.png");
+		const imagePath = path.resolve("/tmp/tau-image.png");
 		const imageUri = url.pathToFileURL(path.resolve(imagePath)).href;
 		editor.imageLinks = [imagePath];
 		editor.setText("please inspect [Image #1]");
@@ -137,7 +137,7 @@ describe("UserMessageComponent magic-keyword highlighting", () => {
 
 	it("hyperlinks the metadata-bearing image marker format", () => {
 		const editor = new CustomEditor(getEditorTheme());
-		const imagePath = path.resolve("/tmp/omp-image.png");
+		const imagePath = path.resolve("/tmp/tau-image.png");
 		const imageUri = url.pathToFileURL(path.resolve(imagePath)).href;
 		editor.imageLinks = [imagePath];
 		editor.setText("see [Image #1, 800x600] now");

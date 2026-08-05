@@ -9,16 +9,16 @@ import {
 	getBundledModels,
 	getBundledProviders,
 	modelsAreEqual,
-} from "@oh-my-pi/pi-catalog/models";
-import { Type as TypeBoxShimType } from "@oh-my-pi/pi-coding-agent/extensibility/legacy-typebox";
+} from "@oh-my-tau/pi-catalog/models";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
+import { Type as TypeBoxShimType } from "@oh-my-tau/tau/extensibility/legacy-typebox";
 import {
 	__resetLegacyPiResolutionCache,
 	installLegacyPiSpecifierShim,
 	loadLegacyPiModule,
-} from "@oh-my-pi/pi-coding-agent/extensibility/plugins/legacy-pi-compat";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/extensibility/plugins/legacy-pi-compat";
 
-// pi-ai 15.1.0 removed the runtime `Type` export from `@oh-my-pi/pi-ai`'s
+// pi-ai 15.1.0 removed the runtime `Type` export from `@oh-my-tau/pi-ai`'s
 // package root. Legacy extensions (and their aliased-scope variants such as
 // `@earendil-works/pi-ai`) still author parameter schemas as
 // `import { Type } from "@earendil-works/pi-ai"` and then `Type.Object(...)`.
@@ -41,7 +41,7 @@ afterAll(async () => {
 });
 
 async function writeFixtureExtension(source: string): Promise<string> {
-	const dir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-pi-ai-type-remap-"));
+	const dir = await fs.mkdtemp(path.join(os.tmpdir(), "tau-pi-ai-type-remap-"));
 	tempRoots.push(dir);
 	const entry = path.join(dir, "index.ts");
 	await fs.writeFile(entry, source, "utf8");
@@ -88,9 +88,9 @@ describe("legacy-pi @(scope)/pi-ai root `Type` remap (issue #1437)", () => {
 		expect(loaded.completeType).toBe("function");
 	});
 
-	it('redirects `import { Type } from "@oh-my-pi/pi-ai"` for plugins published against the canonical scope', async () => {
+	it('redirects `import { Type } from "@oh-my-tau/pi-ai"` for plugins published against the canonical scope', async () => {
 		const entry = await writeFixtureExtension(
-			['import { Type } from "@oh-my-pi/pi-ai";', "export const probe = Type;"].join("\n"),
+			['import { Type } from "@oh-my-tau/pi-ai";', "export const probe = Type;"].join("\n"),
 		);
 
 		const loaded = (await loadLegacyPiModule(entry)) as { probe: typeof TypeBoxShimType };
@@ -116,13 +116,13 @@ describe("legacy-pi @(scope)/pi-ai root `Type` remap (issue #1437)", () => {
 		expect(loaded.zodObj.safeParse({}).success).toBe(false);
 	});
 
-	it("does not redirect subpath imports such as @oh-my-pi/pi-ai/utils/schema", async () => {
+	it("does not redirect subpath imports such as @oh-my-tau/pi-ai/utils/schema", async () => {
 		const entry = await writeFixtureExtension(
 			[
 				// `zodToWireSchema` is only exported from the subpath, not the root,
 				// so a successful import proves the subpath still resolves directly
 				// against the bundled pi-ai package rather than the shim.
-				'import { zodToWireSchema } from "@oh-my-pi/pi-ai/utils/schema";',
+				'import { zodToWireSchema } from "@oh-my-tau/pi-ai/utils/schema";',
 				"export const fn = zodToWireSchema;",
 			].join("\n"),
 		);
@@ -134,7 +134,7 @@ describe("legacy-pi @(scope)/pi-ai root `Type` remap (issue #1437)", () => {
 	it("exports getModel as getBundledModel", async () => {
 		const loaded = (await loadLegacyPiModule(
 			await writeFixtureExtension(
-				'import { getModel } from "@oh-my-pi/pi-ai"; export const testGetModel = getModel;',
+				'import { getModel } from "@oh-my-tau/pi-ai"; export const testGetModel = getModel;',
 			),
 		)) as { testGetModel: unknown };
 		expect(loaded.testGetModel).toBe(getBundledModel);
@@ -143,32 +143,32 @@ describe("legacy-pi @(scope)/pi-ai root `Type` remap (issue #1437)", () => {
 	it("exports getModels as getBundledModels", async () => {
 		const loaded = (await loadLegacyPiModule(
 			await writeFixtureExtension(
-				'import { getModels } from "@oh-my-pi/pi-ai"; export const testGetModels = getModels;',
+				'import { getModels } from "@oh-my-tau/pi-ai"; export const testGetModels = getModels;',
 			),
 		)) as { testGetModels: unknown };
 		expect(loaded.testGetModels).toBe(getBundledModels);
 	});
 
-	it("re-exports calculateCost from @oh-my-pi/pi-catalog/models (issue #4584)", async () => {
-		// `calculateCost` was moved from the `@oh-my-pi/pi-ai` barrel to
-		// `@oh-my-pi/pi-catalog/models` in the catalog split. Legacy extensions
+	it("re-exports calculateCost from @oh-my-tau/pi-catalog/models (issue #4584)", async () => {
+		// `calculateCost` was moved from the `@oh-my-tau/pi-ai` barrel to
+		// `@oh-my-tau/pi-catalog/models` in the catalog split. Legacy extensions
 		// still import it from the pi-ai root, so the shim must bridge it back
 		// to the catalog implementation. The historical regression was a plain
 		// `SyntaxError: Export named 'calculateCost' not found in module
 		// '.../legacy-pi-ai-shim.ts'` at extension-validation time.
 		const loaded = (await loadLegacyPiModule(
 			await writeFixtureExtension(
-				'import { calculateCost } from "@oh-my-pi/pi-ai"; export const probe = calculateCost;',
+				'import { calculateCost } from "@oh-my-tau/pi-ai"; export const probe = calculateCost;',
 			),
 		)) as { probe: unknown };
 		expect(loaded.probe).toBe(calculateCost);
 	});
 
-	it("re-exports modelsAreEqual and getBundledProviders from @oh-my-pi/pi-catalog/models", async () => {
+	it("re-exports modelsAreEqual and getBundledProviders from @oh-my-tau/pi-catalog/models", async () => {
 		const loaded = (await loadLegacyPiModule(
 			await writeFixtureExtension(
 				[
-					'import { modelsAreEqual, getBundledProviders } from "@oh-my-pi/pi-ai";',
+					'import { modelsAreEqual, getBundledProviders } from "@oh-my-tau/pi-ai";',
 					"export const eq = modelsAreEqual;",
 					"export const providers = getBundledProviders;",
 				].join("\n"),
@@ -178,11 +178,11 @@ describe("legacy-pi @(scope)/pi-ai root `Type` remap (issue #1437)", () => {
 		expect(loaded.providers).toBe(getBundledProviders);
 	});
 
-	it("re-exports getBundledModel and getBundledModels from @oh-my-pi/pi-catalog/models", async () => {
+	it("re-exports getBundledModel and getBundledModels from @oh-my-tau/pi-catalog/models", async () => {
 		const loaded = (await loadLegacyPiModule(
 			await writeFixtureExtension(
 				[
-					'import { getBundledModel, getBundledModels } from "@oh-my-pi/pi-ai";',
+					'import { getBundledModel, getBundledModels } from "@oh-my-tau/pi-ai";',
 					"export const model = getBundledModel;",
 					"export const models = getBundledModels;",
 				].join("\n"),
@@ -210,7 +210,7 @@ describe("legacy-pi @(scope)/pi-ai root `Type` remap (issue #1437)", () => {
 		const loaded = (await loadLegacyPiModule(
 			await writeFixtureExtension(
 				[
-					'import { StringEnum } from "@oh-my-pi/pi-ai";',
+					'import { StringEnum } from "@oh-my-tau/pi-ai";',
 					'export const schema = StringEnum(["red", "green"] as const, { description: "primary colors" });',
 				].join("\n"),
 			),
@@ -249,7 +249,7 @@ describe("legacy pi package root remaps (issue #1474)", () => {
 	it("loads @earendil-works/pi-coding-agent root imports when host package resolution is unavailable", async () => {
 		const realResolveSync = Bun.resolveSync.bind(Bun);
 		vi.spyOn(Bun, "resolveSync").mockImplementation((specifier: string, from: string) => {
-			if (specifier === "@oh-my-pi/pi-coding-agent" && from.endsWith(path.join("src", "extensibility", "plugins"))) {
+			if (specifier === "@oh-my-tau/tau" && from.endsWith(path.join("src", "extensibility", "plugins"))) {
 				throw new Error("compiled binary host package resolution unavailable");
 			}
 			return realResolveSync(specifier, from);
@@ -313,7 +313,7 @@ describe("legacy pi package root remaps (issue #1474)", () => {
 	});
 
 	it("preserves legacy defineTool root imports and usable coding tools", async () => {
-		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-legacy-coding-tools-"));
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "tau-legacy-coding-tools-"));
 		tempRoots.push(dir);
 		await fs.writeFile(path.join(dir, "sample.txt"), "legacy read body", "utf8");
 		const entry = path.join(dir, "index.ts");
@@ -377,13 +377,13 @@ describe("legacy pi package root remaps (issue #1474)", () => {
 	it("falls back to legacy-scoped subpath peers for direct plugin imports", async () => {
 		const realResolveSync = Bun.resolveSync.bind(Bun);
 		vi.spyOn(Bun, "resolveSync").mockImplementation((specifier: string, from: string) => {
-			if (specifier === "@oh-my-pi/pi-ai/oauth") {
+			if (specifier === "@oh-my-tau/pi-ai/oauth") {
 				throw new Error(`canonical peer unavailable from ${from}`);
 			}
 			return realResolveSync(specifier, from);
 		});
 
-		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-legacy-direct-subpath-"));
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "tau-legacy-direct-subpath-"));
 		tempRoots.push(dir);
 		const packageDir = path.join(dir, "node_modules", "@mariozechner", "pi-ai");
 		await fs.mkdir(packageDir, { recursive: true });
@@ -407,9 +407,9 @@ describe("legacy pi package root remaps (issue #1474)", () => {
 	});
 
 	it("routes @earendil-works/pi-utils through canonical Bun.resolveSync in non-compiled mode", async () => {
-		// Regression: when omp runs from a node_modules install (not the monorepo
+		// Regression: when tau runs from a node_modules install (not the monorepo
 		// and not a compiled binary), the bundled packages live at
-		// `node_modules/@oh-my-pi/pi-*`, not next to the source tree. Hardcoding
+		// `node_modules/@oh-my-tau/pi-*`, not next to the source tree. Hardcoding
 		// a sibling `packages/<pkg>/src/index.ts` path would miss them, so the
 		// non-compiled branch must delegate to `Bun.resolveSync` against the
 		// canonical specifier.
@@ -420,7 +420,7 @@ describe("legacy pi package root remaps (issue #1474)", () => {
 		const realResolveSync = Bun.resolveSync.bind(Bun);
 		let canonicalLookupSeen = false;
 		vi.spyOn(Bun, "resolveSync").mockImplementation((specifier: string, from: string) => {
-			if (specifier === "@oh-my-pi/pi-utils") {
+			if (specifier === "@oh-my-tau/pi-utils") {
 				canonicalLookupSeen = true;
 			}
 			return realResolveSync(specifier, from);

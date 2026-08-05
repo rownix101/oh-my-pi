@@ -14,13 +14,13 @@
  * asserting `#onBranchChange` never fires post-dispose.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "bun:test";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import type { StatusLineSettings } from "@oh-my-pi/pi-coding-agent/modes/components/status-line";
-import { StatusLineComponent } from "@oh-my-pi/pi-coding-agent/modes/components/status-line";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { GitRefHead } from "@oh-my-pi/pi-coding-agent/utils/git";
-import * as git from "@oh-my-pi/pi-coding-agent/utils/git";
-import { getProjectDir, setProjectDir } from "@oh-my-pi/pi-utils";
+import { getProjectDir, setProjectDir } from "@oh-my-tau/pi-utils";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import type { StatusLineSettings } from "@oh-my-tau/tau/modes/components/status-line";
+import { StatusLineComponent } from "@oh-my-tau/tau/modes/components/status-line";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
+import type { GitRefHead } from "@oh-my-tau/tau/utils/git";
+import * as git from "@oh-my-tau/tau/utils/git";
 
 const originalProjectDir = getProjectDir();
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import type { ThinkingLevel } from "@oh-my-pi/pi-agent-core";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import type { ScopedModel } from "@oh-my-pi/pi-coding-agent/config/model-resolver";
-import { buildModelScopeNotification } from "@oh-my-pi/pi-coding-agent/main";
+import type { ThinkingLevel } from "@oh-my-tau/pi-agent-core";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import type { ScopedModel } from "@oh-my-tau/tau/config/model-resolver";
+import { buildModelScopeNotification } from "@oh-my-tau/tau/main";
 
 function scopedModel(id: string): ScopedModel {
 	return {

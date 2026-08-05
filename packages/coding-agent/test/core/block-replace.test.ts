@@ -2,15 +2,11 @@ import { beforeAll, describe, expect, it } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import { formatHashlineHeader } from "@oh-my-pi/hashline";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import {
-	type ExecuteHashlineSingleOptions,
-	executeHashlineSingle,
-	getFileSnapshotStore,
-} from "@oh-my-pi/pi-coding-agent/edit";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+import { formatHashlineHeader } from "@oh-my-tau/hashline";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { type ExecuteHashlineSingleOptions, executeHashlineSingle, getFileSnapshotStore } from "@oh-my-tau/tau/edit";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
 
 beforeAll(async () => {
 	resetSettingsForTest();

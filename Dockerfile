@@ -1,25 +1,25 @@
 # syntax=docker/dockerfile:1.7-labs
 ###############################################################################
-# oh-my-pi — pi image
+# oh-my-tau — pi image
 #
 # Stages:
 #   natives-builder — Rust + Bun → pi_natives.linux-<arch>.node
-#   wheel-builder   — omp_rpc Python wheel
-#   pi-base         — python + bun + rustup launcher + natives + omp_rpc
-#                     + /usr/local/bin/omp shim
+#   wheel-builder   — tau_rpc Python wheel
+#   pi-base         — python + bun + rustup launcher + natives + tau_rpc
+#                     + /usr/local/bin/tau shim
 #   pi-runtime      — pi-base + pi source + bun install      (DEFAULT, runnable)
 #
 # Build:
-#     docker build -t oh-my-pi/pi:dev .                          # default = pi-runtime
-#     docker build --target pi-base -t oh-my-pi/pi-base:dev .    # base for derived images
+#     docker build -t oh-my-tau/tau:dev .                          # default = pi-runtime
+#     docker build --target pi-base -t oh-my-tau/pi-base:dev .    # base for derived images
 #
 # Run:
-#     docker run --rm oh-my-pi/pi:dev --help
-#     docker run --rm -it -v "$PWD":/work oh-my-pi/pi:dev cli    # interactive omp
+#     docker run --rm oh-my-tau/tau:dev --help
+#     docker run --rm -it -v "$PWD":/work oh-my-tau/tau:dev cli    # interactive tau
 #
 # Consume as a base in another Dockerfile (see Dockerfile.robomp):
-#     ARG PI_BASE=oh-my-pi/pi:dev
-#     FROM ${PI_BASE} AS pi-base
+#     ARG TAU_BASE=oh-my-tau/tau:dev
+#     FROM ${TAU_BASE} AS pi-base
 ###############################################################################
 
 ARG BUN_VERSION=1.3.14
@@ -87,7 +87,7 @@ RUN --mount=type=cache,target=/root/.cargo/registry \
     cp packages/natives/native/pi_natives.linux-*.node /out/
 
 ############################
-# 2) wheel-builder — omp-rpc wheel
+# 2) wheel-builder — tau-rpc wheel
 ############################
 FROM python:3.12-slim-bookworm AS wheel-builder
 
@@ -98,14 +98,14 @@ RUN apt-get update \
 RUN pip install --upgrade pip build
 
 WORKDIR /src
-COPY python/omp-rpc /src
+COPY python/tau-rpc /src
 RUN python -m build --wheel --outdir /out
 
 ############################
-# 3) pi-base — python + bun + rustup + natives + omp_rpc + omp shim
+# 3) pi-base — python + bun + rustup + natives + tau_rpc + tau shim
 #
 # Sharable runtime base. Derived images (pi-runtime below, Dockerfile.robomp)
-# extend this and overlay their own source tree. Default PI_ROOT=/work/pi is
+# extend this and overlay their own source tree. Default TAU_ROOT=/work/pi is
 # friendly to derived images that mount a host pi checkout there; pi-runtime
 # overrides it to /pi because its source is baked in.
 ############################
@@ -117,7 +117,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     BUN_INSTALL=/opt/bun \
-    PI_ROOT=/work/pi \
+    TAU_ROOT=/work/pi \
     CARGO_HOME=/data/cache/cargo \
     CARGO_TARGET_DIR=/data/cache/cargo-target \
     RUSTUP_HOME=/data/cache/rustup \
@@ -145,33 +145,33 @@ RUN curl -fsSL https://sh.rustup.rs -o /tmp/rustup-init.sh \
 # pi-natives addon: pi's loader probes /opt/bun/bin as a fallback path.
 COPY --from=natives-builder /out/pi_natives.linux-*.node /opt/bun/bin/
 
-# omp-rpc Python wheel.
+# tau-rpc Python wheel.
 COPY --from=wheel-builder /out/*.whl /tmp/wheels/
-RUN pip install /tmp/wheels/omp_rpc-*.whl && rm -rf /tmp/wheels
+RUN pip install /tmp/wheels/tau_rpc-*.whl && rm -rf /tmp/wheels
 
-# `omp` shim — runs the coding-agent CLI against $PI_ROOT via Bun. Derived
-# images override PI_ROOT to point at wherever their pi source lives.
+# `tau` shim — runs the coding-agent CLI against $TAU_ROOT via Bun. Derived
+# images override TAU_ROOT to point at wherever their pi source lives.
 RUN printf '%s\n' \
     '#!/usr/bin/env bash' \
     'set -euo pipefail' \
-    ': "${PI_ROOT:=/work/pi}"' \
-    'if [ ! -d "$PI_ROOT/packages/coding-agent" ]; then' \
-    '  echo "pi: PI_ROOT=$PI_ROOT does not look like a pi checkout" >&2' \
+    ': "${TAU_ROOT:=/work/pi}"' \
+    'if [ ! -d "$TAU_ROOT/packages/coding-agent" ]; then' \
+    '  echo "pi: TAU_ROOT=$TAU_ROOT does not look like a pi checkout" >&2' \
     '  exit 127' \
     'fi' \
-    'exec bun "$PI_ROOT/packages/coding-agent/src/cli.ts" "$@"' \
-    > /usr/local/bin/omp \
-    && chmod +x /usr/local/bin/omp
+    'exec bun "$TAU_ROOT/packages/coding-agent/src/cli.ts" "$@"' \
+    > /usr/local/bin/tau \
+    && chmod +x /usr/local/bin/tau
 
 ############################
 # 4) pi-runtime — pi-base + pi source + bun install (DEFAULT)
 #
-# A self-contained, runnable omp image. `docker run oh-my-pi/pi:dev --help`
+# A self-contained, runnable tau image. `docker run oh-my-tau/tau:dev --help`
 # Just Works without a host checkout.
 ############################
 FROM pi-base AS pi-runtime
 
-ENV PI_ROOT=/pi
+ENV TAU_ROOT=/pi
 WORKDIR /pi
 
 # Same manifests-only layered install pattern as natives-builder — `bun install`
@@ -196,5 +196,5 @@ COPY . /pi/
 # package.json's `prepare` script normally handles these on a vanilla install.
 RUN bun --cwd=packages/coding-agent run gen:tool-views
 
-ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/omp"]
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/tau"]
 CMD ["--help"]

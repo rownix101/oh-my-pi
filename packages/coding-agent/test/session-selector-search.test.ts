@@ -1,10 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "bun:test";
-import {
-	rankSessionSearchMatches,
-	SessionSelectorComponent,
-} from "@oh-my-pi/pi-coding-agent/modes/components/session-selector";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { SessionInfo } from "@oh-my-pi/pi-coding-agent/session/session-listing";
+import { rankSessionSearchMatches, SessionSelectorComponent } from "@oh-my-tau/tau/modes/components/session-selector";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
+import type { SessionInfo } from "@oh-my-tau/tau/session/session-listing";
 
 /**
  * Contracts of the session picker's incremental search engine: a keystroke

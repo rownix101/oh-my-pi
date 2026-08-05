@@ -1,7 +1,7 @@
-import { Effort } from "@oh-my-pi/pi-catalog/effort";
-import { supportsAllTurnsReasoningContext, supportsCodexReasoningSummary } from "@oh-my-pi/pi-catalog/identity";
-import { requireSupportedEffort } from "@oh-my-pi/pi-catalog/model-thinking";
-import { $env } from "@oh-my-pi/pi-utils";
+import { Effort } from "@oh-my-tau/pi-catalog/effort";
+import { supportsAllTurnsReasoningContext, supportsCodexReasoningSummary } from "@oh-my-tau/pi-catalog/identity";
+import { requireSupportedEffort } from "@oh-my-tau/pi-catalog/model-thinking";
+import { $env } from "@oh-my-tau/pi-utils";
 import type { Model } from "../../types";
 import { mapOpenAIReasoningEffort } from "../openai-shared";
 
@@ -93,7 +93,7 @@ export interface RequestBody {
 
 /**
  * Resolve whether a Codex request uses the Responses Lite transport: an
- * explicit option wins, then the `PI_CODEX_RESPONSES_LITE` env override
+ * explicit option wins, then the `TAU_CODEX_RESPONSES_LITE` env override
  * (`1`/`true` forces Lite, `0`/`false` forces the full Responses body),
  * otherwise the model's catalog flag (codex-rs `model_info.use_responses_lite`)
  * decides.
@@ -103,7 +103,7 @@ export function resolveCodexResponsesLite(
 	requested: boolean | undefined,
 ): boolean {
 	if (requested !== undefined) return requested;
-	const env = $env.PI_CODEX_RESPONSES_LITE?.trim().toLowerCase();
+	const env = $env.TAU_CODEX_RESPONSES_LITE?.trim().toLowerCase();
 	if (env === "1" || env === "true") return true;
 	if (env === "0" || env === "false") return false;
 	return model.useResponsesLite === true;

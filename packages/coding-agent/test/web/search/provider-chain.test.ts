@@ -1,14 +1,14 @@
 import { Database } from "bun:sqlite";
 import { afterEach, describe, expect, it } from "bun:test";
-import { AuthStorage, SqliteAuthCredentialStore } from "@oh-my-pi/pi-ai/auth-storage";
-import { SelectorController } from "@oh-my-pi/pi-coding-agent/modes/controllers/selector-controller";
+import { AuthStorage, SqliteAuthCredentialStore } from "@oh-my-tau/pi-ai/auth-storage";
+import { SelectorController } from "@oh-my-tau/tau/modes/controllers/selector-controller";
 import {
 	resolveProviderCandidates,
 	resolveProviderChain,
 	setExcludedSearchProviders,
 	setSearchProviderOrder,
-} from "@oh-my-pi/pi-coding-agent/web/search/provider";
-import { SEARCH_PROVIDER_ORDER } from "@oh-my-pi/pi-coding-agent/web/search/types";
+} from "@oh-my-tau/tau/web/search/provider";
+import { SEARCH_PROVIDER_ORDER } from "@oh-my-tau/tau/web/search/types";
 
 /** Real in-memory storage so `isAvailable`'s `hasAuth` env check behaves authentically. */
 const authStorage = new AuthStorage(new SqliteAuthCredentialStore(new Database(":memory:")));

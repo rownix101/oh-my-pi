@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { buildOpenAICompat } from "@oh-my-pi/pi-catalog/compat/openai";
-import type { ModelSpec } from "@oh-my-pi/pi-catalog/types";
+import { buildOpenAICompat } from "@oh-my-tau/pi-catalog/compat/openai";
+import type { ModelSpec } from "@oh-my-tau/pi-catalog/types";
 
 /**
  * Google AI Studio's OpenAI-compatible endpoint

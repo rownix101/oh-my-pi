@@ -2,11 +2,11 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import { clearCache as clearFsCache } from "@oh-my-pi/pi-coding-agent/capability/fs";
-import { type SlashCommand, slashCommandCapability } from "@oh-my-pi/pi-coding-agent/capability/slash-command";
-import { resetSettingsForTest } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { loadCapability } from "@oh-my-pi/pi-coding-agent/discovery";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
+import { clearCache as clearFsCache } from "@oh-my-tau/tau/capability/fs";
+import { type SlashCommand, slashCommandCapability } from "@oh-my-tau/tau/capability/slash-command";
+import { resetSettingsForTest } from "@oh-my-tau/tau/config/settings";
+import { loadCapability } from "@oh-my-tau/tau/discovery";
 
 async function writeFile(filePath: string, content: string): Promise<void> {
 	await fs.mkdir(path.dirname(filePath), { recursive: true });
@@ -23,7 +23,7 @@ describe("Claude Code slash command discovery", () => {
 		clearFsCache();
 		resetSettingsForTest();
 		originalHome = process.env.HOME;
-		root = await fs.mkdtemp(path.join(os.tmpdir(), "omp-claude-commands-"));
+		root = await fs.mkdtemp(path.join(os.tmpdir(), "tau-claude-commands-"));
 		home = path.join(root, "home");
 		project = path.join(root, "project");
 		process.env.HOME = home;

@@ -1,8 +1,8 @@
 import { Database } from "bun:sqlite";
 import { afterEach, describe, expect, test, vi } from "bun:test";
-import { AuthStorage, SqliteAuthCredentialStore } from "@oh-my-pi/pi-ai/auth-storage";
-import { getOAuthProviders } from "@oh-my-pi/pi-ai/registry/oauth";
-import { getEnvApiKey } from "@oh-my-pi/pi-ai/stream";
+import { AuthStorage, SqliteAuthCredentialStore } from "@oh-my-tau/pi-ai/auth-storage";
+import { getOAuthProviders } from "@oh-my-tau/pi-ai/registry/oauth";
+import { getEnvApiKey } from "@oh-my-tau/pi-ai/stream";
 
 const ENV_KEYS = ["BRAVE_API_KEY", "JINA_API_KEY", "TINYFISH_API_KEY", "FIRECRAWL_API_KEY"] as const;
 const originalEnv = new Map(ENV_KEYS.map(key => [key, Bun.env[key]]));

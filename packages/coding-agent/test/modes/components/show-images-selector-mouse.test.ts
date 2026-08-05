@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "bun:test";
-import { ShowImagesSelectorComponent } from "@oh-my-pi/pi-coding-agent/modes/components/show-images-selector";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { SgrMouseEvent } from "@oh-my-pi/pi-tui";
+import type { SgrMouseEvent } from "@oh-my-tau/pi-tui";
+import { ShowImagesSelectorComponent } from "@oh-my-tau/tau/modes/components/show-images-selector";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
 
 beforeAll(async () => {
 	await initTheme();

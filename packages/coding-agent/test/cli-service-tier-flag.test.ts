@@ -1,13 +1,13 @@
 import { describe, expect, it } from "bun:test";
 import * as path from "node:path";
-import { parseArgs } from "@oh-my-pi/pi-coding-agent/cli/args";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { buildSessionOptions } from "@oh-my-pi/pi-coding-agent/main";
-import { createAgentSession } from "@oh-my-pi/pi-coding-agent/sdk";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { parseArgs } from "@oh-my-tau/tau/cli/args";
+import { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { buildSessionOptions } from "@oh-my-tau/tau/main";
+import { createAgentSession } from "@oh-my-tau/tau/sdk";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
 
 describe("--service-tier", () => {
 	it("parses supported OpenAI tiers without leaking the value into the prompt", () => {
@@ -24,7 +24,7 @@ describe("--service-tier", () => {
 	});
 
 	it("maps none to an explicit OpenAI service-tier omission", async () => {
-		using tempDir = TempDir.createSync("@omp-service-tier-");
+		using tempDir = TempDir.createSync("@tau-service-tier-");
 		const authStorage = await AuthStorage.create(path.join(tempDir.path(), "auth.db"));
 		try {
 			const options = await buildSessionOptions(
@@ -42,7 +42,7 @@ describe("--service-tier", () => {
 	});
 
 	it("overrides only the OpenAI family in the live session", async () => {
-		using tempDir = TempDir.createSync("@omp-service-tier-sdk-");
+		using tempDir = TempDir.createSync("@tau-service-tier-sdk-");
 		const authStorage = await AuthStorage.create(":memory:");
 		const sessionManager = SessionManager.inMemory();
 		try {
@@ -72,7 +72,7 @@ describe("--service-tier", () => {
 	});
 
 	it("persists a resumed OpenAI override without changing other families", async () => {
-		using tempDir = TempDir.createSync("@omp-service-tier-resume-");
+		using tempDir = TempDir.createSync("@tau-service-tier-resume-");
 		const authStorage = await AuthStorage.create(":memory:");
 		const sessionFile = path.join(tempDir.path(), "session.jsonl");
 		const seededManager = await SessionManager.open(sessionFile, tempDir.path());

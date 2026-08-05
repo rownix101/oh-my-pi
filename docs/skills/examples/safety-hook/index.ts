@@ -1,5 +1,5 @@
-// @ts-nocheck — example file; install @oh-my-pi/pi-coding-agent before running
-import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
+// @ts-nocheck — example file; install @oh-my-tau/tau before running
+import type { ExtensionAPI } from "@oh-my-tau/tau";
 
 /**
  * Safety hook: blocks any bash tool call that contains "rm -rf /".

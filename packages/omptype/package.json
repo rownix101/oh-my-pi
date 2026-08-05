@@ -1,6 +1,6 @@
 {
   "type": "module",
-  "name": "@oh-my-pi/omptype",
+  "name": "@oh-my-tau/omptype",
   "version": "17.2.9",
   "description": "ArkType-compatible runtime schema validation with lazy JIT compilation",
   "homepage": "https://omp.sh",

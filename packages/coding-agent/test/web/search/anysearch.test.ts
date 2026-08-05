@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import type { AuthStorage } from "@oh-my-pi/pi-ai";
-import type { FetchImpl } from "@oh-my-pi/pi-ai/types";
+import type { AuthStorage } from "@oh-my-tau/pi-ai";
+import type { FetchImpl } from "@oh-my-tau/pi-ai/types";
 import {
 	AnySearchProvider,
 	type AnySearchSearchParams,
 	buildRequestBody,
 	searchAnySearch,
-} from "@oh-my-pi/pi-coding-agent/web/search/providers/anysearch";
+} from "@oh-my-tau/tau/web/search/providers/anysearch";
 
 describe("AnySearch buildRequestBody", () => {
 	it("always includes query and clamps max_results into the 1-20 range", () => {

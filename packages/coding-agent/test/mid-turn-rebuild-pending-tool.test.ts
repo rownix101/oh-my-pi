@@ -13,15 +13,15 @@
  *    live region with a spinner that can never resolve.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from "bun:test";
-import type { AgentMessage } from "@oh-my-pi/pi-agent-core";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { ToolExecutionComponent } from "@oh-my-pi/pi-coding-agent/modes/components/tool-execution";
-import { TranscriptContainer } from "@oh-my-pi/pi-coding-agent/modes/components/transcript-container";
-import { EventController } from "@oh-my-pi/pi-coding-agent/modes/controllers/event-controller";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
-import { UiHelpers } from "@oh-my-pi/pi-coding-agent/modes/utils/ui-helpers";
-import type { SessionContext } from "@oh-my-pi/pi-coding-agent/session/session-context";
+import type { AgentMessage } from "@oh-my-tau/pi-agent-core";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { ToolExecutionComponent } from "@oh-my-tau/tau/modes/components/tool-execution";
+import { TranscriptContainer } from "@oh-my-tau/tau/modes/components/transcript-container";
+import { EventController } from "@oh-my-tau/tau/modes/controllers/event-controller";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
+import type { InteractiveModeContext } from "@oh-my-tau/tau/modes/types";
+import { UiHelpers } from "@oh-my-tau/tau/modes/utils/ui-helpers";
+import type { SessionContext } from "@oh-my-tau/tau/session/session-context";
 
 const usage = {
 	input: 1,

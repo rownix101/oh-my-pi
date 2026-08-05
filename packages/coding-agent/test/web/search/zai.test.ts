@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import type { AuthStorage, FetchImpl } from "@oh-my-pi/pi-ai";
-import { searchZai, ZaiProvider } from "@oh-my-pi/pi-coding-agent/web/search/providers/zai";
+import type { AuthStorage, FetchImpl } from "@oh-my-tau/pi-ai";
+import { searchZai, ZaiProvider } from "@oh-my-tau/tau/web/search/providers/zai";
 
 interface CapturedRequest {
 	method: string | undefined;
@@ -83,7 +83,7 @@ describe("Z.AI web search provider", () => {
 		} as unknown as AuthStorage;
 
 		const response = await searchZai({
-			query: "omp z.ai search",
+			query: "tau z.ai search",
 			authStorage,
 			fetch: fetchImpl,
 			sessionId: "session-zai-test",

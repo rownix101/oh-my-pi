@@ -4,11 +4,11 @@ import {
 	ASIDE_MESSAGE_COMMIT,
 	ASIDE_MESSAGE_DISCARD,
 	type CommittableAsideMessage,
-} from "@oh-my-pi/pi-agent-core";
-import { type AsyncJob, AsyncJobManager } from "@oh-my-pi/pi-coding-agent/async";
-import type { CustomMessage } from "@oh-my-pi/pi-coding-agent/session/messages";
-import { YieldQueue } from "@oh-my-pi/pi-coding-agent/session/yield-queue";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
+} from "@oh-my-tau/pi-agent-core";
+import { type AsyncJob, AsyncJobManager } from "@oh-my-tau/tau/async";
+import type { CustomMessage } from "@oh-my-tau/tau/session/messages";
+import { YieldQueue } from "@oh-my-tau/tau/session/yield-queue";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
 import { type CoordinationDetails, HubTool } from "../src/tools/hub";
 
 type AsyncEntry = {

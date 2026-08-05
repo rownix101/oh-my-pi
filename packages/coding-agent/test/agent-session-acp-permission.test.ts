@@ -6,24 +6,24 @@
  * behavior they have in the TUI.
  */
 import { afterEach, beforeEach, expect, it, spyOn } from "bun:test";
-import { type } from "@oh-my-pi/omptype";
-import { Agent, type AgentTool } from "@oh-my-pi/pi-agent-core";
-import { createMockModel, type MockModelOptions } from "@oh-my-pi/pi-ai/providers/mock";
-import { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/utils/event-stream";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { type SettingPath, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { EditTool } from "@oh-my-pi/pi-coding-agent/edit";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
+import { type } from "@oh-my-tau/omptype";
+import { Agent, type AgentTool } from "@oh-my-tau/pi-agent-core";
+import { createMockModel, type MockModelOptions } from "@oh-my-tau/pi-ai/providers/mock";
+import { AssistantMessageEventStream } from "@oh-my-tau/pi-ai/utils/event-stream";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { TempDir } from "@oh-my-tau/pi-utils";
+import { type SettingPath, Settings } from "@oh-my-tau/tau/config/settings";
+import { EditTool } from "@oh-my-tau/tau/edit";
+import { AgentSession } from "@oh-my-tau/tau/session/agent-session";
 import type {
 	ClientBridge,
 	ClientBridgePermissionOutcome,
 	ClientBridgePermissionToolCall,
-} from "@oh-my-pi/pi-coding-agent/session/client-bridge";
-import { convertToLlm } from "@oh-my-pi/pi-coding-agent/session/messages";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { dispatchXdevTool, resolveMountedXdevExecutable, type XdevState } from "@oh-my-pi/pi-coding-agent/tools/xdev";
-import { TempDir } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/session/client-bridge";
+import { convertToLlm } from "@oh-my-tau/tau/session/messages";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
+import { dispatchXdevTool, resolveMountedXdevExecutable, type XdevState } from "@oh-my-tau/tau/tools/xdev";
 
 // ---------------------------------------------------------------------------
 // Shared setup

@@ -7,7 +7,8 @@ import {
 	formatHashlineHeader,
 	InMemorySnapshotStore,
 	missingSnapshotTagMessage,
-} from "@oh-my-pi/hashline";
+} from "@oh-my-tau/hashline";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
 import {
 	adjustIndentation,
 	computeEditDiff,
@@ -15,8 +16,7 @@ import {
 	DEFAULT_FUZZY_THRESHOLD,
 	findMatch,
 	replaceText,
-} from "@oh-my-pi/pi-coding-agent/edit";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/edit";
 
 describe("findMatch", () => {
 	describe("exact matching", () => {

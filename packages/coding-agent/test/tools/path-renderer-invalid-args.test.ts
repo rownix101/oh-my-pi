@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, it } from "bun:test";
-import { editToolRenderer } from "@oh-my-pi/pi-coding-agent/edit/renderer";
-import { getThemeByName, initTheme, type Theme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { readToolRenderer } from "@oh-my-pi/pi-coding-agent/tools/read";
-import { writeToolRenderer } from "@oh-my-pi/pi-coding-agent/tools/write";
-import type { Component } from "@oh-my-pi/pi-tui";
+import type { Component } from "@oh-my-tau/pi-tui";
+import { editToolRenderer } from "@oh-my-tau/tau/edit/renderer";
+import { getThemeByName, initTheme, type Theme } from "@oh-my-tau/tau/modes/theme/theme";
+import { readToolRenderer } from "@oh-my-tau/tau/tools/read";
+import { writeToolRenderer } from "@oh-my-tau/tau/tools/write";
 
 interface InvalidPathCase {
 	readonly name: string;

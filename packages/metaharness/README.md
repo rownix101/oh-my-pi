@@ -1,4 +1,4 @@
-# @oh-my-pi/pi-metaharness
+# @oh-my-tau/pi-metaharness
 
 One manager for repository benchmarks. Harbor, TypeScript edit, and SnapCompact
 runs use the same experiment → run → trace model, SQLite store, REST/SSE API,
@@ -12,15 +12,15 @@ bun run serve --port 4700
 
 ## How Harbor runs execute
 
-1. **Local omp, not npm.** By default the runner bind-mounts the repo
-   read-only into each task container (`--install source`) and runs omp
+1. **Local tau, not npm.** By default the runner bind-mounts the repo
+   read-only into each task container (`--install source`) and runs tau
    straight from `packages/coding-agent/src/cli.ts` — TS edits apply to the
    next trial with no rebuild. A cached linux `node_modules` tree (built once
    per lockfile change inside `oven/bun`, stored in `<jobs-dir>/_bench/_deps/`)
    shadows the host's darwin one, and a linux `bun` binary is mounted at
-   `/opt/omp/bin` — so trial setup needs zero outbound network. Alternatives:
+   `/opt/tau/bin` — so trial setup needs zero outbound network. Alternatives:
    `--install local` (pack a tarball per run) or `--binary` (prebuilt
-   `dist/omp-linux-*` self-contained binaries).
+   `dist/tau-linux-*` self-contained binaries).
 2. **Auth never enters containers.** A generated `models.yml` routes provider
    `baseUrl`s at the host pm2 auth-gateway; the gateway resolves credentials
    host-side.
@@ -90,10 +90,10 @@ stays the source of truth and historical CLI runs are auto-discovered.
 | `-d, --dataset <name>` | `terminal-bench@2.0` | Any Harbor dataset id |
 | `-i/-x, --include/--exclude <glob>` | — | Task filters (repeatable) |
 | `--timeout-multiplier <x>` | — | Scales task agent/verifier timeouts |
-| `--agent-arg <arg>` | — | Extra arg forwarded verbatim to the in-container omp CLI (repeatable) |
-| `--env <KEY[=VALUE]>` | — | Forward env into the omp container (repeatable); `KEY` alone forwards the host value |
-| `--binary <path>` | — | Prebuilt omp binary (repeat for arm64+x64) |
-| `--install <source\|local\|published>` | `source` | `source` = repo bind-mount, `local` = tarball pack, `published` = npm `@oh-my-pi/pi-coding-agent` |
+| `--agent-arg <arg>` | — | Extra arg forwarded verbatim to the in-container tau CLI (repeatable) |
+| `--env <KEY[=VALUE]>` | — | Forward env into the tau container (repeatable); `KEY` alone forwards the host value |
+| `--binary <path>` | — | Prebuilt tau binary (repeat for arm64+x64) |
+| `--install <source\|local\|published>` | `source` | `source` = repo bind-mount, `local` = tarball pack, `published` = npm `@oh-my-tau/tau` |
 | `--environment <docker\|apple-container>` | `docker` | `apple-container` runs trials via Apple's `container` CLI (no Docker); source/deps mounts go through `harbor --mounts` and the gateway is auto-forwarded from `192.168.64.1:4000` to the loopback-bound gateway |
 | `--gateway-url <url>` | `http://host.docker.internal:4000` | `http://192.168.64.1:4000` under `--environment apple-container` |
 | `--no-gateway` | off | Pass host provider keys into containers instead |
@@ -116,7 +116,7 @@ stays the source of truth and historical CLI runs are auto-discovered.
 notices in place, then a Story Arc and — for failed runs — a failure analysis).
 It map/reduces the normalized trace through two cheap OpenRouter models
 (defaults: `inclusionai/ling-2.6-flash` per turn, `openai/gpt-oss-120b` for the
-arc; ~$0.001 per report). API keys resolve through omp's auth storage.
+arc; ~$0.001 per report). API keys resolve through tau's auth storage.
 
 ```bash
 bun scripts/trace-report.ts <run> <trace> [--focus "reviewer notes"] [--out report.md]

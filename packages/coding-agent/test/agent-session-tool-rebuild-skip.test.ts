@@ -1,21 +1,18 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import { type } from "@oh-my-pi/omptype";
-import { Agent, type AgentMessage, type AgentTool } from "@oh-my-pi/pi-agent-core";
-import type { Message, Model } from "@oh-my-pi/pi-ai";
-import { createMockModel, type MockResponseSource } from "@oh-my-pi/pi-ai/providers/mock";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import type { CustomTool } from "@oh-my-pi/pi-coding-agent/extensibility/custom-tools/types";
-import type { ExtensionRunner } from "@oh-my-pi/pi-coding-agent/extensibility/extensions";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { type CustomMessage, convertToLlm } from "@oh-my-pi/pi-coding-agent/session/messages";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import {
-	collectMountedMCPToolRoutes,
-	projectMountedMCPXdevGuidance,
-} from "@oh-my-pi/pi-coding-agent/session/session-tools";
-import { listXdevTools, XDEV_EXTERNAL_DESCRIPTION_CAP, type XdevState } from "@oh-my-pi/pi-coding-agent/tools/xdev";
-import { logger } from "@oh-my-pi/pi-utils";
+import { type } from "@oh-my-tau/omptype";
+import { Agent, type AgentMessage, type AgentTool } from "@oh-my-tau/pi-agent-core";
+import type { Message, Model } from "@oh-my-tau/pi-ai";
+import { createMockModel, type MockResponseSource } from "@oh-my-tau/pi-ai/providers/mock";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import { logger } from "@oh-my-tau/pi-utils";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import type { CustomTool } from "@oh-my-tau/tau/extensibility/custom-tools/types";
+import type { ExtensionRunner } from "@oh-my-tau/tau/extensibility/extensions";
+import { AgentSession } from "@oh-my-tau/tau/session/agent-session";
+import { type CustomMessage, convertToLlm } from "@oh-my-tau/tau/session/messages";
+import { SessionManager } from "@oh-my-tau/tau/session/session-manager";
+import { collectMountedMCPToolRoutes, projectMountedMCPXdevGuidance } from "@oh-my-tau/tau/session/session-tools";
+import { listXdevTools, XDEV_EXTERNAL_DESCRIPTION_CAP, type XdevState } from "@oh-my-tau/tau/tools/xdev";
 
 // Cache-stability invariant: when MCP servers reconnect with byte-identical tool
 // definitions, `refreshMCPTools` must not rebuild the system prompt. A rebuild

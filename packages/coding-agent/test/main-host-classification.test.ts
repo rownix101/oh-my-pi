@@ -1,7 +1,7 @@
 import { expect, it } from "bun:test";
-import { parseArgs } from "@oh-my-pi/pi-coding-agent/cli/args";
-import { runRootCommand } from "@oh-my-pi/pi-coding-agent/main";
-import { getDbBusyTimeoutMs, setInteractiveHost } from "@oh-my-pi/pi-utils";
+import { getDbBusyTimeoutMs, setInteractiveHost } from "@oh-my-tau/pi-utils";
+import { parseArgs } from "@oh-my-tau/tau/cli/args";
+import { runRootCommand } from "@oh-my-tau/tau/main";
 
 it("classifies an interactive host before opening auth storage", async () => {
 	const previous = setInteractiveHost(false);

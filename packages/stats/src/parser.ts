@@ -9,8 +9,8 @@ import {
 	type ToolCall,
 	type ToolResultMessage,
 	type Usage,
-} from "@oh-my-pi/pi-ai";
-import { getSessionsDir, isEnoent, readLines } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/pi-ai";
+import { getSessionsDir, isEnoent, readLines } from "@oh-my-tau/pi-utils";
 import type {
 	AgentType,
 	MessageStats,

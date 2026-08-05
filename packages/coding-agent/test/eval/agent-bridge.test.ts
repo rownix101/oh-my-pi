@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { runEvalAgent } from "@oh-my-pi/pi-coding-agent/eval/agent-bridge";
-import type { LocalProtocolOptions } from "@oh-my-pi/pi-coding-agent/internal-urls";
-import type { MCPManager } from "@oh-my-pi/pi-coding-agent/mcp";
-import * as taskDiscovery from "@oh-my-pi/pi-coding-agent/task/discovery";
-import * as taskExecutor from "@oh-my-pi/pi-coding-agent/task/executor";
-import type { AgentDefinition, SingleResult, StructuredSubagentOutput } from "@oh-my-pi/pi-coding-agent/task/types";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { runEvalAgent } from "@oh-my-tau/tau/eval/agent-bridge";
+import type { LocalProtocolOptions } from "@oh-my-tau/tau/internal-urls";
+import type { MCPManager } from "@oh-my-tau/tau/mcp";
+import * as taskDiscovery from "@oh-my-tau/tau/task/discovery";
+import * as taskExecutor from "@oh-my-tau/tau/task/executor";
+import type { AgentDefinition, SingleResult, StructuredSubagentOutput } from "@oh-my-tau/tau/task/types";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
 
 function createResult(overrides: Partial<SingleResult> = {}): SingleResult {
 	return {

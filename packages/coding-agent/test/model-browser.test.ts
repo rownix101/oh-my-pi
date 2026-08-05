@@ -1,13 +1,9 @@
 import { beforeAll, describe, expect, test } from "bun:test";
-import type { Model } from "@oh-my-pi/pi-ai";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import {
-	buildBrowserItems,
-	ModelBrowser,
-	sortModelItems,
-} from "@oh-my-pi/pi-coding-agent/modes/components/model-browser";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
+import type { Model } from "@oh-my-tau/pi-ai";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { buildBrowserItems, ModelBrowser, sortModelItems } from "@oh-my-tau/tau/modes/components/model-browser";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
 
 function makeModel(provider: string, id: string): Model {
 	return buildModel({

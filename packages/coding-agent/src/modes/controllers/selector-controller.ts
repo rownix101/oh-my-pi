@@ -1,11 +1,11 @@
-import { type AgentToolResult, ThinkingLevel } from "@oh-my-pi/pi-agent-core";
-import type { CompactionOutcome } from "@oh-my-pi/pi-agent-core/compaction";
-import { PASTE_CODE_LOGIN_PROVIDERS } from "@oh-my-pi/pi-ai";
-import { getOAuthProviders } from "@oh-my-pi/pi-ai/oauth";
-import type { OAuthProvider } from "@oh-my-pi/pi-ai/oauth/types";
-import type { Component, OverlayHandle } from "@oh-my-pi/pi-tui";
-import { Loader, Spacer, setTuiTight, Text } from "@oh-my-pi/pi-tui";
-import { getAgentDbPath, getAgentDir, getProjectDir, normalizePathForComparison } from "@oh-my-pi/pi-utils";
+import { type AgentToolResult, ThinkingLevel } from "@oh-my-tau/pi-agent-core";
+import type { CompactionOutcome } from "@oh-my-tau/pi-agent-core/compaction";
+import { PASTE_CODE_LOGIN_PROVIDERS } from "@oh-my-tau/pi-ai";
+import { getOAuthProviders } from "@oh-my-tau/pi-ai/oauth";
+import type { OAuthProvider } from "@oh-my-tau/pi-ai/oauth/types";
+import type { Component, OverlayHandle } from "@oh-my-tau/pi-tui";
+import { Loader, Spacer, setTuiTight, Text } from "@oh-my-tau/pi-tui";
+import { getAgentDbPath, getAgentDir, getProjectDir, normalizePathForComparison } from "@oh-my-tau/pi-utils";
 import {
 	type AdvisorConfigScope,
 	discoverAdvisorConfigs,

@@ -7,7 +7,7 @@ import { afterEach, describe, expect, test } from "bun:test";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import type { Model } from "@oh-my-pi/pi-ai";
+import type { Model } from "@oh-my-tau/pi-ai";
 import { Settings } from "../src/config/settings";
 import type { ToolSession } from "../src/tools/index";
 import { ReadTool } from "../src/tools/read";
@@ -79,21 +79,21 @@ describe("inspect_image.enabled migration", () => {
 		});
 
 		test("flat inspect_image.enabled migrates to mode", async () => {
-			agentDir = fs.mkdtempSync(path.join(os.tmpdir(), "omp-vision-migration-"));
+			agentDir = fs.mkdtempSync(path.join(os.tmpdir(), "tau-vision-migration-"));
 			fs.writeFileSync(path.join(agentDir, "config.yml"), '"inspect_image.enabled": true\n');
 			const settings = await Settings.loadReadOnly({ agentDir, cwd: agentDir });
 			expect(settings.get("inspect_image.mode")).toBe("on");
 		});
 
 		test("nested inspect_image.enabled in config.yml migrates to mode", async () => {
-			agentDir = fs.mkdtempSync(path.join(os.tmpdir(), "omp-vision-migration-"));
+			agentDir = fs.mkdtempSync(path.join(os.tmpdir(), "tau-vision-migration-"));
 			fs.writeFileSync(path.join(agentDir, "config.yml"), "inspect_image:\n  enabled: false\n");
 			const settings = await Settings.loadReadOnly({ agentDir, cwd: agentDir });
 			expect(settings.get("inspect_image.mode")).toBe("off");
 		});
 
 		test("flat explicit mode survives alongside a flat legacy key", async () => {
-			agentDir = fs.mkdtempSync(path.join(os.tmpdir(), "omp-vision-migration-"));
+			agentDir = fs.mkdtempSync(path.join(os.tmpdir(), "tau-vision-migration-"));
 			fs.writeFileSync(
 				path.join(agentDir, "config.yml"),
 				'"inspect_image.enabled": true\n"inspect_image.mode": "off"\n',

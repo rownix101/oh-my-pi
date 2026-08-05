@@ -59,9 +59,9 @@ describe("python prelude", () => {
 			const result = await runPrelude(
 				[`print(read("artifact://21", 3, 2))`, `print(read("mcp://server/resource", 10, 5))`].join("\n"),
 				{
-					PI_TOOL_BRIDGE_URL: server.url.toString(),
-					PI_TOOL_BRIDGE_TOKEN: "test-token",
-					PI_TOOL_BRIDGE_SESSION: "test-session",
+					TAU_TOOL_BRIDGE_URL: server.url.toString(),
+					TAU_TOOL_BRIDGE_TOKEN: "test-token",
+					TAU_TOOL_BRIDGE_SESSION: "test-session",
 				},
 			);
 
@@ -134,9 +134,9 @@ describe("python prelude", () => {
 					'print(parallel([lambda path=path: tool.read({"path": path}) for path in paths]))',
 				].join("\n"),
 				{
-					PI_TOOL_BRIDGE_URL: bridge.url.toString(),
-					PI_TOOL_BRIDGE_TOKEN: "test-token",
-					PI_TOOL_BRIDGE_SESSION: "test-session",
+					TAU_TOOL_BRIDGE_URL: bridge.url.toString(),
+					TAU_TOOL_BRIDGE_TOKEN: "test-token",
+					TAU_TOOL_BRIDGE_SESSION: "test-session",
 					HTTP_PROXY: proxyUrl,
 					http_proxy: proxyUrl,
 					ALL_PROXY: proxyUrl,

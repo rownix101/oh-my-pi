@@ -2,20 +2,20 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
+import { getProjectAgentDir, getProjectDir, removeSyncWithRetries, setProjectDir } from "@oh-my-tau/pi-utils";
 import {
 	runTtsrCommand,
 	TTSR_SOURCES,
 	type TtsrCommandArgs,
 	type TtsrScanArgs,
 	type TtsrTestArgs,
-} from "@oh-my-pi/pi-coding-agent/cli/ttsr-cli";
-import { resetSettingsForTest } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { getProjectAgentDir, getProjectDir, removeSyncWithRetries, setProjectDir } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/cli/ttsr-cli";
+import { resetSettingsForTest } from "@oh-my-tau/tau/config/settings";
 
 let testTmpDir: string;
 
 beforeAll(() => {
-	testTmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "omp-ttsr-tests-"));
+	testTmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "tau-ttsr-tests-"));
 });
 
 afterAll(() => {
@@ -96,7 +96,7 @@ function cleanupTmp(): void {
 	}
 }
 
-describe("omp ttsr", () => {
+describe("tau ttsr", () => {
 	afterEach(() => {
 		restoreStreams();
 		cleanupTmp();
@@ -106,7 +106,7 @@ describe("omp ttsr", () => {
 		it("infers tool/edit context when a positional resolves to a .ts file and --source is omitted", async () => {
 			captureStreams();
 			const rulePath = await writeTempRule(": any", ["tool:edit(*.ts)"]);
-			// Simulate `omp ttsr test --rule <rule> src/foo.ts`: the command layer
+			// Simulate `tau ttsr test --rule <rule> src/foo.ts`: the command layer
 			// resolves a file positional into `file`, but the CLI handler's own
 			// inference (source from file extension) is exercised when source is
 			// unset. Pass file + filePath so the handler infers tool context.

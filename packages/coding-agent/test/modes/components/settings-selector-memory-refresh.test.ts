@@ -1,8 +1,8 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "bun:test";
-import { resetSettingsForTest, Settings, settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { loadHindsightConfig } from "@oh-my-pi/pi-coding-agent/hindsight/config";
-import { SettingsSelectorComponent } from "@oh-my-pi/pi-coding-agent/modes/components/settings-selector";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
+import { resetSettingsForTest, Settings, settings } from "@oh-my-tau/tau/config/settings";
+import { loadHindsightConfig } from "@oh-my-tau/tau/hindsight/config";
+import { SettingsSelectorComponent } from "@oh-my-tau/tau/modes/components/settings-selector";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
 
 beforeAll(async () => {
 	await initTheme();

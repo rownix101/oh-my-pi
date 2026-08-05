@@ -1,6 +1,6 @@
 {
   "type": "module",
-  "name": "@oh-my-pi/pi-ai",
+  "name": "@oh-my-tau/pi-ai",
   "version": "17.2.9",
   "description": "Unified LLM API with automatic model discovery and provider configuration",
   "homepage": "https://omp.sh",
@@ -38,10 +38,10 @@
   },
   "dependencies": {
     "@bufbuild/protobuf": "catalog:",
-    "@oh-my-pi/omptype": "catalog:",
-    "@oh-my-pi/pi-catalog": "catalog:",
-    "@oh-my-pi/pi-utils": "catalog:",
-    "@oh-my-pi/pi-wire": "catalog:",
+    "@oh-my-tau/omptype": "catalog:",
+    "@oh-my-tau/pi-catalog": "catalog:",
+    "@oh-my-tau/pi-utils": "catalog:",
+    "@oh-my-tau/pi-wire": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

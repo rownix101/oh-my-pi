@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
-import type { AssistantMessage, Usage } from "@oh-my-pi/pi-ai";
-import { resetSettingsForTest, Settings, settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { EventController } from "@oh-my-pi/pi-coding-agent/modes/controllers/event-controller";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
-import type { AgentSessionEvent } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { vocalizer } from "@oh-my-pi/pi-coding-agent/tts/vocalizer";
-import type { TUI } from "@oh-my-pi/pi-tui";
+import type { AssistantMessage, Usage } from "@oh-my-tau/pi-ai";
+import type { TUI } from "@oh-my-tau/pi-tui";
+import { resetSettingsForTest, Settings, settings } from "@oh-my-tau/tau/config/settings";
+import { EventController } from "@oh-my-tau/tau/modes/controllers/event-controller";
+import type { InteractiveModeContext } from "@oh-my-tau/tau/modes/types";
+import type { AgentSessionEvent } from "@oh-my-tau/tau/session/agent-session";
+import { vocalizer } from "@oh-my-tau/tau/tts/vocalizer";
 
 function zeroUsage(): Usage {
 	return {

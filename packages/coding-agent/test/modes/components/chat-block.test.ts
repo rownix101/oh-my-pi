@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "bun:test";
-import { ChatBlock, type ChatBlockHost } from "@oh-my-pi/pi-coding-agent/modes/components/chat-block";
-import type { Component } from "@oh-my-pi/pi-tui";
+import type { Component } from "@oh-my-tau/pi-tui";
+import { ChatBlock, type ChatBlockHost } from "@oh-my-tau/tau/modes/components/chat-block";
 
 /** Concrete subclass exposing the protected lifecycle seams for assertions. */
 class TestBlock extends ChatBlock {

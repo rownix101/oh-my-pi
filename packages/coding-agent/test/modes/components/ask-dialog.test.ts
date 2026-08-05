@@ -1,10 +1,10 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { stripVTControlCharacters } from "node:util";
-import { KeybindingsManager } from "@oh-my-pi/pi-coding-agent/config/keybindings";
-import type { ExtensionAskDialogQuestion } from "@oh-my-pi/pi-coding-agent/extensibility/extensions/types";
-import { AskDialogComponent } from "@oh-my-pi/pi-coding-agent/modes/components/ask-dialog";
-import { getThemeByName, setThemeInstance } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { setKeybindings } from "@oh-my-pi/pi-tui";
+import { setKeybindings } from "@oh-my-tau/pi-tui";
+import { KeybindingsManager } from "@oh-my-tau/tau/config/keybindings";
+import type { ExtensionAskDialogQuestion } from "@oh-my-tau/tau/extensibility/extensions/types";
+import { AskDialogComponent } from "@oh-my-tau/tau/modes/components/ask-dialog";
+import { getThemeByName, setThemeInstance } from "@oh-my-tau/tau/modes/theme/theme";
 
 const DOWN = "\x1b[B";
 const UP = "\x1b[A";

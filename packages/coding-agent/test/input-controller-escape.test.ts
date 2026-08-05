@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "bun:test";
-import type { ImageContent } from "@oh-my-pi/pi-ai";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { InputController } from "@oh-my-pi/pi-coding-agent/modes/controllers/input-controller";
-import type { InteractiveModeContext, SubmittedUserInput } from "@oh-my-pi/pi-coding-agent/modes/types";
-import { USER_INTERRUPT_LABEL } from "@oh-my-pi/pi-coding-agent/session/messages";
-import { vocalizer } from "@oh-my-pi/pi-coding-agent/tts/vocalizer";
-import * as logger from "@oh-my-pi/pi-utils/logger";
+import type { ImageContent } from "@oh-my-tau/pi-ai";
+import * as logger from "@oh-my-tau/pi-utils/logger";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { InputController } from "@oh-my-tau/tau/modes/controllers/input-controller";
+import type { InteractiveModeContext, SubmittedUserInput } from "@oh-my-tau/tau/modes/types";
+import { USER_INTERRUPT_LABEL } from "@oh-my-tau/tau/session/messages";
+import { vocalizer } from "@oh-my-tau/tau/tts/vocalizer";
 
 type Spy = Mock<(...args: unknown[]) => unknown>;
 type StartPendingSubmissionSpy = Mock<InteractiveModeContext["startPendingSubmission"]>;

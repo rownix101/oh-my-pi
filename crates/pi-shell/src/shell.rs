@@ -616,9 +616,9 @@ async fn create_session_for_run(
 	// In-process uutils-backed builtins (vendored + patched): consistent,
 	// cross-platform implementations that run without spawning a process and
 	// resolve paths against the shell working directory. The whole set can be
-	// disabled (falling back to system binaries) via PI_DISABLE_UUTILS_BUILTINS;
-	// the destructive pair additionally honors PI_DISABLE_UUTILS_DESTRUCTIVE.
-	if !uutils_env_disabled(config, "PI_DISABLE_UUTILS_BUILTINS") {
+	// disabled (falling back to system binaries) via TAU_DISABLE_UUTILS_BUILTINS;
+	// the destructive pair additionally honors TAU_DISABLE_UUTILS_DESTRUCTIVE.
+	if !uutils_env_disabled(config, "TAU_DISABLE_UUTILS_BUILTINS") {
 		shell.register_builtin("mkdir", crate::coreutils::mkdir_builtin());
 		shell.register_builtin("head", crate::coreutils::head_builtin());
 		shell.register_builtin("tail", crate::coreutils::tail_builtin());
@@ -675,11 +675,11 @@ async fn create_session_for_run(
 		shell.register_builtin("combine", crate::coreutils::combine_builtin());
 		#[cfg(unix)]
 		shell.register_builtin("errno", crate::coreutils::errno_builtin());
-		if !uutils_env_disabled(config, "PI_DISABLE_UUTILS_DESTRUCTIVE") {
-			if !uutils_env_disabled(config, "PI_DISABLE_RM_BUILTIN") {
+		if !uutils_env_disabled(config, "TAU_DISABLE_UUTILS_DESTRUCTIVE") {
+			if !uutils_env_disabled(config, "TAU_DISABLE_RM_BUILTIN") {
 				shell.register_builtin("rm", crate::coreutils::rm_builtin());
 			}
-			if !uutils_env_disabled(config, "PI_DISABLE_MV_BUILTIN") {
+			if !uutils_env_disabled(config, "TAU_DISABLE_MV_BUILTIN") {
 				shell.register_builtin("mv", crate::coreutils::mv_builtin());
 			}
 			// ln can clobber existing files via -f; gate it with the destructive set.
@@ -743,14 +743,14 @@ async fn create_session_for_run(
 	// NohupCommand) so a backgrounded server survives this embedded shell's
 	// kill-on-drop teardown. It therefore shadows any system `nohup` (which does
 	// NOT escape the process-group kill) — unless explicitly opted out via
-	// PI_DISABLE_NOHUP_BUILTIN (session env or process env), in which case bare
+	// TAU_DISABLE_NOHUP_BUILTIN (session env or process env), in which case bare
 	// `nohup` resolves to the real coreutils binary.
 	let nohup_builtin_disabled = {
 		let raw = config
 			.session_env
 			.as_ref()
-			.and_then(|env| env.get("PI_DISABLE_NOHUP_BUILTIN").cloned())
-			.or_else(|| std::env::var("PI_DISABLE_NOHUP_BUILTIN").ok());
+			.and_then(|env| env.get("TAU_DISABLE_NOHUP_BUILTIN").cloned())
+			.or_else(|| std::env::var("TAU_DISABLE_NOHUP_BUILTIN").ok());
 		matches!(raw.as_deref(), Some(v) if !v.is_empty() && v != "0" && !v.eq_ignore_ascii_case("false"))
 	};
 	let should_register_nohup = !nohup_builtin_disabled;
@@ -6905,7 +6905,7 @@ mod tests {
 	#[cfg(unix)]
 	#[tokio::test(flavor = "multi_thread")]
 	async fn kill_builtin_signals_every_process_in_a_jobspec_pipeline() {
-		const MARKER: &str = "PI_SHELL_TEST_KILL_JOBSPEC_PIPELINE";
+		const MARKER: &str = "TAU_SHELL_TEST_KILL_JOBSPEC_PIPELINE";
 		if std::env::var_os(MARKER).is_none() {
 			run_isolated_kill_test(
 				"shell::tests::kill_builtin_signals_every_process_in_a_jobspec_pipeline",
@@ -7061,7 +7061,7 @@ mod tests {
 	/// refused without terminating command execution.
 	#[tokio::test(flavor = "multi_thread")]
 	async fn kill_builtin_refuses_own_pid() {
-		const MARKER: &str = "PI_SHELL_TEST_KILL_OWN_PID";
+		const MARKER: &str = "TAU_SHELL_TEST_KILL_OWN_PID";
 		if std::env::var_os(MARKER).is_none() {
 			run_isolated_kill_test("shell::tests::kill_builtin_refuses_own_pid", MARKER, false).await;
 			return;
@@ -7085,7 +7085,7 @@ mod tests {
 	#[cfg(unix)]
 	#[tokio::test(flavor = "multi_thread")]
 	async fn kill_builtin_refuses_own_process_group() {
-		const MARKER: &str = "PI_SHELL_TEST_KILL_OWN_GROUP";
+		const MARKER: &str = "TAU_SHELL_TEST_KILL_OWN_GROUP";
 		if std::env::var_os(MARKER).is_none() {
 			run_isolated_kill_test(
 				"shell::tests::kill_builtin_refuses_own_process_group",
@@ -7111,7 +7111,7 @@ mod tests {
 	/// selected signal, even when that PID is requested explicitly.
 	#[tokio::test(flavor = "multi_thread")]
 	async fn pkill_builtin_excludes_own_pid() {
-		const MARKER: &str = "PI_SHELL_TEST_PKILL_OWN_PID";
+		const MARKER: &str = "TAU_SHELL_TEST_PKILL_OWN_PID";
 		if std::env::var_os(MARKER).is_none() {
 			run_isolated_kill_test("shell::tests::pkill_builtin_excludes_own_pid", MARKER, false)
 				.await;
@@ -7981,8 +7981,8 @@ mod tests {
 		session
 			.shell
 			.run_string(
-				"export PI_EXEC_ENV=zed; find . -name keep.log -exec sh -c 'echo \"$PI_EXEC_ENV $1\"' \
-				 sh {} ';' > cap.txt",
+				"export TAU_EXEC_ENV=zed; find . -name keep.log -exec sh -c 'echo \"$TAU_EXEC_ENV \
+				 $1\"' sh {} ';' > cap.txt",
 				&si,
 				&params,
 			)
@@ -8204,14 +8204,14 @@ mod tests {
 		assert!(default.shell.builtin_mut("rm").is_some(), "rm registered by default");
 		assert!(default.shell.builtin_mut("mv").is_some(), "mv registered by default");
 
-		let mut all_off = create_session(&session_with(&[("PI_DISABLE_UUTILS_BUILTINS", "1")]))
+		let mut all_off = create_session(&session_with(&[("TAU_DISABLE_UUTILS_BUILTINS", "1")]))
 			.await
 			.expect("create_session");
 		assert!(all_off.shell.builtin_mut("head").is_none(), "kill-switch drops head");
 		assert!(all_off.shell.builtin_mut("rg").is_none(), "kill-switch drops rg");
 		assert!(all_off.shell.builtin_mut("rm").is_none(), "kill-switch drops rm");
 
-		let mut rm_off = create_session(&session_with(&[("PI_DISABLE_RM_BUILTIN", "1")]))
+		let mut rm_off = create_session(&session_with(&[("TAU_DISABLE_RM_BUILTIN", "1")]))
 			.await
 			.expect("create_session");
 		assert!(rm_off.shell.builtin_mut("rm").is_none(), "rm disabled individually");
@@ -8991,7 +8991,7 @@ replace = [{ pattern = "^.+$", replacement = "PWD" }]
 	/// Regression for the `suspended (tty input)` bug: an **interactive child
 	/// inside a pipeline** (`zsh -i ... | awk`) used to stay in the host
 	/// session, open `/dev/tty`, `tcsetpgrp` itself to the foreground, and
-	/// leave the embedded host (OMP) stopped on its next tty read. The earlier
+	/// leave the embedded host (TAU) stopped on its next tty read. The earlier
 	/// embedded-host fix carved pipelines out of `detach_session` because a
 	/// later stage that `setpgid`-joined a detached leader failed with EPERM.
 	///

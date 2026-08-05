@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "bun:test";
-import { handleInputOrEscape } from "@oh-my-pi/pi-coding-agent/modes/components/plugin-settings";
-import { setKittyProtocolActive } from "@oh-my-pi/pi-tui";
+import { setKittyProtocolActive } from "@oh-my-tau/pi-tui";
+import { handleInputOrEscape } from "@oh-my-tau/tau/modes/components/plugin-settings";
 
 afterEach(() => {
 	setKittyProtocolActive(false);

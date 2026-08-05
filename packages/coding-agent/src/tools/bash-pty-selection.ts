@@ -1,4 +1,4 @@
-import { $env } from "@oh-my-pi/pi-utils/env";
+import { $env } from "@oh-my-tau/pi-utils/env";
 
 /** Minimal UI-capability fields needed to decide whether bash can use the local PTY overlay. */
 export interface BashPtyContext {
@@ -9,6 +9,6 @@ export interface BashPtyContext {
 /** Return whether a bash tool call should use the local interactive PTY overlay. */
 export function canUseInteractiveBashPty(pty: boolean, ctx: BashPtyContext | undefined): boolean {
 	if (!pty) return false;
-	if ($env.PI_NO_PTY === "1") return false;
+	if ($env.TAU_NO_PTY === "1") return false;
 	return ctx?.hasUI === true && ctx.ui !== undefined;
 }

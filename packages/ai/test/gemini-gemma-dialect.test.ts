@@ -1,6 +1,11 @@
 import { describe, expect, it } from "bun:test";
-import type { ToolCall } from "@oh-my-pi/pi-ai";
-import { createInbandScanner, type Dialect, getDialectDefinition, type InbandScanEvent } from "@oh-my-pi/pi-ai/dialect";
+import type { ToolCall } from "@oh-my-tau/pi-ai";
+import {
+	createInbandScanner,
+	type Dialect,
+	getDialectDefinition,
+	type InbandScanEvent,
+} from "@oh-my-tau/pi-ai/dialect";
 
 function scan(dialect: Dialect, text: string, charByChar = false): InbandScanEvent[] {
 	const scanner = createInbandScanner(dialect);

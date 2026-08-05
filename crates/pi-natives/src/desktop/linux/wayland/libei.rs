@@ -39,7 +39,7 @@ impl Libei {
 			Err(err) => return Err(DesktopError::permission_denied(format!("LIBEI_SOCKET: {err}"))),
 		};
 		let (_connection, mut events) = context
-			.handshake_blocking("omp-computer", ei::handshake::ContextType::Sender)
+			.handshake_blocking("tau-computer", ei::handshake::ContextType::Sender)
 			.map_err(|err| DesktopError::input_failed(format!("libei handshake: {err}")))?;
 		let mut backend = Self { context, pointer: None, keyboard: None, sequence: 1 };
 		backend.discover_devices(&mut events)?;

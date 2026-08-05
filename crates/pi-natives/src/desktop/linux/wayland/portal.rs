@@ -6,7 +6,7 @@ fn token_path(name: &str) -> Option<PathBuf> {
 	let base = std::env::var_os("XDG_STATE_HOME")
 		.map(PathBuf::from)
 		.or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".local/state")))?;
-	Some(base.join("omp").join(name))
+	Some(base.join("tau").join(name))
 }
 
 pub(super) fn read_token(name: &str) -> Option<String> {

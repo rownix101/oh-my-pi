@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-import { prompt } from "@oh-my-pi/pi-utils";
+import { prompt } from "@oh-my-tau/pi-utils";
 /**
  * Format prompt files (mixed XML + Markdown + Handlebars).
  *

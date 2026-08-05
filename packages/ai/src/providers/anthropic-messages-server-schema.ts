@@ -1,10 +1,10 @@
 /**
  * ArkType schemas for the Anthropic Messages API request shape we accept on the
- * gateway. Maps canonical wire variants to our internal normalized omp Context
+ * gateway. Maps canonical wire variants to our internal normalized tau Context
  * and options.
  */
 
-import { type } from "@oh-my-pi/omptype";
+import { type } from "@oh-my-tau/omptype";
 import type {
 	ContentBlockParam,
 	ImageBlockParam,

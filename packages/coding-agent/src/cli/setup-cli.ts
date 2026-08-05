@@ -1,10 +1,10 @@
 /**
  * Setup CLI command handler.
  *
- * Handles `omp setup` for onboarding and `omp setup <component>` for optional dependencies.
+ * Handles `tau setup` for onboarding and `tau setup <component>` for optional dependencies.
  */
 import * as path from "node:path";
-import { APP_NAME, getProjectDir, getPythonEnvDir } from "@oh-my-pi/pi-utils";
+import { APP_NAME, getProjectDir, getPythonEnvDir } from "@oh-my-tau/pi-utils";
 import chalk from "chalk";
 import { Settings, settings } from "../config/settings";
 import { checkPythonKernelAvailability } from "../eval/py/kernel";
@@ -96,7 +96,7 @@ async function checkPythonSetup(cwd: string, interpreter?: string): Promise<Pyth
  * Install Python packages using uv (preferred) or pip.
  */
 // Python installation helper removed: the subprocess runner has no Python
-// package dependencies beyond a working interpreter. `omp setup python --check`
+// package dependencies beyond a working interpreter. `tau setup python --check`
 // remains as a probe; users install optional libs (pandas, matplotlib, ...)
 // directly via pip or the in-process `%pip` magic.
 
@@ -217,7 +217,7 @@ function buildSpeechComponents(): SpeechComponent[] {
 }
 
 /**
- * Unified `omp setup speech` flow. Drives every {@link SpeechComponent} through
+ * Unified `tau setup speech` flow. Drives every {@link SpeechComponent} through
  * one path: report (`--json`/`--check`) or install (interactive pick + ensure
  * with single-line progress; non-TTY skips pickers and installs configured
  * values).

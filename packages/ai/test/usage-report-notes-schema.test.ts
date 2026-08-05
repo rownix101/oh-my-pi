@@ -10,11 +10,11 @@
  */
 
 import { describe, expect, it } from "bun:test";
-import { type } from "@oh-my-pi/omptype";
-import { usageReportSchema } from "@oh-my-pi/pi-ai";
-import { usageResponseSchema } from "@oh-my-pi/pi-ai/auth-broker/wire-schemas";
+import { type } from "@oh-my-tau/omptype";
+import { usageReportSchema } from "@oh-my-tau/pi-ai";
+import { usageResponseSchema } from "@oh-my-tau/pi-ai/auth-broker/wire-schemas";
 
-const DISCLAIMER = "OMP-observed spend only; OpenCode usage outside OMP is not included.";
+const DISCLAIMER = "TAU-observed spend only; OpenCode usage outside TAU is not included.";
 
 function reportWithNotes() {
 	return {

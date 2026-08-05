@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import type { BankScope } from "@oh-my-pi/pi-coding-agent/hindsight/bank";
+import type { BankScope } from "@oh-my-tau/tau/hindsight/bank";
 import {
 	type HindsightApi,
 	HindsightApi as HindsightApiCtor,
 	type MentalModelSummary,
-} from "@oh-my-pi/pi-coding-agent/hindsight/client";
+} from "@oh-my-tau/tau/hindsight/client";
 import {
 	diffMentalModelContent,
 	ensureMentalModels,
@@ -12,7 +12,7 @@ import {
 	MENTAL_MODEL_RENDER_BUDGET_CHARS_DEFAULT,
 	renderMentalModelsBlock,
 	resolveSeedsForScope,
-} from "@oh-my-pi/pi-coding-agent/hindsight/mental-models";
+} from "@oh-my-tau/tau/hindsight/mental-models";
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -28,7 +28,7 @@ afterEach(() => {
 
 describe("resolveSeedsForScope", () => {
 	it("global scoping emits only seeds whose scopes include 'global', and never project-tagged ones", () => {
-		const scope: BankScope = { bankId: "omp" };
+		const scope: BankScope = { bankId: "tau" };
 		const seeds = resolveSeedsForScope(scope, "global");
 		expect(seeds.length).toBeGreaterThan(0);
 		// project-conventions is per-project only — must not appear.
@@ -42,23 +42,23 @@ describe("resolveSeedsForScope", () => {
 
 	it("per-project-tagged scoping bakes the scope's retainTags into projectTagged seeds and leaves untagged seeds bare", () => {
 		const scope: BankScope = {
-			bankId: "omp",
-			retainTags: ["project:omp"],
-			recallTags: ["project:omp"],
+			bankId: "tau",
+			retainTags: ["project:tau"],
+			recallTags: ["project:tau"],
 			recallTagsMatch: "any",
 		};
 		const seeds = resolveSeedsForScope(scope, "per-project-tagged");
-		const projectConv = seeds.find(s => s.id === "project-conventions-omp");
+		const projectConv = seeds.find(s => s.id === "project-conventions-tau");
 		const userPrefs = seeds.find(s => s.id === "user-preferences");
 		expect(projectConv?.legacyIds).toEqual(["project-conventions"]);
-		expect(projectConv?.tags).toEqual(["project:omp"]);
+		expect(projectConv?.tags).toEqual(["project:tau"]);
 		// user-preferences is intentionally untagged so the refresh reads the
 		// whole bank, not just the project subset.
 		expect(userPrefs?.tags).toEqual([]);
 	});
 
 	it("per-project scoping yields project-conventions but the scope carries no tags so the seed is untagged", () => {
-		const scope: BankScope = { bankId: "omp-myproj" };
+		const scope: BankScope = { bankId: "tau-myproj" };
 		const seeds = resolveSeedsForScope(scope, "per-project");
 		const projectConv = seeds.find(s => s.id === "project-conventions");
 		expect(projectConv).toBeDefined();
@@ -96,25 +96,25 @@ function makeFakeApi(existing: MentalModelSummary[]): { api: HindsightApi; calls
 
 describe("ensureMentalModels", () => {
 	it("creates only the seeds that are missing on the bank", async () => {
-		const { api, calls } = makeFakeApi([{ id: "user-preferences", bank_id: "omp", name: "User Preferences" }]);
+		const { api, calls } = makeFakeApi([{ id: "user-preferences", bank_id: "tau", name: "User Preferences" }]);
 		await ensureMentalModels(
 			api,
-			"omp",
+			"tau",
 			[
 				{ id: "user-preferences", name: "User Preferences", sourceQuery: "q1", tags: [] },
-				{ id: "project-conventions", name: "Project Conventions", sourceQuery: "q2", tags: ["project:omp"] },
+				{ id: "project-conventions", name: "Project Conventions", sourceQuery: "q2", tags: ["project:tau"] },
 			],
 			false,
 		);
 		expect(calls.created).toHaveLength(1);
 		expect(calls.created[0].id).toBe("project-conventions");
-		expect(calls.created[0].tags).toEqual(["project:omp"]);
+		expect(calls.created[0].tags).toEqual(["project:tau"]);
 	});
 
 	it("matches legacy bare project seeds only when their tags match the active project", async () => {
 		const legacyProjectA: MentalModelSummary = {
 			id: "project-conventions",
-			bank_id: "omp",
+			bank_id: "tau",
 			name: "Project Conventions",
 			tags: ["project:a"],
 		};
@@ -122,7 +122,7 @@ describe("ensureMentalModels", () => {
 		const matching = makeFakeApi([legacyProjectA]);
 		await ensureMentalModels(
 			matching.api,
-			"omp",
+			"tau",
 			[
 				{
 					id: "project-conventions-a",
@@ -139,7 +139,7 @@ describe("ensureMentalModels", () => {
 		const differentProject = makeFakeApi([legacyProjectA]);
 		await ensureMentalModels(
 			differentProject.api,
-			"omp",
+			"tau",
 			[
 				{
 					id: "project-conventions-b",
@@ -161,7 +161,7 @@ describe("ensureMentalModels", () => {
 		const { api, calls } = makeFakeApi([
 			{
 				id: "user-preferences",
-				bank_id: "omp",
+				bank_id: "tau",
 				name: "Old Name",
 				source_query: "old query",
 				tags: ["legacy"],
@@ -169,7 +169,7 @@ describe("ensureMentalModels", () => {
 		]);
 		await ensureMentalModels(
 			api,
-			"omp",
+			"tau",
 			[{ id: "user-preferences", name: "User Preferences", sourceQuery: "new query", tags: [] }],
 			false,
 		);
@@ -189,7 +189,7 @@ describe("ensureMentalModels", () => {
 		} as unknown as HindsightApi;
 
 		await expect(
-			ensureMentalModels(api, "omp", [{ id: "x", name: "X", sourceQuery: "q", tags: [] }], false),
+			ensureMentalModels(api, "tau", [{ id: "x", name: "X", sourceQuery: "q", tags: [] }], false),
 		).resolves.toBeUndefined();
 		expect(calls.created).toHaveLength(0);
 	});

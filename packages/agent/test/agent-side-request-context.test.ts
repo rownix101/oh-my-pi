@@ -1,21 +1,21 @@
 import { describe, expect, it, mock } from "bun:test";
-import { type AssistantMessage, type Context, z } from "@oh-my-pi/pi-ai";
-import { createMockModel } from "@oh-my-pi/pi-ai/providers/mock";
-import { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/utils/event-stream";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
+import { type AssistantMessage, type Context, z } from "@oh-my-tau/pi-ai";
+import { createMockModel } from "@oh-my-tau/pi-ai/providers/mock";
+import { AssistantMessageEventStream } from "@oh-my-tau/pi-ai/utils/event-stream";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
 import { Agent } from "../src/agent";
 import type { AgentTool } from "../src/types";
 
 async function withNativeDialectEnv<T>(fn: () => T | Promise<T>): Promise<T> {
-	const previous = Bun.env.PI_DIALECT;
-	delete Bun.env.PI_DIALECT;
+	const previous = Bun.env.TAU_DIALECT;
+	delete Bun.env.TAU_DIALECT;
 	try {
 		return await fn();
 	} finally {
 		if (previous === undefined) {
-			delete Bun.env.PI_DIALECT;
+			delete Bun.env.TAU_DIALECT;
 		} else {
-			Bun.env.PI_DIALECT = previous;
+			Bun.env.TAU_DIALECT = previous;
 		}
 	}
 }

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test, vi } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
 import {
 	enforceInlineByteCap,
 	formatHeadTruncationNotice,
@@ -15,13 +16,12 @@ import {
 	truncateMiddle,
 	truncateTail,
 	truncateTailBytes,
-} from "@oh-my-pi/pi-coding-agent/session/streaming-output";
-import { formatOutputNotice, outputMeta } from "@oh-my-pi/pi-coding-agent/tools/output-meta";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/session/streaming-output";
+import { formatOutputNotice, outputMeta } from "@oh-my-tau/tau/tools/output-meta";
 
 const createdTempDirs: string[] = [];
-const originalForceProtocol = Bun.env.PI_FORCE_IMAGE_PROTOCOL;
-const originalAllowPassthrough = Bun.env.PI_ALLOW_SIXEL_PASSTHROUGH;
+const originalForceProtocol = Bun.env.TAU_FORCE_IMAGE_PROTOCOL;
+const originalAllowPassthrough = Bun.env.TAU_ALLOW_SIXEL_PASSTHROUGH;
 
 async function createTempDir(): Promise<string> {
 	const dir = await fs.mkdtemp(path.join(os.tmpdir(), "streaming-output-test-"));
@@ -38,10 +38,10 @@ afterEach(async () => {
 	for (const dir of createdTempDirs.splice(0)) {
 		await removeWithRetries(dir);
 	}
-	if (originalForceProtocol === undefined) delete Bun.env.PI_FORCE_IMAGE_PROTOCOL;
-	else Bun.env.PI_FORCE_IMAGE_PROTOCOL = originalForceProtocol;
-	if (originalAllowPassthrough === undefined) delete Bun.env.PI_ALLOW_SIXEL_PASSTHROUGH;
-	else Bun.env.PI_ALLOW_SIXEL_PASSTHROUGH = originalAllowPassthrough;
+	if (originalForceProtocol === undefined) delete Bun.env.TAU_FORCE_IMAGE_PROTOCOL;
+	else Bun.env.TAU_FORCE_IMAGE_PROTOCOL = originalForceProtocol;
+	if (originalAllowPassthrough === undefined) delete Bun.env.TAU_ALLOW_SIXEL_PASSTHROUGH;
+	else Bun.env.TAU_ALLOW_SIXEL_PASSTHROUGH = originalAllowPassthrough;
 });
 
 describe("truncateTailBytes", () => {
@@ -244,8 +244,8 @@ describe("OutputSink", () => {
 
 	test("preserves SIXEL chunks when passthrough gates are enabled", async () => {
 		const sixel = "\x1bPqabc\x1b\\";
-		Bun.env.PI_FORCE_IMAGE_PROTOCOL = "sixel";
-		Bun.env.PI_ALLOW_SIXEL_PASSTHROUGH = "1";
+		Bun.env.TAU_FORCE_IMAGE_PROTOCOL = "sixel";
+		Bun.env.TAU_ALLOW_SIXEL_PASSTHROUGH = "1";
 		const chunks: string[] = [];
 		const sink = new OutputSink({ onChunk: chunk => chunks.push(chunk) });
 		await sink.push(`before\n${sixel}\nafter`);
@@ -257,8 +257,8 @@ describe("OutputSink", () => {
 
 	test("strips SIXEL chunks when passthrough gates are disabled", async () => {
 		const sixel = "\x1bPqabc\x1b\\";
-		delete Bun.env.PI_FORCE_IMAGE_PROTOCOL;
-		delete Bun.env.PI_ALLOW_SIXEL_PASSTHROUGH;
+		delete Bun.env.TAU_FORCE_IMAGE_PROTOCOL;
+		delete Bun.env.TAU_ALLOW_SIXEL_PASSTHROUGH;
 		const sink = new OutputSink();
 		await sink.push(sixel);
 		const dumped = await sink.dump();

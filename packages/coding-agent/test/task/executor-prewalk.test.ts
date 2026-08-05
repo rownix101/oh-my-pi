@@ -6,23 +6,23 @@
  * target identical to the starting model).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
-import type { Model } from "@oh-my-pi/pi-ai";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import type { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import type { LoadExtensionsResult } from "@oh-my-pi/pi-coding-agent/extensibility/extensions/types";
-import { AgentLifecycleManager } from "@oh-my-pi/pi-coding-agent/registry/agent-lifecycle";
-import { AgentRegistry } from "@oh-my-pi/pi-coding-agent/registry/agent-registry";
-import type { CreateAgentSessionResult } from "@oh-my-pi/pi-coding-agent/sdk";
-import * as sdkModule from "@oh-my-pi/pi-coding-agent/sdk";
-import type { AgentSession, AgentSessionEvent, PromptOptions } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { TaskTool } from "@oh-my-pi/pi-coding-agent/task";
-import * as discoveryModule from "@oh-my-pi/pi-coding-agent/task/discovery";
-import * as executorModule from "@oh-my-pi/pi-coding-agent/task/executor";
-import { runSubprocess } from "@oh-my-pi/pi-coding-agent/task/executor";
-import type { AgentDefinition, SingleResult } from "@oh-my-pi/pi-coding-agent/task/types";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { EventBus } from "@oh-my-pi/pi-coding-agent/utils/event-bus";
+import type { Model } from "@oh-my-tau/pi-ai";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import type { ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import type { LoadExtensionsResult } from "@oh-my-tau/tau/extensibility/extensions/types";
+import { AgentLifecycleManager } from "@oh-my-tau/tau/registry/agent-lifecycle";
+import { AgentRegistry } from "@oh-my-tau/tau/registry/agent-registry";
+import type { CreateAgentSessionResult } from "@oh-my-tau/tau/sdk";
+import * as sdkModule from "@oh-my-tau/tau/sdk";
+import type { AgentSession, AgentSessionEvent, PromptOptions } from "@oh-my-tau/tau/session/agent-session";
+import { TaskTool } from "@oh-my-tau/tau/task";
+import * as discoveryModule from "@oh-my-tau/tau/task/discovery";
+import * as executorModule from "@oh-my-tau/tau/task/executor";
+import { runSubprocess } from "@oh-my-tau/tau/task/executor";
+import type { AgentDefinition, SingleResult } from "@oh-my-tau/tau/task/types";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
+import { EventBus } from "@oh-my-tau/tau/utils/event-bus";
 
 function yieldEmittingSession(
 	initialTools: string[] = ["read", "yield"],

@@ -1,17 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import * as evalIndex from "@oh-my-pi/pi-coding-agent/eval";
-import * as pyKernel from "@oh-my-pi/pi-coding-agent/eval/py/kernel";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { EvalTool } from "@oh-my-pi/pi-coding-agent/tools/eval";
-import { resolveEvalBackends } from "@oh-my-pi/pi-coding-agent/tools/eval-backends";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import * as evalIndex from "@oh-my-tau/tau/eval";
+import * as pyKernel from "@oh-my-tau/tau/eval/py/kernel";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
+import { EvalTool } from "@oh-my-tau/tau/tools/eval";
+import { resolveEvalBackends } from "@oh-my-tau/tau/tools/eval-backends";
 
 let originalPiPy: string | undefined;
 let originalPiJs: string | undefined;
 let originalPiRb: string | undefined;
 let originalPiJl: string | undefined;
 
-function restoreEnv(name: "PI_PY" | "PI_JS" | "PI_RB" | "PI_JL", value: string | undefined): void {
+function restoreEnv(name: "TAU_PY" | "TAU_JS" | "TAU_RB" | "TAU_JL", value: string | undefined): void {
 	if (value === undefined) {
 		delete Bun.env[name];
 		return;
@@ -43,22 +43,22 @@ const mockResult = {
 
 describe("EvalTool language dispatch", () => {
 	beforeEach(() => {
-		originalPiPy = Bun.env.PI_PY;
-		originalPiJs = Bun.env.PI_JS;
-		originalPiRb = Bun.env.PI_RB;
-		originalPiJl = Bun.env.PI_JL;
-		delete Bun.env.PI_PY;
-		delete Bun.env.PI_JS;
-		delete Bun.env.PI_RB;
-		delete Bun.env.PI_JL;
+		originalPiPy = Bun.env.TAU_PY;
+		originalPiJs = Bun.env.TAU_JS;
+		originalPiRb = Bun.env.TAU_RB;
+		originalPiJl = Bun.env.TAU_JL;
+		delete Bun.env.TAU_PY;
+		delete Bun.env.TAU_JS;
+		delete Bun.env.TAU_RB;
+		delete Bun.env.TAU_JL;
 	});
 
 	afterEach(() => {
 		vi.restoreAllMocks();
-		restoreEnv("PI_PY", originalPiPy);
-		restoreEnv("PI_JS", originalPiJs);
-		restoreEnv("PI_RB", originalPiRb);
-		restoreEnv("PI_JL", originalPiJl);
+		restoreEnv("TAU_PY", originalPiPy);
+		restoreEnv("TAU_JS", originalPiJs);
+		restoreEnv("TAU_RB", originalPiRb);
+		restoreEnv("TAU_JL", originalPiJl);
 	});
 
 	it('dispatches to the JS backend when cell.language === "js"', async () => {
@@ -130,7 +130,7 @@ describe("EvalTool language dispatch", () => {
 	});
 
 	it("uses settings for eval backends whose env flag is unset", () => {
-		Bun.env.PI_PY = "1";
+		Bun.env.TAU_PY = "1";
 		const settings = Settings.isolated();
 		settings.set("eval.py", false);
 		settings.set("eval.js", false);
@@ -143,8 +143,8 @@ describe("EvalTool language dispatch", () => {
 		});
 	});
 
-	it("lets PI_JS disable js execution even when eval.js is enabled", async () => {
-		Bun.env.PI_JS = "0";
+	it("lets TAU_JS disable js execution even when eval.js is enabled", async () => {
+		Bun.env.TAU_JS = "0";
 		const settings = Settings.isolated();
 		settings.set("eval.js", true);
 		const tool = new EvalTool(makeSession(settings));
@@ -154,6 +154,6 @@ describe("EvalTool language dispatch", () => {
 				language: "js",
 				code: "const x = 1;",
 			}),
-		).rejects.toThrow(/PI_JS=0/);
+		).rejects.toThrow(/TAU_JS=0/);
 	});
 });

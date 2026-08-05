@@ -1,6 +1,6 @@
 import { scheduler } from "node:timers/promises";
-import { bareModelId, parseAnthropicModel } from "@oh-my-pi/pi-catalog/identity";
-import { toNumber } from "@oh-my-pi/pi-catalog/utils";
+import { bareModelId, parseAnthropicModel } from "@oh-my-tau/pi-catalog/identity";
+import { toNumber } from "@oh-my-tau/pi-catalog/utils";
 import * as AIError from "../error";
 import { claudeCodeVersion } from "../providers/claude-code-fingerprint";
 import {
@@ -158,7 +158,7 @@ function getApiLimitDisplayName(scope: unknown): string | undefined {
  * binding limit active (an account pinned at a 100% Fable cap reports its 77%
  * shared weekly row as `is_active: false`), so it signals severity ranking,
  * not bucket existence. Filtering on it hid real utilization — a scoped row
- * at 5% with a live reset rendered as `not reported` in `omp usage`.
+ * at 5% with a live reset rendered as `not reported` in `tau usage`.
  */
 function parseApiLimitEntries(raw: unknown): ParsedApiLimitEntry[] {
 	if (!Array.isArray(raw)) return [];

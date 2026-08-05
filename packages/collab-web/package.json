@@ -1,9 +1,9 @@
 {
   "type": "module",
-  "name": "@oh-my-pi/collab-web",
+  "name": "@oh-my-tau/collab-web",
   "version": "16.3.6",
   "private": true,
-  "description": "Browser guest client and local relay tools for omp collab live sessions",
+  "description": "Browser guest client and local relay tools for tau collab live sessions",
   "homepage": "https://omp.sh",
   "author": "Can Boluk",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "fmt": "biome format --write ."
   },
   "dependencies": {
-    "@oh-my-pi/pi-wire": "catalog:",
+    "@oh-my-tau/pi-wire": "catalog:",
     "lucide-react": "catalog:",
     "marked": "catalog:",
     "react": "catalog:",

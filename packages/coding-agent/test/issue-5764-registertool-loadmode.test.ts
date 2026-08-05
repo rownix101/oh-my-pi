@@ -6,17 +6,14 @@
  * / `write xd://<tool>`).
  */
 import { describe, expect, it } from "bun:test";
-import { type } from "@oh-my-pi/omptype";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { CustomToolAdapter } from "@oh-my-pi/pi-coding-agent/extensibility/custom-tools/wrapper";
-import type { ExtensionRunner } from "@oh-my-pi/pi-coding-agent/extensibility/extensions/runner";
-import { RegisteredToolAdapter } from "@oh-my-pi/pi-coding-agent/extensibility/extensions/wrapper";
-import { BUILTIN_TOOLS, type ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import {
-	defaultLoadModeForToolName,
-	ESSENTIAL_BUILTIN_TOOL_NAMES,
-} from "@oh-my-pi/pi-coding-agent/tools/essential-tools";
-import { isMountableUnderXdev } from "@oh-my-pi/pi-coding-agent/tools/xdev";
+import { type } from "@oh-my-tau/omptype";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { CustomToolAdapter } from "@oh-my-tau/tau/extensibility/custom-tools/wrapper";
+import type { ExtensionRunner } from "@oh-my-tau/tau/extensibility/extensions/runner";
+import { RegisteredToolAdapter } from "@oh-my-tau/tau/extensibility/extensions/wrapper";
+import { BUILTIN_TOOLS, type ToolSession } from "@oh-my-tau/tau/tools";
+import { defaultLoadModeForToolName, ESSENTIAL_BUILTIN_TOOL_NAMES } from "@oh-my-tau/tau/tools/essential-tools";
+import { isMountableUnderXdev } from "@oh-my-tau/tau/tools/xdev";
 
 function makeSession(): ToolSession {
 	return {

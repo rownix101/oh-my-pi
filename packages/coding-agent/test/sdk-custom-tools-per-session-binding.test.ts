@@ -16,12 +16,12 @@ import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
+import { removeWithRetries } from "@oh-my-tau/pi-utils";
 import {
 	type CustomToolAPI,
 	loadCustomTools,
 	type ToolPathWithSource,
-} from "@oh-my-pi/pi-coding-agent/extensibility/custom-tools";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/extensibility/custom-tools";
 
 describe("loadCustomTools per-session binding (#2190 review fix)", () => {
 	let tmp: string;

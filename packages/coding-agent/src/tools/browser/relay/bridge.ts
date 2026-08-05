@@ -1,7 +1,7 @@
 /**
  * CDP façade over `chrome.debugger`.
  *
- * Puppeteer clients (the omp browser tool: one supervisor connection plus one
+ * Puppeteer clients (the tau browser tool: one supervisor connection plus one
  * per tab worker) connect to this bridge as if it were Chrome's browser
  * debugging endpoint. Chrome only allows a single debugger attachment per tab,
  * so the bridge owns ONE `chrome.debugger` attachment per tab (via the
@@ -55,7 +55,7 @@ class CdpConnection {
 	autoAttach = false;
 	/** Minted pseudo-sessions owned by this connection. */
 	readonly sessions = new Map<string, SessionRef>();
-	/** Tabs this connection claimed as drive targets (`OMP.claimTarget` / `Target.createTarget`). */
+	/** Tabs this connection claimed as drive targets (`TAU.claimTarget` / `Target.createTarget`). */
 	readonly claims = new Set<number>();
 
 	constructor(
@@ -87,12 +87,12 @@ class TabState {
 	/** Whether targets for this tab were announced to discovering connections. */
 	announced = false;
 	attaching: Promise<boolean> | null = null;
-	/** True after the relay put this tab in the omp group; `ompGroupId` holds that group. */
+	/** True after the relay put this tab in the tau group; `tauGroupId` holds that group. */
 	grouped = false;
 	/** Group RPC in flight — suppresses duplicate requests from load-time tabUpdated bursts. */
 	grouping = false;
-	ompGroupId: number | undefined;
-	/** User pulled the tab out of the omp group — never re-group it. */
+	tauGroupId: number | undefined;
+	/** User pulled the tab out of the tau group — never re-group it. */
 	groupOptOut = false;
 	/** Real Chrome session ids (OOPIF/worker children) living under this tab's root session. */
 	readonly realSessions = new Set<string>();
@@ -230,13 +230,13 @@ export class RelayBridge {
 		for (const tab of this.#tabs.values()) {
 			tab.attached = false;
 			tab.attaching = null;
-			// The extension dissolves omp groups on disconnect (or died along
+			// The extension dissolves tau groups on disconnect (or died along
 			// with them); grouping state is unknowable until the next hello.
 			// Without this reset, the next hello's groupId=-1 snapshots would
 			// read as the user dragging every tab out (permanent opt-out).
 			tab.grouped = false;
 			tab.grouping = false;
-			tab.ompGroupId = undefined;
+			tab.tauGroupId = undefined;
 		}
 		this.#groupQueue.length = 0;
 	}
@@ -328,7 +328,7 @@ export class RelayBridge {
 		const touched = new Set<number>();
 		for (const ref of conn.sessions.values()) touched.add(ref.tabId);
 		conn.sessions.clear();
-		// Tabs this client claimed leave the omp group unless another claimant
+		// Tabs this client claimed leave the tau group unless another claimant
 		// remains — session holders don't count: the long-lived registry
 		// connection holds sessions on every tab without driving any of them.
 		for (const tabId of conn.claims) {
@@ -399,9 +399,9 @@ export class RelayBridge {
 			this.#reply(conn, msg, {});
 			return;
 		}
-		// Relay-private claim: the omp tab worker marks the page it was spawned
+		// Relay-private claim: the tau tab worker marks the page it was spawned
 		// to drive. Never forwarded — real Chrome rejects the unknown method.
-		if (msg.method === "OMP.claimTarget") {
+		if (msg.method === "TAU.claimTarget") {
 			this.#claimTab(conn, tabId);
 			this.#reply(conn, msg, {});
 			return;
@@ -605,7 +605,7 @@ export class RelayBridge {
 				this.#reply(conn, msg, {});
 				return;
 			case "Target.createBrowserContext":
-				this.#replyError(conn, msg, "Browser contexts are not supported by the omp browser relay");
+				this.#replyError(conn, msg, "Browser contexts are not supported by the tau browser relay");
 				return;
 			default:
 				this.#replyError(conn, msg, `'${msg.method}' wasn't found`, CDP_ERROR_METHOD_NOT_FOUND);
@@ -661,7 +661,7 @@ export class RelayBridge {
 		tab.attaching = null;
 		tab.banned = true;
 		// The user dismissed the debugger infobar (or the attach was torn
-		// down): release the tab's omp-group membership too.
+		// down): release the tab's tau-group membership too.
 		this.#syncTabGrouping(tab);
 		this.#retractTab(tab);
 	}
@@ -681,9 +681,9 @@ export class RelayBridge {
 			this.#tabs.set(snap.tabId, tab);
 		} else {
 			if (tab.url !== snap.url) tab.banned = false;
-			// The user dragging a tab out of the omp group is an opt-out; the
+			// The user dragging a tab out of the tau group is an opt-out; the
 			// relay never fights the user over grouping.
-			if (tab.grouped && tab.ompGroupId !== undefined && snap.groupId !== tab.ompGroupId) {
+			if (tab.grouped && tab.tauGroupId !== undefined && snap.groupId !== tab.tauGroupId) {
 				tab.grouped = false;
 				tab.groupOptOut = true;
 			}
@@ -722,7 +722,7 @@ export class RelayBridge {
 
 	// ---- tab grouping -----------------------------------------------------------
 
-	/** A tab belongs in the omp group when claimed by a client, controllable, unpinned, not user-opted-out, and not already in a user group. */
+	/** A tab belongs in the tau group when claimed by a client, controllable, unpinned, not user-opted-out, and not already in a user group. */
 	#groupWorthy(tab: TabState): boolean {
 		if (!this.#claimed(tab.tabId) || !this.#eligible(tab) || tab.pinned || tab.groupOptOut) return false;
 		return tab.grouped || tab.groupId === -1;
@@ -744,7 +744,7 @@ export class RelayBridge {
 		}
 		if (tab.grouped) {
 			tab.grouped = false;
-			tab.ompGroupId = undefined;
+			tab.tauGroupId = undefined;
 			void this.#rpc({ op: "ungroup", tabIds: [tab.tabId] }).catch(() => {});
 		}
 	}
@@ -752,7 +752,7 @@ export class RelayBridge {
 	/**
 	 * Queue tabs for grouping and drain serially. Overlapping group RPCs race
 	 * the extension's non-atomic query→create→set-title sequence and mint
-	 * duplicate omp groups, so at most one group RPC is ever in flight.
+	 * duplicate tau groups, so at most one group RPC is ever in flight.
 	 */
 	#requestGroup(tabs: TabState[]): void {
 		if (!this.#group) return;
@@ -786,7 +786,7 @@ export class RelayBridge {
 						const groupId = grouped[String(tab.tabId)];
 						if (typeof groupId !== "number") continue;
 						tab.grouped = true;
-						tab.ompGroupId = groupId;
+						tab.tauGroupId = groupId;
 					}
 					this.#log("grouped tabs", { tabIds, grouped });
 				} catch (err) {

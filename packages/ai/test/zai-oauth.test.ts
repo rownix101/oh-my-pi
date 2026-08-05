@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import * as AIError from "@oh-my-pi/pi-ai/error";
-import { ZaiOAuthFlow } from "@oh-my-pi/pi-ai/registry/oauth/zai";
+import * as AIError from "@oh-my-tau/pi-ai/error";
+import { ZaiOAuthFlow } from "@oh-my-tau/pi-ai/registry/oauth/zai";
 
 const CLIENT_ID = "client_P8X5CMWmlaRO9gyO-KSqtg";
 const AUTHORIZE_URL = "https://chat.z.ai/api/oauth/authorize";
@@ -87,7 +87,7 @@ function makeBizFetch(
 		}
 		if (url === KEYS_URL && method === "POST") {
 			// Create returns an inline secret; the flow must IGNORE it and copy.
-			return bizEnvelope({ name: "oh-my-pi", apiKey: "created-key", secretKey: "inline-ignored" });
+			return bizEnvelope({ name: "oh-my-tau", apiKey: "created-key", secretKey: "inline-ignored" });
 		}
 		if (url.startsWith(`${KEYS_URL}/copy/`)) {
 			const apiKey = decodeURIComponent(url.slice(`${KEYS_URL}/copy/`.length));
@@ -153,15 +153,15 @@ describe("zai oauth flow", () => {
 		for (const bizReq of requests.slice(2)) {
 			expect(bizReq.authorization).toBe("Bearer biz-token");
 		}
-		// Created OMP's own key name, never ZCode's.
-		expect(requests[4]?.body).toEqual({ name: "oh-my-pi" });
+		// Created TAU's own key name, never ZCode's.
+		expect(requests[4]?.body).toEqual({ name: "oh-my-tau" });
 	});
 
 	it("reuses an existing key and takes the full secret from copy, not the masked list value", async () => {
 		const { fetchMock, requests } = makeBizFetch({
 			existingKeys: [
 				{ name: "zcode-api-key", apiKey: "zcode-key", secretKey: "*****aaaa" },
-				{ name: "oh-my-pi", apiKey: "existing-key", secretKey: "*****pz5Y" },
+				{ name: "oh-my-tau", apiKey: "existing-key", secretKey: "*****pz5Y" },
 			],
 		});
 		const flow = new ZaiOAuthFlow({ fetch: fetchMock as unknown as typeof fetch });

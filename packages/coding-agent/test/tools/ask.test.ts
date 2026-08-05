@@ -1,17 +1,17 @@
 import { beforeAll, describe, expect, it, vi } from "bun:test";
 import { stripVTControlCharacters } from "node:util";
-import { type } from "@oh-my-pi/omptype";
-import type { AgentToolContext } from "@oh-my-pi/pi-agent-core";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
+import { type } from "@oh-my-tau/omptype";
+import type { AgentToolContext } from "@oh-my-tau/pi-agent-core";
+import { Settings } from "@oh-my-tau/tau/config/settings";
 import type {
 	ExtensionAskDialogQuestion,
 	ExtensionAskDialogResult,
 	ExtensionUISelectItem,
-} from "@oh-my-pi/pi-coding-agent/extensibility/extensions";
-import { getThemeByName, initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { AskTool, askToolRenderer } from "@oh-my-pi/pi-coding-agent/tools/ask";
-import { ToolAbortError } from "@oh-my-pi/pi-coding-agent/tools/tool-errors";
+} from "@oh-my-tau/tau/extensibility/extensions";
+import { getThemeByName, initTheme } from "@oh-my-tau/tau/modes/theme/theme";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
+import { AskTool, askToolRenderer } from "@oh-my-tau/tau/tools/ask";
+import { ToolAbortError } from "@oh-my-tau/tau/tools/tool-errors";
 
 function createSession(overrides: Partial<ToolSession> = {}): ToolSession {
 	return {
@@ -415,7 +415,7 @@ describe("AskTool option descriptions", () => {
 		const select = vi.fn(async (_prompt: string, options: ExtensionUISelectItem[]) => {
 			expect(options[0]).toEqual({
 				label: "Use local credentials",
-				description: "Authenticate with provider keys already configured under ~/.omp.",
+				description: "Authenticate with provider keys already configured under ~/.tau.",
 			});
 			expect(options[1]).toEqual({
 				label: "Set up in terminal",
@@ -436,7 +436,7 @@ describe("AskTool option descriptions", () => {
 						options: [
 							{
 								label: "Use local credentials",
-								description: "Authenticate with provider keys already configured under ~/.omp.",
+								description: "Authenticate with provider keys already configured under ~/.tau.",
 							},
 							{
 								label: "Set up in terminal",
@@ -470,7 +470,7 @@ describe("AskTool option descriptions", () => {
 				options: [
 					{
 						label: "Use local credentials",
-						description: "Authenticate with provider keys already configured under ~/.omp.",
+						description: "Authenticate with provider keys already configured under ~/.tau.",
 					},
 					{
 						label: "Set up in terminal",

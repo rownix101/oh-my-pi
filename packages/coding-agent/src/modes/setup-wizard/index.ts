@@ -44,7 +44,7 @@ export async function selectSetupScenes(
 	if (!isTTY) return [];
 	if (!options.force) {
 		if (options.resuming) return [];
-		if (setupSkipEnvEnabled(options.skipEnv ?? Bun.env.OMP_SKIP_SETUP)) return [];
+		if (setupSkipEnvEnabled(options.skipEnv ?? Bun.env.TAU_SKIP_SETUP)) return [];
 		if (options.setupWizardEnabled === false) return [];
 	}
 

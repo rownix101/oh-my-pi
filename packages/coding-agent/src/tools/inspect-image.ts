@@ -1,6 +1,6 @@
-import { type } from "@oh-my-pi/omptype";
-import type { AgentTool, AgentToolContext, AgentToolResult, AgentToolUpdateCallback } from "@oh-my-pi/pi-agent-core";
-import { instrumentedCompleteSimple, resolveTelemetry } from "@oh-my-pi/pi-agent-core";
+import { type } from "@oh-my-tau/omptype";
+import type { AgentTool, AgentToolContext, AgentToolResult, AgentToolUpdateCallback } from "@oh-my-tau/pi-agent-core";
+import { instrumentedCompleteSimple, resolveTelemetry } from "@oh-my-tau/pi-agent-core";
 import {
 	type Api,
 	type AssistantMessage,
@@ -8,8 +8,8 @@ import {
 	type ImageContent,
 	type Model,
 	type ToolExample,
-} from "@oh-my-pi/pi-ai";
-import { prompt } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/pi-ai";
+import { prompt } from "@oh-my-tau/pi-utils";
 import { extractTextContent } from "../commit/utils";
 
 import {

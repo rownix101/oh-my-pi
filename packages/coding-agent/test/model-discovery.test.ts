@@ -3,23 +3,23 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "bun:test";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { Effort, type FetchImpl, type Model } from "@oh-my-pi/pi-ai";
-import type { OAuthCredentials } from "@oh-my-pi/pi-ai/oauth/types";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { writeModelCache } from "@oh-my-pi/pi-catalog/model-cache";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { resolveOllamaModelCacheProviderId } from "@oh-my-pi/pi-catalog/provider-models";
-import type { ModelSpec, OpenAICompat } from "@oh-my-pi/pi-catalog/types";
+import { Effort, type FetchImpl, type Model } from "@oh-my-tau/pi-ai";
+import type { OAuthCredentials } from "@oh-my-tau/pi-ai/oauth/types";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import { writeModelCache } from "@oh-my-tau/pi-catalog/model-cache";
+import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { resolveOllamaModelCacheProviderId } from "@oh-my-tau/pi-catalog/provider-models";
+import type { ModelSpec, OpenAICompat } from "@oh-my-tau/pi-catalog/types";
+import { removeSyncWithRetries, Snowflake } from "@oh-my-tau/pi-utils";
 import {
 	applyLlamaCppQwenThinking,
 	discoverOllamaModels,
 	discoveryProbeTimeoutMs,
-} from "@oh-my-pi/pi-coding-agent/config/model-discovery";
-import { kNoAuth, ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { ProviderDiscoverySchema } from "@oh-my-pi/pi-coding-agent/config/models-config-schema";
-import { resetSettingsForTest } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { removeSyncWithRetries, Snowflake } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/config/model-discovery";
+import { kNoAuth, ModelRegistry } from "@oh-my-tau/tau/config/model-registry";
+import { ProviderDiscoverySchema } from "@oh-my-tau/tau/config/models-config-schema";
+import { resetSettingsForTest } from "@oh-my-tau/tau/config/settings";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
 
 describe("ModelRegistry runtime discovery", () => {
 	let tempDir: string;
@@ -539,14 +539,14 @@ describe("ModelRegistry runtime discovery", () => {
 	});
 
 	test("keeps OLLAMA_BASE_URL precedence over OLLAMA_HOST", async () => {
-		using _baseUrl = withEnv("OLLAMA_BASE_URL", "http://omp-ollama.example:2222");
+		using _baseUrl = withEnv("OLLAMA_BASE_URL", "http://tau-ollama.example:2222");
 		using _host = withEnv("OLLAMA_HOST", "ollama-host.example:3333");
-		const fetchMock = mockOllamaDiscovery(["phi4-mini"], "http://omp-ollama.example:2222");
+		const fetchMock = mockOllamaDiscovery(["phi4-mini"], "http://tau-ollama.example:2222");
 		const registry = new ModelRegistry(authStorage, modelsJsonPath, { fetch: fetchMock });
 		await registry.refresh();
 
 		const model = registry.find("ollama", "phi4-mini");
-		expect(model?.baseUrl).toBe("http://omp-ollama.example:2222/v1");
+		expect(model?.baseUrl).toBe("http://tau-ollama.example:2222/v1");
 	});
 
 	test("refreshes implicit Ollama discovery when the configured endpoint changes", async () => {

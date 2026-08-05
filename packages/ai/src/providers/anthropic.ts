@@ -2,12 +2,12 @@ import * as nodeCrypto from "node:crypto";
 import * as fs from "node:fs";
 import { scheduler } from "node:timers/promises";
 import * as tls from "node:tls";
-import { isAnthropicSigningProxyUrl, isOfficialAnthropicApiUrl } from "@oh-my-pi/pi-catalog/compat/anthropic";
-import { hostMatchesUrl, isVertexRawPredictUrl } from "@oh-my-pi/pi-catalog/hosts";
-import { mapEffortToAnthropicAdaptiveEffort } from "@oh-my-pi/pi-catalog/model-thinking";
-import { calculateCost, getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { isAnthropicOAuthToken } from "@oh-my-pi/pi-catalog/utils";
-import { parseGitHubCopilotApiKey } from "@oh-my-pi/pi-catalog/wire/github-copilot";
+import { isAnthropicSigningProxyUrl, isOfficialAnthropicApiUrl } from "@oh-my-tau/pi-catalog/compat/anthropic";
+import { hostMatchesUrl, isVertexRawPredictUrl } from "@oh-my-tau/pi-catalog/hosts";
+import { mapEffortToAnthropicAdaptiveEffort } from "@oh-my-tau/pi-catalog/model-thinking";
+import { calculateCost, getBundledModel } from "@oh-my-tau/pi-catalog/models";
+import { isAnthropicOAuthToken } from "@oh-my-tau/pi-catalog/utils";
+import { parseGitHubCopilotApiKey } from "@oh-my-tau/pi-catalog/wire/github-copilot";
 import {
 	$env,
 	getInstallId,
@@ -16,7 +16,7 @@ import {
 	parseJsonWithRepair,
 	parseStreamingJsonThrottled,
 	readSseEvents,
-} from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/pi-utils";
 import { renderDemotedThinking } from "../dialect/demotion";
 import * as AIError from "../error";
 import { getEnvApiKey, OUTPUT_FALLBACK_BUFFER } from "../stream";
@@ -488,7 +488,7 @@ function getCacheControl(
 	// requests also default to 1h where the endpoint supports it (canonical
 	// Anthropic API, `compat.supportsLongCacheRetention`): agent sessions
 	// routinely idle past 5 minutes waiting on background jobs, and a 5m
-	// breakpoint cold-misses the entire prefix on resume. PI_CACHE_RETENTION
+	// breakpoint cold-misses the entire prefix on resume. TAU_CACHE_RETENTION
 	// still overrides the API-key default in either direction.
 	const retention = isOAuthToken
 		? (cacheRetention ?? "long")
@@ -691,8 +691,8 @@ export function generateClaudeCloakingUserId(): string {
 	return `user_${userHash}_account_${accountId}_session_${sessionId}`;
 }
 
-const CLAUDE_DEVICE_ID_INSTALL_HASH_DOMAIN = "omp-claude-device-id-v1:";
-const CLAUDE_DEVICE_ID_ACCOUNT_HASH_DOMAIN = "omp-claude-device-id-v2";
+const CLAUDE_DEVICE_ID_INSTALL_HASH_DOMAIN = "tau-claude-device-id-v1:";
+const CLAUDE_DEVICE_ID_ACCOUNT_HASH_DOMAIN = "tau-claude-device-id-v2";
 
 export function deriveClaudeDeviceId(installId: string, accountId?: string): string {
 	const hash = nodeCrypto.createHash("sha256");
@@ -2810,7 +2810,7 @@ type SystemBlockOptions = {
 /**
  * Place system-block cache breakpoints that survive volatile project context.
  *
- * omp normally appends its project footer (cwd, date, workspace tree) after the
+ * tau normally appends its project footer (cwd, date, workspace tree) after the
  * stable system prefix. When cwd is outside a single direct child repository,
  * an active-repo context block follows that footer. Caching up to the last three
  * eligible blocks therefore covers both layouts:
@@ -3731,7 +3731,7 @@ function toWellFormedDeep(value: unknown): unknown {
 }
 
 /**
- * Serialize omp {@link Message}s to Anthropic wire messages.
+ * Serialize tau {@link Message}s to Anthropic wire messages.
  *
  * `opts.serverSideFallbackEnabled` — when the CURRENT request itself
  * opts into the server-side-fallback beta chain. Only then may a persisted

@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "bun:test";
-import { type } from "@oh-my-pi/omptype";
-import type { AgentMessage, AgentTelemetryConfig } from "@oh-my-pi/pi-agent-core";
-import type { AssistantMessage } from "@oh-my-pi/pi-ai";
-import * as AIError from "@oh-my-pi/pi-ai/error";
-import { kCursorExecResolved } from "@oh-my-pi/pi-ai/utils/block-symbols";
-import type { TUI } from "@oh-my-pi/pi-tui";
+import { type } from "@oh-my-tau/omptype";
+import type { AgentMessage, AgentTelemetryConfig } from "@oh-my-tau/pi-agent-core";
+import type { AssistantMessage } from "@oh-my-tau/pi-ai";
+import * as AIError from "@oh-my-tau/pi-ai/error";
+import { kCursorExecResolved } from "@oh-my-tau/pi-ai/utils/block-symbols";
+import type { TUI } from "@oh-my-tau/pi-tui";
 import {
 	ADVISOR_DEFAULT_TOOL_NAMES,
 	AdviseTool,

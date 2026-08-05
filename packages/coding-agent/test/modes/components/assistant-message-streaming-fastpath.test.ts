@@ -1,9 +1,9 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "bun:test";
-import type { AssistantMessage } from "@oh-my-pi/pi-ai";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { AssistantMessageComponent } from "@oh-my-pi/pi-coding-agent/modes/components/assistant-message";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { type Component, Container, Markdown } from "@oh-my-pi/pi-tui";
+import type { AssistantMessage } from "@oh-my-tau/pi-ai";
+import { type Component, Container, Markdown } from "@oh-my-tau/pi-tui";
+import { resetSettingsForTest, Settings } from "@oh-my-tau/tau/config/settings";
+import { AssistantMessageComponent } from "@oh-my-tau/tau/modes/components/assistant-message";
+import { initTheme } from "@oh-my-tau/tau/modes/theme/theme";
 
 const W = 100;
 

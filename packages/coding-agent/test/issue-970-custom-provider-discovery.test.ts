@@ -3,16 +3,16 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { stripVTControlCharacters } from "node:util";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { writeModelCache } from "@oh-my-pi/pi-catalog/model-cache";
-import type { ModelRegistry, ProviderDiscoveryState } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { ModelRegistry as ModelRegistryImpl } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { ModelHubComponent } from "@oh-my-pi/pi-coding-agent/modes/components/model-hub";
-import { getThemeByName, setThemeInstance } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import type { TUI } from "@oh-my-pi/pi-tui";
-import { removeSyncWithRetries, Snowflake } from "@oh-my-pi/pi-utils";
+import { buildModel } from "@oh-my-tau/pi-catalog/build";
+import { writeModelCache } from "@oh-my-tau/pi-catalog/model-cache";
+import type { TUI } from "@oh-my-tau/pi-tui";
+import { removeSyncWithRetries, Snowflake } from "@oh-my-tau/pi-utils";
+import type { ModelRegistry, ProviderDiscoveryState } from "@oh-my-tau/tau/config/model-registry";
+import { ModelRegistry as ModelRegistryImpl } from "@oh-my-tau/tau/config/model-registry";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { ModelHubComponent } from "@oh-my-tau/tau/modes/components/model-hub";
+import { getThemeByName, setThemeInstance } from "@oh-my-tau/tau/modes/theme/theme";
+import { AuthStorage } from "@oh-my-tau/tau/session/auth-storage";
 
 function normalizeRenderedText(text: string): string {
 	return stripVTControlCharacters(text).replace(/\s+/g, " ").trim();

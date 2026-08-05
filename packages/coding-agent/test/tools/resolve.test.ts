@@ -1,7 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { getThemeByName } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
+import { sanitizeText } from "@oh-my-tau/pi-utils";
+import { Settings } from "@oh-my-tau/tau/config/settings";
+import { getThemeByName } from "@oh-my-tau/tau/modes/theme/theme";
+import type { ToolSession } from "@oh-my-tau/tau/tools";
 import {
 	dispatchResolutionDevice,
 	isPreviewResolutionToolCall,
@@ -16,8 +17,7 @@ import {
 	resolutionDeviceUsage,
 	resolveRenderer,
 	writeDeviceDispatch,
-} from "@oh-my-pi/pi-coding-agent/tools/resolve";
-import { sanitizeText } from "@oh-my-pi/pi-utils";
+} from "@oh-my-tau/tau/tools/resolve";
 
 function createSession(
 	options: {

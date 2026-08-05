@@ -40,7 +40,7 @@ const CLEANUP_DEADLINE_MS = 10_000;
  * terminates cleanly (#7393). `Symbol.for` so it survives duplicate module
  * instances across bundles/realms.
  */
-export const NATIVE_PROCESS_EXIT = Symbol.for("omp.postmortem.nativeProcessExit");
+export const NATIVE_PROCESS_EXIT = Symbol.for("tau.postmortem.nativeProcessExit");
 
 type HardExitFn = (code?: number) => never;
 
@@ -166,7 +166,7 @@ export function registerStdioDisconnectHandling(): () => void {
 // Well-known key marking an error as an *expected* teardown artifact (e.g. a
 // browser run-scope abort at normal run end). `Symbol.for` so the marker
 // survives duplicate module instances across bundles/realms.
-const EXPECTED_CLEANUP = Symbol.for("omp.expectedCleanupError");
+const EXPECTED_CLEANUP = Symbol.for("tau.expectedCleanupError");
 
 /**
  * Mark an error as expected cleanup fallout so the global fatal handlers
