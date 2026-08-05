@@ -31,6 +31,23 @@ export interface VmRunState {
 	signal?: AbortSignal;
 	onText?: (chunk: string) => void;
 	onDisplay?: (output: JsDisplayOutput) => void;
+	/**
+	 * Receives the cell's final expression value when the run was started with
+	 * `captureResult: true` (workflow reports). Delivered before the run's
+	 * `result` settles.
+	 */
+	onFinalValue?: (value: unknown) => void;
+	/**
+	 * Per-run bridge interceptor (workflow resume caches, run caps). Called for
+	 * every tool-call the cell makes before the default dispatch; `next` runs
+	 * the call with the given `emitStatus` (defaulting to the standard
+	 * defer-tracking + display path). Return a value to short-circuit the call.
+	 */
+	interceptTool?: (
+		name: string,
+		args: unknown,
+		next: (name: string, args: unknown, emitStatus?: (event: JsStatusEvent) => void) => Promise<unknown>,
+	) => Promise<unknown>;
 }
 
 interface WorkerHandle {
@@ -61,6 +78,12 @@ interface PendingRun {
 	deferDrained?: PromiseWithResolvers<void>;
 	/** Set once the turn was cancelled; blocks new bridge calls during the drain. */
 	aborted: boolean;
+	/**
+	 * Optional per-run bridge interceptor (workflow resume caches, run caps).
+	 * When set, every tool-call the cell makes routes through it; see
+	 * {@link VmRunState.interceptTool}.
+	 */
+	interceptTool?: VmRunState["interceptTool"];
 	/**
 	 * A worker `result` withheld because the cell still has bridge calls in
 	 * flight. `#runOne` reports a finished run without awaiting its pending
@@ -136,6 +159,10 @@ export async function executeInVmContext(options: {
 	code: string;
 	filename: string;
 	timeoutMs?: number;
+	/** Per-run globals installed on the worker before the cell runs (workflow `args`). */
+	globals?: Record<string, unknown>;
+	/** Ship the cell's final expression value back via `onFinalValue` instead of rendering it. */
+	captureResult?: boolean;
 	runState: VmRunState;
 }): Promise<{ value: unknown }> {
 	const sessionKey = resolveOwnerScopedSessionKey({
@@ -276,6 +303,8 @@ async function runOnce(
 		localRoots?: Record<string, string>;
 		code: string;
 		filename: string;
+		globals?: Record<string, unknown>;
+		captureResult?: boolean;
 		runState: VmRunState;
 	},
 ): Promise<{ value: unknown }> {
@@ -291,6 +320,7 @@ async function runOnce(
 		deferDepth: 0,
 		aborted: false,
 		settled: false,
+		...(options.runState.interceptTool !== undefined ? { interceptTool: options.runState.interceptTool } : {}),
 	};
 	session.pending.set(runId, pending);
 
@@ -328,6 +358,10 @@ async function runOnce(
 			code: options.code,
 			filename: options.filename,
 			snapshot: { cwd: options.cwd, sessionId: options.sessionId, localRoots: options.localRoots },
+			...(options.globals !== undefined && Object.keys(options.globals).length > 0
+				? { globals: options.globals }
+				: {}),
+			...(options.captureResult ? { captureResult: true } : {}),
 		});
 		return await promise;
 	} finally {
@@ -477,6 +511,11 @@ function handleSessionMessage(session: JsSession, msg: WorkerOutbound): void {
 			pending?.runState.onDisplay?.(msg.output);
 			return;
 		}
+		case "result-value": {
+			const pending = session.pending.get(msg.runId);
+			pending?.runState.onFinalValue?.(msg.value);
+			return;
+		}
 		case "tool-call":
 			void handleToolCall(session, msg);
 			return;
@@ -533,14 +572,33 @@ async function handleToolCall(session: JsSession, msg: Extract<WorkerOutbound, {
 	const ctrl = new AbortController();
 	pending.toolCalls.set(msg.id, ctrl);
 	try {
-		const value = await callSessionTool(msg.name, msg.args, {
-			session: pending.toolSession,
-			signal: ctrl.signal,
-			emitStatus: (event: JsStatusEvent) => {
-				trackDeferPhase(pending, event);
-				pending.runState.onDisplay?.({ type: "status", event });
-			},
-		});
+		const defaultEmit = (event: JsStatusEvent): void => {
+			trackDeferPhase(pending, event);
+			pending.runState.onDisplay?.({ type: "status", event });
+		};
+		const value = pending.interceptTool
+			? await pending.interceptTool(msg.name, msg.args, (name, args, emitStatus) =>
+					callSessionTool(name, args, {
+						session: pending.toolSession,
+						signal: ctrl.signal,
+						// The interceptor's emitStatus observes every event (after
+						// defer tracking, before display) so it can attribute agent
+						// progress to its own bookkeeping without owning the
+						// abort-drain contract.
+						emitStatus: emitStatus
+							? (event: JsStatusEvent) => {
+									trackDeferPhase(pending, event);
+									emitStatus(event);
+									pending.runState.onDisplay?.({ type: "status", event });
+								}
+							: defaultEmit,
+					}),
+				)
+			: await callSessionTool(msg.name, msg.args, {
+					session: pending.toolSession,
+					signal: ctrl.signal,
+					emitStatus: defaultEmit,
+				});
 		safeSend(session, { type: "tool-reply", id: msg.id, reply: { ok: true, value } });
 	} catch (error) {
 		safeSend(session, { type: "tool-reply", id: msg.id, reply: { ok: false, error: toErrorPayload(error) } });

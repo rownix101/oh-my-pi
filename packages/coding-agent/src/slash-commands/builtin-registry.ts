@@ -56,6 +56,8 @@ import {
 } from "../utils/changelog";
 import { copyToClipboard } from "../utils/clipboard";
 import type { InspectImageMode } from "../utils/inspect-image-mode";
+import { getWorkflowManager } from "../workflow/manager";
+import { resolveWorkflowByName } from "../workflow/saved";
 import { CollabQrCodeComponent } from "./helpers/collab-qrcode";
 import { buildContextReportText } from "./helpers/context-report";
 import { formatDuration } from "./helpers/format";
@@ -1524,6 +1526,29 @@ const BUILTIN_SLASH_COMMAND_REGISTRY: ReadonlyArray<SlashCommandSpec> = [
 		handleTui: (_command, runtime) => {
 			runtime.ctx.showAgentsDashboard();
 			runtime.ctx.editor.setText("");
+		},
+	},
+	{
+		name: "workflows",
+		description: "Open the workflows dashboard (running and completed runs)",
+		handleTui: (_command, runtime) => {
+			runtime.ctx.showWorkflowsDashboard();
+			runtime.ctx.editor.setText("");
+		},
+		handle: async (_command, runtime) => {
+			const manager = getWorkflowManager(runtime.session);
+			const runs = await manager.listRuns();
+			if (runs.length === 0) {
+				await runtime.output(
+					'No workflow runs in this session. Ask the agent to run a workflow ("use a workflow to …"), or run a saved one by name.',
+				);
+			} else {
+				const lines = runs.map(
+					run => `${run.status.padEnd(9)} ${run.name} — ${run.agents.length} agents · ${run.tokenTotal} tokens`,
+				);
+				await runtime.output(`Workflow runs:\n${lines.join("\n")}`);
+			}
+			return commandConsumed();
 		},
 	},
 	{
@@ -3098,7 +3123,36 @@ export async function executeBuiltinSlashCommand(
 	if (!parsed) return false;
 
 	const command = BUILTIN_SLASH_COMMAND_LOOKUP.get(parsed.name);
-	if (!command) return false;
+	if (!command) {
+		// Saved workflows run as commands: `/name [args]` launches the
+		// workflow with the arg text as `args` (JSON when parseable).
+		const workflow = await resolveWorkflowByName(parsed.name);
+		if (workflow) {
+			const rawArgs = parsed.args.trim();
+			let args: unknown;
+			if (rawArgs.length === 0) {
+				args = undefined;
+			} else {
+				try {
+					args = JSON.parse(rawArgs);
+				} catch {
+					args = rawArgs;
+				}
+			}
+			const manager = getWorkflowManager(runtime.ctx.session);
+			const result = await manager.launch({ source: workflow.source, scriptPath: workflow.path, args });
+			if (result.error) {
+				runtime.ctx.showStatus(`/${workflow.name}: ${result.error}`);
+			} else {
+				runtime.ctx.showStatus(
+					`Workflow '${workflow.name}' launched (run ${result.runId}) — watch it with /workflows`,
+				);
+			}
+			runtime.ctx.editor.setText("");
+			return true;
+		}
+		return false;
+	}
 	if (parsed.args.length > 0 && !command.allowArgs) {
 		return false;
 	}

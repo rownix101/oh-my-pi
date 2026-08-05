@@ -25,7 +25,25 @@ export type ToolReply = { ok: true; value: unknown } | { ok: false; error: RunEr
 
 export type WorkerInbound =
 	| { type: "init"; snapshot: SessionSnapshot }
-	| { type: "run"; runId: string; code: string; filename: string; snapshot: SessionSnapshot }
+	| {
+			type: "run";
+			runId: string;
+			code: string;
+			filename: string;
+			snapshot: SessionSnapshot;
+			/**
+			 * Per-run globals installed on the worker's globalThis before the cell
+			 * runs (workflow `args`, browser tab handles, …). Overwrites previous
+			 * assignments; callers own cleanup.
+			 */
+			globals?: Record<string, unknown>;
+			/**
+			 * Ship the cell's final expression value back to the host as a
+			 * `result-value` message instead of rendering it as cell output.
+			 * Workflow scripts return their report through this channel.
+			 */
+			captureResult?: boolean;
+	  }
 	| { type: "tool-reply"; id: string; reply: ToolReply }
 	| { type: "close" };
 
@@ -35,6 +53,7 @@ export type WorkerOutbound =
 	| { type: "text"; runId: string; chunk: string }
 	| { type: "display"; runId: string; output: JsDisplayOutput }
 	| { type: "tool-call"; id: string; runId: string; name: string; args: unknown }
+	| { type: "result-value"; runId: string; value: unknown }
 	| { type: "result"; runId: string; ok: true }
 	| { type: "result"; runId: string; ok: false; error: RunErrorPayload }
 	| { type: "log"; level: "debug" | "warn" | "error"; msg: string; meta?: Record<string, unknown> }

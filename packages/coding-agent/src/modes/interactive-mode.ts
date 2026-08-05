@@ -148,6 +148,7 @@ import {
 	type VibeParentSession,
 	VibeSessionRegistry,
 } from "../vibe/runtime";
+import { listSavedWorkflows } from "../workflow/saved";
 import type { AssistantMessageComponent } from "./components/assistant-message";
 import type { BashExecutionComponent } from "./components/bash-execution";
 import { ChatBlock, type ChatBlockHost } from "./components/chat-block";
@@ -1232,6 +1233,11 @@ export class InteractiveMode implements InteractiveModeContext {
 			name: cmd.name,
 			description: cmd.description,
 		}));
+		// Saved workflows run as commands too (`/name [args]`).
+		const workflowCommands: SlashCommand[] = (await listSavedWorkflows(basePath)).map(workflow => ({
+			name: workflow.name,
+			description: workflow.meta?.description ?? "workflow",
+		}));
 		// Surface discovered prompt templates in the picker. AgentSession.prompt() expands
 		// `expandSlashCommand` before `expandPromptTemplate`, and builtin command
 		// execution resolves aliases before template expansion. Mirror that command
@@ -1246,6 +1252,9 @@ export class InteractiveMode implements InteractiveModeContext {
 			reservedNames.add(command.name);
 			for (const alias of command.aliases ?? []) reservedNames.add(alias);
 		}
+		for (const command of workflowCommands) {
+			reservedNames.add(command.name);
+		}
 		const promptTemplateCommands: SlashCommand[] = this.session.promptTemplates
 			.filter(template => !reservedNames.has(template.name))
 			.map(template => ({
@@ -1255,7 +1264,7 @@ export class InteractiveMode implements InteractiveModeContext {
 				description: template.description,
 			}));
 		this.#baseAutocompleteProvider = this.#inputController.createAutocompleteProvider(
-			[...this.#pendingSlashCommands, ...fileSlashCommands, ...promptTemplateCommands],
+			[...this.#pendingSlashCommands, ...fileSlashCommands, ...workflowCommands, ...promptTemplateCommands],
 			basePath,
 		);
 		this.#applyAutocompleteProvider();
@@ -4715,6 +4724,10 @@ export class InteractiveMode implements InteractiveModeContext {
 
 	showAgentsDashboard(): void {
 		void this.#selectorController.showAgentsDashboard();
+	}
+
+	showWorkflowsDashboard(): void {
+		void this.#selectorController.showWorkflowsDashboard();
 	}
 
 	showModelSelector(options?: { temporaryOnly?: boolean }): void {

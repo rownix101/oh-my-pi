@@ -31,6 +31,14 @@ const mockEvalTool: AgentTool = {
 	execute: async () => ({ content: [{ type: "text" as const, text: "ok" }] }),
 };
 
+const mockWorkflowTool: AgentTool = {
+	name: "workflow",
+	label: "Workflow",
+	description: "Mock workflow tool",
+	parameters: type({}),
+	execute: async () => ({ content: [{ type: "text" as const, text: "ok" }] }),
+};
+
 async function createMagicKeywordSession(
 	root: string,
 	tools: AgentTool[] = [mockTaskTool, mockEvalTool],
@@ -178,6 +186,50 @@ describe("AgentSession magic keyword settings", () => {
 		const promptSpy = vi.spyOn(session.agent, "prompt").mockResolvedValue(undefined);
 
 		await session.prompt("please workflowz this");
+
+		const promptMessages = promptSpy.mock.calls[0]![0] as unknown as Array<{ customType?: string }>;
+		expect(promptMessages.map(message => message.customType).filter(Boolean)).toEqual([]);
+	});
+
+	it("appends the ultracode notice when the workflow tool is active", async () => {
+		const created = await createMagicKeywordSession(root, [mockTaskTool, mockEvalTool, mockWorkflowTool]);
+		session = created.session;
+		authStorage = created.authStorage;
+		const promptSpy = vi.spyOn(session.agent, "prompt").mockResolvedValue(undefined);
+
+		await session.prompt("ultracode audit every route handler");
+
+		const promptMessages = promptSpy.mock.calls[0]![0] as unknown as Array<{
+			content?: string;
+			customType?: string;
+		}>;
+		const notice = promptMessages.find(message => message.customType === "ultracode-notice");
+		expect(notice?.customType).toBe("ultracode-notice");
+		expect(notice?.content).toContain("**ultracode** keyword");
+		expect(notice?.content).toContain("`workflow` tool");
+		expect(notice?.content).toContain("`export const meta = {");
+	});
+
+	it("skips ultracode notice when the workflow tool is inactive", async () => {
+		const created = await createMagicKeywordSession(root, [mockTaskTool, mockEvalTool]);
+		session = created.session;
+		authStorage = created.authStorage;
+		const promptSpy = vi.spyOn(session.agent, "prompt").mockResolvedValue(undefined);
+
+		await session.prompt("ultracode audit every route handler");
+
+		const promptMessages = promptSpy.mock.calls[0]![0] as unknown as Array<{ customType?: string }>;
+		expect(promptMessages.map(message => message.customType).filter(Boolean)).toEqual([]);
+	});
+
+	it("skips ultracode notice when the keyword toggle is off", async () => {
+		const created = await createMagicKeywordSession(root, [mockTaskTool, mockEvalTool, mockWorkflowTool]);
+		session = created.session;
+		authStorage = created.authStorage;
+		created.settings.set("magicKeywords.ultracode", false);
+		const promptSpy = vi.spyOn(session.agent, "prompt").mockResolvedValue(undefined);
+
+		await session.prompt("ultracode audit every route handler");
 
 		const promptMessages = promptSpy.mock.calls[0]![0] as unknown as Array<{ customType?: string }>;
 		expect(promptMessages.map(message => message.customType).filter(Boolean)).toEqual([]);

@@ -4,10 +4,18 @@ import type { LoadedCustomCommand } from "../extensibility/custom-commands";
 import type { ExtensionRunner } from "../extensibility/extensions";
 import { getSkillSlashCommandName, type Skill } from "../extensibility/skills";
 import { type FileSlashCommand, loadSlashCommands } from "../extensibility/slash-commands";
+import { listSavedWorkflows } from "../workflow/saved";
 import { ACP_BUILTIN_RESERVED_NAMES, isAcpBuiltinShadowedName } from "./acp-builtins";
 import { BUILTIN_SLASH_COMMANDS_INTERNAL } from "./builtin-registry";
 
-export type AvailableSlashCommandSource = "builtin" | "skill" | "extension" | "custom" | "mcp_prompt" | "file";
+export type AvailableSlashCommandSource =
+	| "builtin"
+	| "skill"
+	| "extension"
+	| "custom"
+	| "mcp_prompt"
+	| "file"
+	| "workflow";
 
 export interface InternalAvailableSlashCommand {
 	name: string;
@@ -91,6 +99,15 @@ export async function buildAvailableSlashCommands(
 	session.setSlashCommands(fileCommands);
 	for (const command of fileCommands) {
 		appendCommand({ name: command.name, description: command.description, source: "file" });
+	}
+
+	// Saved workflows run as commands (`/name [args]`).
+	for (const workflow of await listSavedWorkflows(session.sessionManager.getCwd())) {
+		appendCommand({
+			name: workflow.name,
+			description: workflow.meta?.description ?? "workflow",
+			source: "workflow",
+		});
 	}
 
 	return commands;

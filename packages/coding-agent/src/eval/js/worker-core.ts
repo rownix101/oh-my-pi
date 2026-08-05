@@ -216,7 +216,7 @@ export class WorkerCore {
 				}
 				return;
 			case "run":
-				void this.#runOne(msg.runId, msg.code, msg.filename, msg.snapshot);
+				void this.#runOne(msg);
 				return;
 			case "tool-reply":
 				this.#deliverToolReply(msg.id, msg.reply);
@@ -276,7 +276,8 @@ export class WorkerCore {
 		}
 	}
 
-	async #runOne(runId: string, code: string, filename: string, snapshot: SessionSnapshot): Promise<void> {
+	async #runOne(msg: Extract<WorkerInbound, { type: "run" }>): Promise<void> {
+		const { runId, code, filename, snapshot, globals, captureResult } = msg;
 		const active: ActiveRun = { runId, filename, pendingTools: new Map(), floatingRejections: [] };
 		this.#runs.set(runId, active);
 		const hooks: RuntimeHooks = {
@@ -288,8 +289,23 @@ export class WorkerCore {
 		try {
 			const runtime = this.#ensureRuntime(snapshot, runId);
 			runtime.setCwd(snapshot.cwd);
+			if (globals && Object.keys(globals).length > 0) {
+				runtime.setRunScope(globals);
+			}
 			const value = await runtime.run(code, filename, hooks, { runId, cwd: snapshot.cwd });
-			runtime.displayValue(value, hooks);
+			if (captureResult && value !== undefined) {
+				// `result-value` crosses the structured-clone boundary; values
+				// that cannot clone (functions, cycles, exotic objects) fall
+				// back to the display path instead of killing the run.
+				try {
+					structuredClone(value);
+					this.#transport.send({ type: "result-value", runId, value });
+				} catch {
+					runtime.displayValue(value, hooks);
+				}
+			} else {
+				runtime.displayValue(value, hooks);
+			}
 			result = { type: "result", runId, ok: true };
 		} catch (error) {
 			result = { type: "result", runId, ok: false, error: errorPayload(error) };

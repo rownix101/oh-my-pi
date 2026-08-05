@@ -150,6 +150,7 @@ import { getMnemopiSessionState, type MnemopiSessionState, setMnemopiSessionStat
 import { containsOrchestrate, ORCHESTRATE_NOTICE } from "../modes/orchestrate";
 import { theme } from "../modes/theme/theme";
 import { parseTurnBudget } from "../modes/turn-budget";
+import { containsUltracode, ULTRACODE_NOTICE } from "../modes/ultracode";
 import { containsUltrathink, ULTRATHINK_NOTICE } from "../modes/ultrathink";
 import { computeNonMessageTokens } from "../modes/utils/context-usage";
 import { containsWorkflow, renderWorkflowNotice } from "../modes/workflow";
@@ -4869,7 +4870,7 @@ export class AgentSession {
 		return this.#providerBoundary.normalizeAgentMessageImages(message);
 	}
 
-	#magicKeywordEnabled(keyword: "orchestrate" | "ultrathink" | "workflow"): boolean {
+	#magicKeywordEnabled(keyword: "orchestrate" | "ultrathink" | "workflow" | "ultracode"): boolean {
 		return this.settings.get("magicKeywords.enabled") && this.settings.get(`magicKeywords.${keyword}`);
 	}
 
@@ -4908,6 +4909,20 @@ export class AgentSession {
 						taskBatch: this.settings.get("task.batch"),
 						scoutAvailable: this.#isScoutAvailable(),
 					}),
+					display: false,
+					attribution: "user",
+					timestamp,
+				});
+			}
+		}
+		if (this.#magicKeywordEnabled("ultracode") && containsUltracode(text)) {
+			// The ultracode keyword only steers the model toward the `workflow`
+			// tool; skip the notice when that tool is not exposed in this session.
+			if (this.getActiveToolNames().includes("workflow")) {
+				keywordNotices.push({
+					role: "custom",
+					customType: "ultracode-notice",
+					content: ULTRACODE_NOTICE,
 					display: false,
 					attribution: "user",
 					timestamp,

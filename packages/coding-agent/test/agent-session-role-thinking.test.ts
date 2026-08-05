@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import * as path from "node:path";
 import { Agent } from "@oh-my-tau/pi-agent-core";
 import { Effort } from "@oh-my-tau/pi-ai";
+import { getSupportedEfforts } from "@oh-my-tau/pi-catalog/model-thinking";
 import { getBundledModel } from "@oh-my-tau/pi-catalog/models";
 import { TempDir } from "@oh-my-tau/pi-utils";
 import * as autoThinkingClassifier from "@oh-my-tau/tau/auto-thinking/classifier";
@@ -622,6 +623,64 @@ describe("AgentSession role model thinking behavior", () => {
 		expect(classifierSpy).not.toHaveBeenCalled();
 		expect(session.thinkingLevel).toBe(Effort.Max);
 		expect(session.autoResolvedThinkingLevel()).toBe(Effort.Max);
+	});
+
+	it("resolves ultracode prompts to xhigh on xhigh-capable models", async () => {
+		const model = getAnthropicModelOrThrow("claude-sonnet-4-5");
+		await createSession({
+			initialModelId: model.id,
+			initialThinkingLevel: Effort.High,
+			modelRoles: { default: `${model.provider}/${model.id}` },
+		});
+		vi.spyOn(session.agent, "prompt").mockResolvedValue(undefined);
+		const classifierSpy = vi.spyOn(autoThinkingClassifier, "classifyDifficulty").mockResolvedValue(Effort.Low);
+
+		session.setThinkingLevel(AUTO_THINKING);
+		// sonnet-4-5 exposes xhigh (but not max), so the ultracode jump resolves
+		// exactly to xhigh without consulting the classifier.
+		expect(getSupportedEfforts(model).includes(Effort.XHigh)).toBe(true);
+		await session.prompt("ultracode audit every route handler");
+
+		expect(classifierSpy).not.toHaveBeenCalled();
+		expect(session.thinkingLevel).toBe(Effort.XHigh);
+		expect(session.autoResolvedThinkingLevel()).toBe(Effort.XHigh);
+	});
+
+	it("falls back to the default classifier on models without an xhigh tier", async () => {
+		// DeepSeek-family models expose only high/max (no xhigh): the ultracode
+		// keyword must leave the session's default effort resolution alone.
+		const model = getBundledModel("kilo", "deepseek/deepseek-v4-pro");
+		if (!model) throw new Error("Expected bundled DeepSeek model");
+		expect(getSupportedEfforts(model).includes(Effort.XHigh)).toBe(false);
+		const agent = new Agent({
+			initialState: {
+				model,
+				systemPrompt: ["Test"],
+				tools: [],
+				messages: [],
+				thinkingLevel: Effort.High,
+			},
+		});
+		const authStorage = await AuthStorage.create(path.join(tempDir.path(), "testauth-ultracode-fallback.db"));
+		authStorages.push(authStorage);
+		authStorage.setRuntimeApiKey("kilo", "test-key");
+		const modelRegistry = new ModelRegistry(authStorage, path.join(tempDir.path(), "models.yml"));
+		sessionSettings = Settings.isolated();
+		session = new AgentSession({
+			agent,
+			sessionManager: SessionManager.inMemory(),
+			settings: sessionSettings,
+			modelRegistry,
+		});
+		vi.spyOn(session.agent, "prompt").mockResolvedValue(undefined);
+		const classifierSpy = vi.spyOn(autoThinkingClassifier, "classifyDifficulty").mockResolvedValue(Effort.Low);
+
+		session.setThinkingLevel(AUTO_THINKING);
+		await session.prompt("ultracode audit every route handler");
+
+		expect(classifierSpy).toHaveBeenCalledTimes(1);
+		expect(session.thinkingLevel).toBe(Effort.Low);
+		expect(session.autoResolvedThinkingLevel()).toBe(Effort.Low);
 	});
 
 	it("keeps auto effectively off for non-reasoning models", async () => {

@@ -29,6 +29,7 @@ import {
 } from "../config/model-resolver";
 import { getKnownRoleIds } from "../config/model-roles";
 import type { Settings } from "../config/settings";
+import { containsUltracode } from "../modes/ultracode";
 import { containsUltrathink } from "../modes/ultrathink";
 import {
 	AUTO_THINKING,
@@ -62,7 +63,7 @@ export interface ModelControlsHost {
 	setModelWithProviderSessionReset(model: Model): Promise<void>;
 	clearActiveRetryFallback(): void;
 	clearInheritedProviderPromptCacheKey(): void;
-	magicKeywordEnabled(keyword: "orchestrate" | "ultrathink" | "workflow"): boolean;
+	magicKeywordEnabled(keyword: "orchestrate" | "ultrathink" | "workflow" | "ultracode"): boolean;
 	emit(event: AgentSessionEvent): void;
 	emitSessionEvent(event: AgentSessionEvent): Promise<void>;
 	emitNotice(level: "info" | "warning" | "error", message: string, source?: string): void;
@@ -605,6 +606,15 @@ export class ModelControls {
 			// (and the `providers.autoThinkingMaxEffort` ceiling) and jump straight
 			// to the highest supported level for this model.
 			resolved = clampAutoThinkingEffort(model, Effort.Max);
+		} else if (
+			this.#host.magicKeywordEnabled("ultracode") &&
+			containsUltracode(promptText) &&
+			getSupportedEfforts(model).includes(Effort.XHigh)
+		) {
+			// Ultracode requests xhigh reasoning. Models without an xhigh tier
+			// (e.g. DeepSeek, which tops out at high/max) fall through to the
+			// classifier — the keyword leaves the session's default effort alone.
+			resolved = Effort.XHigh;
 		} else {
 			const controller = new AbortController();
 			const timer = setTimeout(() => controller.abort(), ModelControls.#AUTO_THINKING_TIMEOUT_MS);

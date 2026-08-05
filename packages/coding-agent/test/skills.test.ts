@@ -648,4 +648,38 @@ describe("parseSkillInvocation", () => {
 			expect(parseSkillInvocation("see /skill:foo/bar")).toBeUndefined();
 		});
 	});
+
+	describe("`$<name>` form (Agents Skill convention, `$ultracode`)", () => {
+		it("parses a leading dollar invocation with args", () => {
+			expect(parseSkillInvocation("$ultracode audit every route handler")).toEqual({
+				name: "ultracode",
+				args: "audit every route handler",
+			});
+		});
+
+		it("parses a bare dollar invocation", () => {
+			expect(parseSkillInvocation("$ultracode")).toEqual({ name: "ultracode", args: "" });
+		});
+
+		it("prefers an explicit /skill: token over a $variable in prose", () => {
+			expect(parseSkillInvocation("$echo /skill:reviewer")).toEqual({
+				name: "reviewer",
+				args: "$echo",
+			});
+		});
+
+		it("does not treat python sigils (`$ code`) as dollar skill tokens", () => {
+			expect(parseSkillInvocation("$ run.py")).toBeUndefined();
+			expect(parseSkillInvocation("$$ run.py")).toBeUndefined();
+		});
+
+		it("parses a $word in prose as a candidate; callers drop unregistered names", () => {
+			// The parser is registration-agnostic: `$variable` yields a candidate
+			// the callers discard when no skill of that name exists.
+			expect(parseSkillInvocation("just some $variable text")).toEqual({
+				name: "variable",
+				args: "just some text",
+			});
+		});
+	});
 });

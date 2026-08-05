@@ -63,6 +63,7 @@ import { ReadTool } from "./read";
 import type { PlanProposalHandler } from "./resolve";
 import { SecurityScanTool } from "./security-scan";
 import { type TodoPhase, TodoTool } from "./todo";
+import { WorkflowTool } from "./workflow";
 import { WriteTool } from "./write";
 import { isMountableUnderXdev, type XdevState } from "./xdev";
 import { YieldTool } from "./yield";
@@ -105,6 +106,7 @@ export * from "./security-scan";
 export * from "./todo";
 export * from "./tts";
 export * from "./vibe";
+export * from "./workflow";
 export * from "./write";
 export * from "./xdev";
 export * from "./yield";
@@ -433,6 +435,7 @@ export const BUILTIN_TOOLS: Record<BuiltinToolName, ToolFactory> = {
 	task: s => TaskTool.create(s),
 	hub: s => new HubTool(s),
 	todo: s => new TodoTool(s),
+	workflow: s => new WorkflowTool(s),
 	web_search: s => new WebSearchTool(s),
 	write: s => new WriteTool(s),
 	memory_edit: MemoryEditTool.createIf,

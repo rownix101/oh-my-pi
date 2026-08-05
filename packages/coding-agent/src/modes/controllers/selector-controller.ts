@@ -103,6 +103,7 @@ import { ToolExecutionComponent } from "../components/tool-execution";
 import { TranscriptBlock } from "../components/transcript-container";
 import { TreeSelectorComponent } from "../components/tree-selector";
 import { UserMessageSelectorComponent } from "../components/user-message-selector";
+import { WorkflowsDashboard } from "../components/workflows-dashboard";
 import type { SessionObserverRegistry } from "../session-observer-registry";
 import { buildCopyTargets } from "../utils/copy-targets";
 
@@ -405,6 +406,28 @@ export class SelectorController {
 			maxHeight: "100%",
 			anchor: "top-left",
 			margin: 0,
+		});
+		dashboard.onClose = () => {
+			overlay.hide();
+			this.focusActiveEditorArea();
+			this.ctx.ui.requestRender();
+		};
+		dashboard.onRequestRender = () => {
+			this.ctx.ui.requestRender();
+		};
+	}
+
+	/**
+	 * Show the Workflows dashboard (running and completed workflow runs).
+	 */
+	async showWorkflowsDashboard(): Promise<void> {
+		const dashboard = await WorkflowsDashboard.create(this.ctx.session);
+		const overlay = this.ctx.ui.showOverlay(dashboard, {
+			width: "100%",
+			maxHeight: "100%",
+			anchor: "top-left",
+			margin: 0,
+			fullscreen: true,
 		});
 		dashboard.onClose = () => {
 			overlay.hide();

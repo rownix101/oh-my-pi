@@ -414,15 +414,24 @@ export interface ParsedSkillInvocation {
 }
 
 const MID_PROMPT_SKILL_RE = /(^|\s)\/skill:([^\s/]+)(\s|$)/;
+const DOLLAR_SKILL_RE = /(^|\s)\$([^\s/]+)(\s|$)/;
 
 /**
- * Detect a `/skill:<name>` invocation in a user draft.
+ * Detect a `/skill:<name>` or `$<name>` invocation in a user draft.
  *
  * Returns `undefined` when the text contains no skill token. Otherwise:
- *   - Leading form (`/skill:foo bar baz`): name=`foo`, args=`bar baz`.
+ *   - Leading form (`/skill:foo bar baz` or `$foo bar baz`): name=`foo`,
+ *     args=`bar baz`.
  *   - Mid-prompt form (`fix the bug /skill:foo focus on auth`): name=`foo`,
  *     args=`fix the bug focus on auth` — the surrounding prose collapsed
  *     into a single args string.
+ *
+ * The `$<name>` form follows the Agents Skill convention (`$ultracode`).
+ * `/skill:<name>` tokens win when both appear, so a `$variable` in prose can
+ * never shadow an explicit skill invocation; callers only act on names that
+ * match a registered skill, so unrelated `$word` tokens pass through as text.
+ * The dollar form is unambiguous against python's `$`-sigil because that
+ * prefix requires whitespace after the dollar.
  *
  * Mid-prompt detection is disabled when the draft itself starts with a
  * different slash command (e.g. `/compact /skill:foo`) or a local-execution
@@ -443,7 +452,9 @@ export function parseSkillInvocation(text: string): ParsedSkillInvocation | unde
 	}
 	if (trimmedStart.startsWith("/")) return undefined;
 	if (startsWithLocalExecutionPrefix(trimmedStart)) return undefined;
-	const match = MID_PROMPT_SKILL_RE.exec(text);
+	// `/skill:<name>` tokens win over `$<name>`; try the slash form first so a
+	// `$variable` in prose never shadows an explicit skill invocation.
+	const match = MID_PROMPT_SKILL_RE.exec(text) ?? DOLLAR_SKILL_RE.exec(text);
 	if (!match) return undefined;
 	const leading = match[1] ?? "";
 	const trailing = match[3] ?? "";
