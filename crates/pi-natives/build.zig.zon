@@ -6,6 +6,12 @@
             .url = "git+https://github.com/jacobsandlund/uucode#2826a37a4562284fdacd8fa029d49509cc9bffcd",
             .hash = "uucode-0.2.0-ZZjBPlK5VADj7fdoq7G8LIHzD5o6FSkcBXXrRWr4jnrA",
         },
+        // MIT tokenizer (viloris-org/tiktoken-zig), vendored for offline
+        // builds. Embedded cl100k/o200k BPE tables replace the AGPL-isolated
+        // ztok-counter subprocess (deleted; see crates/ztok-counter removal).
+        .tiktoken_zig = .{
+            .path = "vendor/tiktoken-zig",
+        },
     },
     .fingerprint = 0xbaa2853cae989281,
     .minimum_zig_version = "0.16.0",

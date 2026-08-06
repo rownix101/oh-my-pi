@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added a hybrid Rust/Zig native addon path for the ongoing migration: `bun run build:native` now builds the Zig addon (`scripts/build-zig-natives.ts` → `zig build` in `crates/pi-natives`), and the loader overlays its exports over the Rust addon (`pi_natives.zig.<platform>-<arch>.node`). Ported modules — diff, tokens, vectors, keys (kitty/legacy terminal input), text (ANSI-aware width/slice/wrap), `getWorkProfile` (flamegraph profiler), `FileLock`, `fuzzyFind`, `glob` + `invalidateFsScanCache`, `listWorkspace`, `Process`, `PtySession`, the iso backend suite, and snapcompact PNG rendering — now run from Zig with run-for-run parity against the Rust implementation (verified per module against the Rust addon plus the natives test suite). Shared infrastructure landed in Zig: a pi-walker replacement (`walker.zig` + `globmatcher.zig`), the `task.zig` async runner, generated Unicode width/grapheme tables, and a hand-rolled xxh64.
+- Fixed `diffLines`/`diffLineRuns`/`diffWords` producing truncated or corrupted change runs on inputs with heavily repeated lines: the Myers core released a shared component chain before the winning branch retained it, and the whitespace-dedupe KMP overlap had an uninitialized failure-function entry. Both now match the Rust/jsdiff output on the seeded fuzz corpora (10k-line documents included).
+- Fixed walker cache invalidation for relative paths: the Linux `getcwd` syscall length includes the terminating NUL, which corrupted joined invalidation targets so `invalidateFsScanCache` with a relative path never evicted the cache.
+
 ## [17.2.9] - 2026-08-05
 
 ### Changed

@@ -74,6 +74,7 @@ export interface NativeLoaderContext {
 	addonFilenames: string[];
 	addonLabel: string;
 	candidates: string[];
+	zigCandidates: string[];
 	versionSentinelExport: string;
 	isWorkspaceLoad: boolean;
 	nativesDir: string;
@@ -124,6 +125,18 @@ export function validateLoadedBindings(
 	ctx: ValidateLoadedBindingsContext,
 	bindings: Record<string, unknown>,
 	candidate: string,
+): void;
+
+export interface MergeZigAddonContext {
+	zigCandidates: string[];
+	isWorkspaceLoad: boolean;
+	versionSentinelExport: string;
+}
+
+export function mergeZigAddon(
+	ctx: MergeZigAddonContext,
+	bindings: Record<string, unknown>,
+	require_: (id: string) => Record<string, unknown>,
 ): void;
 
 export function loadNative(): Record<string, unknown>;

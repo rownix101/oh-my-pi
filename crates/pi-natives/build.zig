@@ -7,7 +7,8 @@ const std = @import("std");
 /// addon — the packages/natives loader and every consumer are untouched).
 ///
 /// Replacements for the old Rust/Bazel pipeline:
-///   - `bun ../../scripts/bazel-natives.ts host --dest native` → `zig build`
+///   - `bun ../../scripts/bazel-natives.ts host --dest native` →
+///     `bun ../../scripts/build-zig-natives.ts host --dest native`
 ///   - napi-rs generated typed conversions → thin hand-rolled binding in
 ///     `src/napi.zig` (JSON + typed-array crossing, tsfn for async callbacks)
 ///   - per-platform variants/leaves/embedding → unchanged JS loader, single
@@ -46,16 +47,26 @@ pub fn build(b: *std.Build) void {
         addon.root_module.addImport("uucode", dep.module("uucode"));
     }
 
+    // tiktoken-zig: MIT BPE tokenizer for countTokens (cl100k/o200k), linked
+    // directly into the addon — no AGPL subprocess boundary needed.
+    if (b.lazyDependency("tiktoken_zig", .{
+        .target = target,
+        .optimize = optimize,
+    })) |dep| {
+        addon.root_module.addImport("tiktoken_zig", dep.module("tiktoken_zig"));
+    }
+
     const install = b.addInstallArtifact(addon, .{
         .dest_sub_path = "pi_natives.node",
     });
     b.getInstallStep().dependOn(&install.step);
 
-    // `zig build test` — unit tests for the pure algorithm modules.
+    // `zig build test` — unit tests for the pure algorithm modules (vectors,
+    // tokens, diff; imports the vendored uucode/tiktoken-zig suites too).
     const test_step = b.step("test", "Run unit tests");
     const unit_tests = b.addTest(.{
         .root_module = b.createModule(.{
-            .root_source_file = b.path("src/vectors.zig"),
+            .root_source_file = b.path("src/tests.zig"),
             .target = target,
             .optimize = optimize,
         }),
@@ -71,6 +82,12 @@ pub fn build(b: *std.Build) void {
         }),
     })) |dep| {
         unit_tests.root_module.addImport("uucode", dep.module("uucode"));
+    }
+    if (b.lazyDependency("tiktoken_zig", .{
+        .target = target,
+        .optimize = optimize,
+    })) |dep| {
+        unit_tests.root_module.addImport("tiktoken_zig", dep.module("tiktoken_zig"));
     }
     test_step.dependOn(&b.addRunArtifact(unit_tests).step);
 }

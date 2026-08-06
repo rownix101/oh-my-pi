@@ -692,6 +692,32 @@ function installNativeTokioRuntime(bindings) {
 	}
 }
 
+/**
+ * Overlay the Zig addon's exports over the Rust bindings. The Zig addon
+ * (`pi_natives.zig.<tag>.node`) is the Rust→Zig migration build product
+ * (`scripts/build-zig-natives.ts`): exports already ported to Zig win, and
+ * everything still on Rust keeps coming from the primary addon. Best-effort
+ * and never fatal — if the Zig addon is missing, fails to load, or fails
+ * sentinel validation (stale file in a release install), the Rust bindings
+ * stand alone because they still provide the full surface.
+ */
+export function mergeZigAddon(ctx, bindings, require_) {
+	for (const candidate of ctx.zigCandidates) {
+		if (!fs.existsSync(candidate)) continue;
+		try {
+			const zigBindings = require_(candidate);
+			validateLoadedBindings(ctx, zigBindings, candidate);
+			for (const key of Object.keys(zigBindings)) {
+				bindings[key] = zigBindings[key];
+			}
+			startupMarker(`native:zig:merged:${path.basename(candidate)}`);
+		} catch (err) {
+			startupMarker(`native:zig:skip:${path.basename(candidate)}:${err instanceof Error ? err.message : String(err)}`);
+		}
+		return; // first existing candidate decides — the export namespace is flat
+	}
+}
+
 
 function buildHelpMessage(ctx) {
 	if (ctx.isCompiledBinary) {
@@ -711,7 +737,8 @@ function buildHelpMessage(ctx) {
 	return (
 		"If installed via npm/bun, try reinstalling: bun install @oh-my-tau/pi-natives\n" +
 		"If developing locally, build with: bun --cwd=packages/natives run build\n" +
-		"Explicit targets: bun scripts/bazel-natives.ts <target> --dest packages/natives/native"
+		"Zig addon (ported surface): bun scripts/build-zig-natives.ts host --dest packages/natives/native\n" +
+		"Rust addon (full surface): bun scripts/bazel-natives.ts <target> --dest packages/natives/native"
 	);
 }
 
@@ -776,6 +803,22 @@ export function initLoaderContext(overrides = {}) {
 		userDataDir,
 	});
 
+	// Zig migration addon: a supplementary `pi_natives.zig.<tag>.node` built by
+	// `scripts/build-zig-natives.ts`. When present alongside the Rust addon, its
+	// exports are overlaid over the Rust bindings (ported exports win); when the
+	// Rust addon is absent (fresh dev tree mid-migration), it can load alone as
+	// the fallback candidate. Release packages gain it as modules are ported.
+	const zigCandidates = resolveLoaderCandidates({
+		addonFilenames: [`pi_natives.zig.${platformTag}.node`],
+		isCompiledBinary,
+		stageFromNodeModules,
+		nativeDir,
+		leafPackageDir,
+		execDir,
+		versionedDir,
+		userDataDir,
+	});
+
 	// Version sentinel emitted by the Rust addon under a `js_name` that encodes
 	// the package version (`__piNativesV{major}_{minor}_{patch}`).
 	// `scripts/release.ts` bumps the name in `crates/pi-natives/src/lib.rs` in
@@ -797,6 +840,7 @@ export function initLoaderContext(overrides = {}) {
 		addonFilenames,
 		addonLabel,
 		candidates,
+		zigCandidates,
 		versionSentinelExport,
 		isWorkspaceLoad,
 		nativesDir,
@@ -812,7 +856,10 @@ export function loadNative() {
 	const embeddedCandidate = maybeExtractEmbeddedAddon(ctx, errors);
 	const stagedCandidate = embeddedCandidate ? null : maybeStageNodeModulesAddon(ctx, errors);
 	const prepended = [embeddedCandidate, stagedCandidate].filter(c => typeof c === "string");
-	const runtimeCandidates = prepended.length > 0 ? [...prepended, ...ctx.candidates] : ctx.candidates;
+	const runtimeCandidates =
+		prepended.length > 0
+			? [...prepended, ...ctx.candidates, ...ctx.zigCandidates]
+			: [...ctx.candidates, ...ctx.zigCandidates];
 
 	for (const candidate of runtimeCandidates) {
 		try {
@@ -820,7 +867,13 @@ export function loadNative() {
 			const bindings = require_(candidate);
 			validateLoadedBindings(ctx, bindings, candidate);
 			installNativeTokioRuntime(bindings);
-	        cleanupStaleNativeVersions({ nativesDir: ctx.nativesDir, currentVersion: ctx.packageVersion });
+			// Overlay the Zig migration addon when the primary candidate is the
+			// Rust one. When the Zig addon IS the loaded candidate (Rust absent),
+			// there is nothing to overlay onto.
+			if (!path.basename(candidate).startsWith("pi_natives.zig.")) {
+				mergeZigAddon(ctx, bindings, require_);
+			}
+			cleanupStaleNativeVersions({ nativesDir: ctx.nativesDir, currentVersion: ctx.packageVersion });
 			startupMarker("native:loadNative:done");
 			return bindings;
 		} catch (err) {

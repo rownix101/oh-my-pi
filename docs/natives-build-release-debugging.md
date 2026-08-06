@@ -88,14 +88,20 @@ The root module intentionally omits `crate_universe`'s optional rendering lock. 
 ### Building addons
 
 ```bash
-# Addon for the current host (x64 hosts pick modern vs baseline via AVX2 detection),
-# installed into packages/natives/native/:
-bun --cwd=packages/natives run build          # = bun ../../scripts/bazel-natives.ts host --dest native
+# Zig addon for the current host (Rust→Zig migration build product; installed
+# as pi_natives.zig.<platform>-<arch>.node, overlaid over the Rust addon by the
+# loader — ported exports win):
+bun --cwd=packages/natives run build          # = bun ../../scripts/build-zig-natives.ts host --dest native
 # same, from the repo root:
 bun run build:native
 
-# The driver directly — targets are //:natives-* names plus pseudo-targets
-# host / linux-all / darwin-all:
+# The Zig driver directly — targets: host / linux-x64 / linux-arm64 /
+# linux-musl-x64 / linux-musl-arm64 / win32-x64 / darwin-arm64 / darwin-x64
+# (darwin requires a macOS host for the SDK; musl gets a distinct basename):
+bun scripts/build-zig-natives.ts <target>... [--dest <dir>]
+
+# Rust addon (full surface until the migration completes) — targets are
+# //:natives-* names plus pseudo-targets host / linux-all / darwin-all:
 bun scripts/bazel-natives.ts <target>... [--dest <dir>] [-- <extra bazel args>]
 bun scripts/bazel-natives.ts linux-x64-baseline linux-x64-modern --dest packages/natives/native
 bun scripts/bazel-natives.ts darwin-all

@@ -1,0 +1,16 @@
+.{
+    .name = .tiktoken_zig,
+    .version = "0.1.0",
+    .fingerprint = 0xa0e892ad203c1295,
+    .minimum_zig_version = "0.16.0",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "LICENSE",
+        "README.md",
+        "src",
+        "tools",
+        "docs",
+    },
+    .dependencies = .{},
+}
